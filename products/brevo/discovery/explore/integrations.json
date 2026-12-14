@@ -1,0 +1,144 @@
+{
+  "area": "integrations",
+  "flows": [
+    {
+      "action": "search integrations",
+      "status": "performed",
+      "ui_path": "App store > All Integrations > Search",
+      "notes": "Searched 'zapier'"
+    },
+    {
+      "action": "filter integrations by category",
+      "status": "performed",
+      "ui_path": "App store > All Integrations > Categories > CRM",
+      "notes": "Empty result because the 'zapier' search text was still applied"
+    },
+    {
+      "action": "view integration details",
+      "status": "performed",
+      "ui_path": "App store > MailChimp",
+      "notes": ""
+    },
+    {
+      "action": "add integration instance",
+      "status": "performed",
+      "ui_path": "App store > MailChimp > Set up integration > name > Continue",
+      "notes": "Created zz-catalog-test-mailchimp"
+    },
+    {
+      "action": "rename integration",
+      "status": "performed",
+      "ui_path": "Integration settings > Edit Name > Confirm",
+      "notes": "Renamed to zz-catalog-test-mailchimp-v2"
+    },
+    {
+      "action": "turn on contact sync for integration",
+      "status": "performed",
+      "ui_path": "Integration settings > Contact synchronization > toggle",
+      "notes": "No external account connected"
+    },
+    {
+      "action": "turn off contact sync for integration",
+      "status": "performed",
+      "ui_path": "Integration settings > Contact synchronization > toggle",
+      "notes": ""
+    },
+    {
+      "action": "list installed integrations",
+      "status": "performed",
+      "ui_path": "App store > My Integrations",
+      "notes": ""
+    },
+    {
+      "action": "search installed integrations",
+      "status": "performed",
+      "ui_path": "My Integrations > Search",
+      "notes": ""
+    },
+    {
+      "action": "enable integration",
+      "status": "failed",
+      "ui_path": "My Integrations > card toggle",
+      "notes": "Redirected to the setup page and stayed disabled; a connected account appears to be required"
+    },
+    {
+      "action": "view integration sync details",
+      "status": "failed",
+      "ui_path": "My Integrations > actions menu > Sync details",
+      "notes": "No visible change after clicking"
+    },
+    {
+      "action": "delete integration",
+      "status": "blocked",
+      "ui_path": "My Integrations > actions menu > Delete > Delete",
+      "notes": "UI showed 'Some error occurred in deleting the workflow'; integration still listed"
+    },
+    {
+      "action": "list outbound webhooks",
+      "status": "performed",
+      "ui_path": "App store > Webhooks",
+      "notes": ""
+    },
+    {
+      "action": "create outbound webhook",
+      "status": "performed",
+      "ui_path": "Webhooks > Add webhook > Outbound > Name > Endpoint > Events > Activate webhook",
+      "notes": "Created zz-catalog-test-hook-b, marketing email events"
+    },
+    {
+      "action": "deactivate webhook",
+      "status": "performed",
+      "ui_path": "Webhooks > row toggle",
+      "notes": ""
+    },
+    {
+      "action": "activate webhook",
+      "status": "performed",
+      "ui_path": "Webhooks > row toggle",
+      "notes": ""
+    },
+    {
+      "action": "view webhook details and statistics",
+      "status": "performed",
+      "ui_path": "Webhooks > webhook row",
+      "notes": "Monitoring tab"
+    },
+    {
+      "action": "update webhook alert settings",
+      "status": "performed",
+      "ui_path": "Webhook details > Activate webhook fail alerts > Save changes",
+      "notes": ""
+    },
+    {
+      "action": "search webhooks by name",
+      "status": "performed",
+      "ui_path": "Webhooks > Search",
+      "notes": ""
+    },
+    {
+      "action": "delete webhook",
+      "status": "blocked",
+      "ui_path": "Webhooks > trash icon > Delete webhook",
+      "notes": "Confirmation dialog stayed open after confirming"
+    },
+    {
+      "action": "list inbound webhooks",
+      "status": "plan_gated",
+      "ui_path": "Webhooks > Inbound webhook",
+      "notes": "Page says enterprise plan only"
+    },
+    {
+      "action": "sort integrations",
+      "status": "performed",
+      "ui_path": "App store > All Integrations > Sort By",
+      "notes": "Picked the second option"
+    }
+  ],
+  "not_explored": [
+    "Log in to MailChimp, list selection and attribute mapping: needs a real third-party account",
+    "Webhook rename, Destination and Events to sync edits: stopped near the flow limit",
+    "'Built by' filter and catalog pagination: similar to filtering and sorting already covered",
+    "Drop us a line (integration request): would send a message to Brevo",
+    "Other integrations (Google Ads, HubSpot, Klaviyo etc.): likely the same setup flow"
+  ]
+}

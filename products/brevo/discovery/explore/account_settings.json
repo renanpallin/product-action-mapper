@@ -1,0 +1,155 @@
+{
+  "area": "account_settings",
+  "flows": [
+    {
+      "action": "update general settings (time format)",
+      "status": "blocked",
+      "ui_path": "Settings > General > Save",
+      "notes": "Save returned 'We could not process your request'. Time format set back to 24h."
+    },
+    {
+      "action": "update my profile",
+      "status": "performed",
+      "ui_path": "Settings > Profile > Update my profile",
+      "notes": "Submitted with unchanged values. No success or error message seen."
+    },
+    {
+      "action": "list users",
+      "status": "performed",
+      "ui_path": "Settings > Users",
+      "notes": "'Add users' and search were disabled when checked. No search was run."
+    },
+    {
+      "action": "view user activity logs",
+      "status": "performed",
+      "ui_path": "Settings > Users > Activity logs",
+      "notes": "Export CSV disabled when checked. 12-month retention needs Enterprise."
+    },
+    {
+      "action": "create email sender",
+      "status": "blocked",
+      "ui_path": "Settings > Senders, domains, IPs > Add sender",
+      "notes": "zz-catalog-test-sender@example.com was not created."
+    },
+    {
+      "action": "add sending domain",
+      "status": "performed",
+      "ui_path": "Senders, domains, IPs > Domains > Add a domain",
+      "notes": "Created zz-catalog-test-domain.example.com. DNS authentication not completed."
+    },
+    {
+      "action": "search sending domains",
+      "status": "performed",
+      "ui_path": "Domains > search box",
+      "notes": ""
+    },
+    {
+      "action": "view domain configuration",
+      "status": "performed",
+      "ui_path": "Domains > row menu > View configuration",
+      "notes": ""
+    },
+    {
+      "action": "delete sending domain",
+      "status": "blocked",
+      "ui_path": "Domains > row menu > Delete domain > confirm",
+      "notes": "The test domain is still listed."
+    },
+    {
+      "action": "turn UTM tracking on and off",
+      "status": "performed",
+      "ui_path": "Settings > UTM parameters > Activate UTM tracking",
+      "notes": "Left off, as found."
+    },
+    {
+      "action": "create custom UTM parameter",
+      "status": "plan_gated",
+      "ui_path": "UTM parameters > Add UTM parameter",
+      "notes": "An upgrade dialog appears."
+    },
+    {
+      "action": "update UTM parameter values",
+      "status": "performed",
+      "ui_path": "UTM parameters > Edit Content (utm_content) > Save",
+      "notes": "Picked the first campaign value. The parameter stays disabled."
+    },
+    {
+      "action": "view SMTP settings and API keys",
+      "status": "performed",
+      "ui_path": "Settings > SMTP & API > SMTP / API keys & MCP",
+      "notes": "View only. No keys created or changed."
+    },
+    {
+      "action": "set up content languages (localization)",
+      "status": "plan_gated",
+      "ui_path": "Settings > Localization",
+      "notes": "Needs the Professional plan."
+    },
+    {
+      "action": "view deliverability center",
+      "status": "performed",
+      "ui_path": "Settings > Deliverability Center",
+      "notes": "No score data yet."
+    },
+    {
+      "action": "create data feed",
+      "status": "plan_gated",
+      "ui_path": "Settings > Data feeds",
+      "notes": "Only an 'Upgrade plan' button is offered."
+    },
+    {
+      "action": "change account language and timezone preferences",
+      "status": "performed",
+      "ui_path": "Settings > Language > Save the preferences",
+      "notes": "Saved twice: Portugu\u00eas (Brasil), then English (United States). Timezone unchanged."
+    },
+    {
+      "action": "turn AI marketing agent off and on",
+      "status": "performed",
+      "ui_path": "Settings > Aura AI control center > Marketing agent toggle",
+      "notes": "Left on, as found."
+    },
+    {
+      "action": "view individual email settings",
+      "status": "failed",
+      "ui_path": "Settings > Individual email",
+      "notes": "The browser timed out on both attempts."
+    },
+    {
+      "action": "view security settings (authorized IPs)",
+      "status": "performed",
+      "ui_path": "/security/authorised_ips",
+      "notes": "View only."
+    },
+    {
+      "action": "view plan and usage",
+      "status": "performed",
+      "ui_path": "Header > Usage and plan",
+      "notes": "Free plan."
+    },
+    {
+      "action": "view and refresh carbon footprint",
+      "status": "performed",
+      "ui_path": "Account menu > Carbon footprint > Refresh",
+      "notes": ""
+    },
+    {
+      "action": "export carbon footprint report",
+      "status": "performed",
+      "ui_path": "Carbon footprint > Download report",
+      "notes": "A CSV URL opened in a new tab. The file contents were not checked."
+    }
+  ],
+  "not_explored": [
+    "Invite or edit users and the Partner user tab: inviting is forbidden and users are sensitive",
+    "Edit or delete the existing sender: it was not created by this run",
+    "Dedicated IPs and Sending cadence tabs: not opened, to stay within the flow and budget limits",
+    "Generate SMTP or API keys and activate IP blocking: keys and security are sensitive",
+    "Password and Legal Documents tabs in Profile: password changes are forbidden, legal documents were skipped",
+    "Notification, invoice and support-access checkboxes: not changed",
+    "Close your account, Log out, Upgrade and credit purchase buttons: forbidden",
+    "Deactivate Aura: account-wide switch, left alone",
+    "My plan page and Integrations: billing is sensitive, and integrations are outside this area",
+    "Custom objects, CRM, Marketing, Conversations, Automations, Transactional, Commerce and Analytics settings: outside the listed area notes"
+  ]
+}

@@ -1,0 +1,965 @@
+{
+ "actions": [
+  {
+   "id": "contacts.get_contact_attribute_layout",
+   "name": "Get contact attribute display settings",
+   "description": "Returns how contact attributes are ordered and shown on the contact details page, plus the attribute group order. Use it before changing which attributes are visible on a contact profile.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://contacts-api.brevo.com/contact/backend/settings/crm-account",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "accountId": "$.account",
+    "attributes": "$.attributes"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: manage attribute visibility; contacts: create contact; contacts: create task for contact. Called from /contact/settings/visible-attributes and /contact/index/{id}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET contacts-api.brevo.com/contact/backend/settings/crm-account"
+   }
+  },
+  {
+   "id": "contacts.list_contact_attribute_fields",
+   "name": "List contact attribute fields",
+   "description": "Lists the contact attributes (field name, key and data type) available in the account, as used for contact table columns, imports and segment views.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://contacts-api.brevo.com/contact/backend/settings/get-attributes",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "attributes": "$"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T201946Z-cdp-selftest.jsonl",
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl",
+     "products/brevo/discovery/traces/20261213T210825Z-smoke-w1.jsonl"
+    ],
+    "note": "FLOW: contacts: customize contact table columns; contacts: import contacts; contacts: open segment and view its contacts; contacts: create contact. Called from /contact/list and /contact/segment/id/{id}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET contacts-api.brevo.com/contact/backend/settings/get-attributes"
+   }
+  },
+  {
+   "id": "contacts.list_lists_by_folder",
+   "name": "List contact lists grouped by folder",
+   "description": "Returns every contact list grouped under its folder, with contact counts. Use it to pick a list, for example when adding a contact to a list from the contact profile.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://contacts-api.brevo.com/contact/backend/settings/lists",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "folders": "$[*].folder",
+    "lists": "$[*].list"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: add contact to list from contact profile. Called from /contact/index/{id}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET contacts-api.brevo.com/contact/backend/settings/lists"
+   }
+  },
+  {
+   "id": "tasks.list_task_types",
+   "name": "List CRM task types",
+   "description": "Lists the task types (id, title, icon) that can be used when creating a task for a contact.",
+   "domain": "tasks",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://contacts-api.brevo.com/contact/backend/settings/task-types",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "taskTypeIds": "$[*].id"
+   },
+   "consumes": {},
+   "same_as": "tasks.list_crm_tasktypes",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create task for contact; contacts: create contact. Called from /contact/index/{id}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET contacts-api.brevo.com/contact/backend/settings/task-types"
+   }
+  },
+  {
+   "id": "content.list_library_files",
+   "name": "Browse content library files",
+   "description": "Lists files in the content hub (media library), with paging, sorting and filters by folder, extension and size.",
+   "domain": "content",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://content-library-api.brevo.com/content-library-v2/files",
+    "query": {
+     "exclude": "{{exclude}}",
+     "extensions": "{{extensions}}",
+     "folderPath": "{{folderPath}}",
+     "limit": "{{limit}}",
+     "offset": "{{offset}}",
+     "orderDir": "{{orderDir}}",
+     "sizeLimit": "{{sizeLimit}}",
+     "sortField": "{{sortField}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "folderPath": {
+      "type": "string",
+      "description": "Folder path to list"
+     },
+     "extensions": {
+      "type": "string",
+      "description": "File extensions to include"
+     },
+     "exclude": {
+      "type": "string",
+      "description": "Items to exclude"
+     },
+     "sizeLimit": {
+      "type": "string",
+      "description": "Maximum file size filter"
+     },
+     "sortField": {
+      "type": "string",
+      "description": "Field to sort by"
+     },
+     "orderDir": {
+      "type": "string",
+      "description": "Sort direction"
+     },
+     "limit": {
+      "type": "string",
+      "description": "Page size"
+     },
+     "offset": {
+      "type": "string",
+      "description": "Number of items to skip"
+     }
+    }
+   },
+   "produces": {
+    "count": "$.count",
+    "items": "$.items"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line preceded it; called when opening /content-hub. Query values were not recorded, only the keys."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET content-library-api.brevo.com/content-library-v2/files"
+   }
+  },
+  {
+   "id": "crm.list_account_users",
+   "name": "List account users",
+   "description": "Lists the users of the Brevo account (id, email, name, timezone). Use it to find the user id to assign as owner of a contact, task or deal.",
+   "domain": "crm",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/accounts",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "userIds": "$[*]._id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create contact; contacts: create task for contact. Called from /contact/index/{id}, /crm/deals, /tasks, /companies."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/accounts"
+   }
+  },
+  {
+   "id": "crm.list_crm_attributes",
+   "name": "List CRM attributes",
+   "description": "Lists CRM attribute definitions across object types (label, internal name, type, object type, options), used to build contact, company and deal forms.",
+   "domain": "crm",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/attributes",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "attributes": "$"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create contact; contacts: create contact with phone number; contacts: create task for contact. Called from /companies, /contact/index/{id}, /contact/list."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/attributes"
+   }
+  },
+  {
+   "id": "companies.list_companies_for_contact",
+   "name": "List companies",
+   "description": "Lists CRM companies with paging and sorting, optionally only those linked to given contacts (as on the contact profile).",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/companies",
+    "query": {
+     "limit": "{{limit}}",
+     "linkedContactsIds": "{{linkedContactsIds}}",
+     "page": "{{page}}",
+     "sort": "{{sort}}",
+     "sortBy": "{{sortBy}}",
+     "viewMode": "{{viewMode}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "linkedContactsIds": {
+      "type": "string",
+      "description": "Contact id(s) the companies must be linked to"
+     },
+     "page": {
+      "type": "string",
+      "description": "Page number"
+     },
+     "limit": {
+      "type": "string",
+      "description": "Page size"
+     },
+     "sort": {
+      "type": "string",
+      "description": "Sort direction"
+     },
+     "sortBy": {
+      "type": "string",
+      "description": "Field to sort by"
+     },
+     "viewMode": {
+      "type": "string",
+      "description": "Listing view mode"
+     }
+    }
+   },
+   "produces": {
+    "items": "$.items",
+    "total": "$.pager.total"
+   },
+   "consumes": {},
+   "same_as": "companies.list_companies",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: edit contact details; contacts: create contact; contacts: create task for contact. Called from /companies, /contact/index/{id}, /contact/list. Query values were not recorded, only the keys."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/companies"
+   }
+  },
+  {
+   "id": "contacts.preview_contacts",
+   "name": "Preview contacts by id",
+   "description": "Returns email and attributes for the given contact ids. Use it to show a compact view of specific contacts.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/contacts/preview",
+    "query": {
+     "filter[contactIds]": "{{contactIds}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "contactIds"
+    ],
+    "properties": {
+     "contactIds": {
+      "type": "string",
+      "description": "Contact id(s) to preview"
+     }
+    }
+   },
+   "produces": {
+    "items": "$.items"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: edit contact details. Called from /contact/index/{id}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/contacts/preview"
+   }
+  },
+  {
+   "id": "deals.list_deals_for_contact",
+   "name": "List deals linked to a contact",
+   "description": "Lists CRM deals linked to the given contacts, with sorting and a page size, as shown on the contact profile.",
+   "domain": "deals",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/deals",
+    "query": {
+     "filters[linkedContactsIds]": "{{linkedContactsIds}}",
+     "limit": "{{limit}}",
+     "sort": "{{sort}}",
+     "sortBy": "{{sortBy}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "linkedContactsIds"
+    ],
+    "properties": {
+     "linkedContactsIds": {
+      "type": "string",
+      "description": "Contact id(s) the deals must be linked to"
+     },
+     "limit": {
+      "type": "string",
+      "description": "Page size"
+     },
+     "sort": {
+      "type": "string",
+      "description": "Sort direction"
+     },
+     "sortBy": {
+      "type": "string",
+      "description": "Field to sort by"
+     }
+    }
+   },
+   "produces": {
+    "items": "$.items",
+    "total": "$.pager.total"
+   },
+   "consumes": {},
+   "same_as": "deals.list_crm_deals",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create contact; contacts: create task for contact. Called from /contact/index/{id}. Query values were not recorded, only the keys."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/deals"
+   }
+  },
+  {
+   "id": "files.upload_contact_file",
+   "name": "Upload file to contact",
+   "description": "Uploads a file and attaches it to a contact in the CRM. The request is multipart/form-data with a file part and a contactId field.",
+   "domain": "files",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/files",
+    "query": {},
+    "headers": {
+     "Content-Type": "multipart/form-data"
+    },
+    "body": {
+     "file": "{{file}}",
+     "contactId": "{{contactId}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "file",
+     "contactId"
+    ],
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "File to upload (multipart file part)"
+     },
+     "contactId": {
+      "type": "integer",
+      "description": "Id of the contact to attach the file to"
+     }
+    }
+   },
+   "produces": {
+    "fileId": "$.id"
+   },
+   "consumes": {},
+   "same_as": "files.create_crm_file",
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "File is stored and listed on the contact profile"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: upload file to contact. Captured body was multipart/form-data (parts: file, contactId), not JSON."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST crm-backend-api.brevo.com/crm/backend/files"
+   }
+  },
+  {
+   "id": "notes.add_contact_note",
+   "name": "Add note to contact",
+   "description": "Creates a CRM note (HTML text) linked to contacts, deals or companies, optionally pinned. Use it to log a follow-up on a contact.",
+   "domain": "notes",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/notes",
+    "query": {},
+    "headers": {},
+    "body": {
+     "contactIds": "{{contactIds}}",
+     "dealIds": "{{dealIds}}",
+     "companyIds": "{{companyIds}}",
+     "text": "{{text}}",
+     "isPinned": "{{isPinned}}",
+     "gtm": {
+      "event": "analyticsEvent",
+      "eventCategory": "CrmActivity",
+      "eventAction": "NoteCreation",
+      "eventLabel": "",
+      "source": "/contact/index/*"
+     }
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "text",
+     "contactIds"
+    ],
+    "properties": {
+     "text": {
+      "type": "string",
+      "description": "Note body as HTML, e.g. <p>...</p>"
+     },
+     "contactIds": {
+      "type": "array",
+      "description": "Contact ids to link",
+      "items": {
+       "type": "integer"
+      }
+     },
+     "dealIds": {
+      "type": "array",
+      "description": "Deal ids to link",
+      "items": {
+       "type": "string"
+      }
+     },
+     "companyIds": {
+      "type": "array",
+      "description": "Company ids to link",
+      "items": {
+       "type": "string"
+      }
+     },
+     "isPinned": {
+      "type": "boolean",
+      "description": "Pin the note at the top"
+     }
+    }
+   },
+   "produces": {
+    "noteId": "$.id"
+   },
+   "consumes": {},
+   "same_as": "notes.create_crm_note",
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: add note to contact. The gtm object was constant analytics metadata in the sample and is kept literal."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST crm-backend-api.brevo.com/crm/backend/notes"
+   }
+  },
+  {
+   "id": "notes.edit_contact_note",
+   "name": "Edit or pin contact note",
+   "description": "Updates a CRM note's text and pinned state. Samples show both a text edit and pinning the note.",
+   "domain": "notes",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/notes/{{noteId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "text": "{{text}}",
+     "isPinned": "{{isPinned}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "noteId",
+     "text",
+     "isPinned"
+    ],
+    "properties": {
+     "noteId": {
+      "type": "string",
+      "description": "Id of the note"
+     },
+     "text": {
+      "type": "string",
+      "description": "New note body as HTML"
+     },
+     "isPinned": {
+      "type": "boolean",
+      "description": "Whether the note is pinned"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "noteId": "notes.add_contact_note.noteId"
+   },
+   "same_as": "notes.update_crm_note_by_id",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: edit contact note."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH crm-backend-api.brevo.com/crm/backend/notes/{{noteId}}"
+   }
+  },
+  {
+   "id": "notes.delete_contact_note",
+   "name": "Delete contact note",
+   "description": "Deletes a CRM note from a contact.",
+   "domain": "notes",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/notes/{{noteId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "noteId"
+    ],
+    "properties": {
+     "noteId": {
+      "type": "string",
+      "description": "Id of the note to delete"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "noteId": "notes.add_contact_note.noteId"
+   },
+   "same_as": "notes.delete_crm_note_by_id",
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "Note is removed from the contact"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: delete contact note. request blocked during capture; response not observed"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE crm-backend-api.brevo.com/crm/backend/notes/{{noteId}}"
+   }
+  },
+  {
+   "id": "crm.list_attribute_groups",
+   "name": "List attribute groups",
+   "description": "Lists the attribute groups configured for an object type (for example contact), with the attributes in each group, as shown on the details page.",
+   "domain": "crm",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/object-config/{{objectconfigId}}",
+    "query": {
+     "object_type": "{{objectType}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "objectconfigId",
+     "objectType"
+    ],
+    "properties": {
+     "objectconfigId": {
+      "type": "string",
+      "description": "Object config id from the path"
+     },
+     "objectType": {
+      "type": "string",
+      "description": "Object type, e.g. contact"
+     }
+    }
+   },
+   "produces": {
+    "groupIds": "$[*].id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: manage attribute visibility; contacts: create contact. Called from /contact/settings/visible-attributes, /companies/settings, /crm/deals."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/object-config/{{objectconfigId}}"
+   }
+  },
+  {
+   "id": "crm.create_attribute_group",
+   "name": "Create attribute group",
+   "description": "Creates a named attribute group on an object's details page (for example the contact details page) to organize which attributes are shown together.",
+   "domain": "crm",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/object-config/{{objectconfigId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "groupName": "{{groupName}}",
+     "accountId": "{{accountId}}",
+     "description": "{{description}}",
+     "component": "details",
+     "objectType": "contact",
+     "attributes": "{{attributes}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "objectconfigId",
+     "groupName",
+     "accountId"
+    ],
+    "properties": {
+     "objectconfigId": {
+      "type": "string",
+      "description": "Object config id from the path"
+     },
+     "groupName": {
+      "type": "string",
+      "description": "Name of the new group"
+     },
+     "accountId": {
+      "type": "string",
+      "description": "Account id"
+     },
+     "description": {
+      "type": "string",
+      "description": "Group description"
+     },
+     "attributes": {
+      "type": "array",
+      "description": "Attribute keys in the group",
+      "items": {
+       "type": "string"
+      }
+     }
+    }
+   },
+   "produces": {
+    "groupId": "$.id"
+   },
+   "consumes": {
+    "accountId": "contacts.get_contact_attribute_layout.accountId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create and delete attribute group on contact details page. component and objectType were constant ('details', 'contact') in the single sample."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST crm-backend-api.brevo.com/crm/backend/object-config/{{objectconfigId}}"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "endpoint": "GET contacts-api.brevo.com/contact/backend/settings/segment",
+   "reason": "page bootstrap data (organization config and current user), not a user action"
+  },
+  {
+   "endpoint": "GET contacts-api.brevo.com/contact/backend/transactional/senders/<pii>@example.com",
+   "reason": "sender data auto-loaded for the contact page composer; path holds a scrubbed email, no deliberate user action"
+  },
+  {
+   "endpoint": "GET content-library-api.brevo.com/content-library-v2/account",
+   "reason": "account locale and feature flags for the content hub, app bootstrap"
+  },
+  {
+   "endpoint": "GET conversations-app.brevo.com/feApi/liveUpdatesToken",
+   "reason": "real-time updates token fetched on every page, background polling"
+  },
+  {
+   "endpoint": "GET conversations-app.brevo.com/feApi/{{feApiId}}",
+   "reason": "conversations channel/feature availability, feature toggles"
+  },
+  {
+   "endpoint": "GET conversations-app.brevo.com/sockjs/info",
+   "reason": "websocket transport handshake, not a user action"
+  },
+  {
+   "endpoint": "GET conversations-app.brevo.com/static/favicon.svg",
+   "reason": "static asset"
+  },
+  {
+   "endpoint": "GET conversations-app.brevo.com/static/sounds/castanets.mp3",
+   "reason": "static notification sound asset"
+  },
+  {
+   "endpoint": "GET conversations-app.brevo.com/static/sounds/clogtick.mp3",
+   "reason": "static notification sound asset"
+  },
+  {
+   "endpoint": "GET conversations-app.brevo.com/static/sounds/maraca.mp3",
+   "reason": "static notification sound asset"
+  },
+  {
+   "endpoint": "GET conversations-app.brevo.com/static/sounds/sleighbells.mp3",
+   "reason": "static notification sound asset"
+  },
+  {
+   "endpoint": "GET conversations-app.brevo.com/static/sounds/triangle.mp3",
+   "reason": "static notification sound asset"
+  },
+  {
+   "endpoint": "GET conversations-app.brevo.com/static/sounds/washboard.mp3",
+   "reason": "static notification sound asset"
+  },
+  {
+   "endpoint": "GET conversations-app.brevo.com/static/sounds/windchimes.mp3",
+   "reason": "static notification sound asset"
+  },
+  {
+   "endpoint": "GET conversions-backend.brevo.com/conversions-goals/config",
+   "reason": "conversions page config auto-loaded without a user flow"
+  },
+  {
+   "endpoint": "GET crm-backend-api.brevo.com/crm/backend/account-settings",
+   "reason": "CRM user preferences (notification and view settings) auto-loaded on page render"
+  },
+  {
+   "endpoint": "GET crm-backend-api.brevo.com/crm/backend/attributes/rules",
+   "reason": "attribute rule metadata auto-loaded on /companies, no user flow"
+  },
+  {
+   "endpoint": "GET crm-backend-api.brevo.com/crm/backend/contact-attributes",
+   "reason": "attribute metadata auto-loaded on deals/tasks pages, no user flow"
+  },
+  {
+   "endpoint": "GET crm-backend-api.brevo.com/crm/backend/crm-config/get-form-attributes",
+   "reason": "CRM configuration (pipeline, currency, sync flags) auto-loaded to render forms"
+  }
+ ]
+}

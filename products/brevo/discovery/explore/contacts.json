@@ -1,0 +1,377 @@
+{
+  "area": "contacts",
+  "flows": [
+    {
+      "action": "create contact",
+      "status": "performed",
+      "ui_path": "Contacts > Create a contact",
+      "notes": "+15555550100 was rejected as an invalid phone number, so contacts were created without a phone"
+    },
+    {
+      "action": "search contacts",
+      "status": "performed",
+      "ui_path": "Contacts > Search",
+      "notes": ""
+    },
+    {
+      "action": "filter contacts by attribute",
+      "status": "performed",
+      "ui_path": "Contacts > Add filter",
+      "notes": ""
+    },
+    {
+      "action": "save contact filter as segment",
+      "status": "performed",
+      "ui_path": "Contacts > Save as segment",
+      "notes": ""
+    },
+    {
+      "action": "create contact view",
+      "status": "performed",
+      "ui_path": "Contacts > + > Create view",
+      "notes": ""
+    },
+    {
+      "action": "rename contact view",
+      "status": "performed",
+      "ui_path": "Contacts > Manage views > Rename",
+      "notes": ""
+    },
+    {
+      "action": "update saved contact view",
+      "status": "performed",
+      "ui_path": "Contacts > Save view icon",
+      "notes": ""
+    },
+    {
+      "action": "delete contact view",
+      "status": "blocked",
+      "ui_path": "Contacts > Manage views > Delete",
+      "notes": ""
+    },
+    {
+      "action": "customize contact table columns",
+      "status": "performed",
+      "ui_path": "Contacts > Customize columns",
+      "notes": "Removed LANDLINE_NUMBER column"
+    },
+    {
+      "action": "load a list to view its contacts",
+      "status": "performed",
+      "ui_path": "Contacts > Load a list or a segment",
+      "notes": ""
+    },
+    {
+      "action": "add contacts to list in bulk",
+      "status": "performed",
+      "ui_path": "Contacts > select > Add to a list(s)",
+      "notes": ""
+    },
+    {
+      "action": "bulk edit contact attribute",
+      "status": "performed",
+      "ui_path": "Contacts > select > More actions > Edit",
+      "notes": ""
+    },
+    {
+      "action": "assign contact to owner",
+      "status": "performed",
+      "ui_path": "Contacts > select > More actions > Assign",
+      "notes": ""
+    },
+    {
+      "action": "export selected contacts",
+      "status": "blocked",
+      "ui_path": "Contacts > select > More actions > Export",
+      "notes": ""
+    },
+    {
+      "action": "blocklist contact",
+      "status": "performed",
+      "ui_path": "Contacts > select > Blocklist",
+      "notes": ""
+    },
+    {
+      "action": "delete contact permanently",
+      "status": "performed",
+      "ui_path": "Contacts > select > More actions > Delete permanently",
+      "notes": "Not blocked by the recorder; only the test contact Ana was deleted"
+    },
+    {
+      "action": "edit contact details",
+      "status": "performed",
+      "ui_path": "Contact profile > Overview",
+      "notes": "Inline edit"
+    },
+    {
+      "action": "add contact note",
+      "status": "performed",
+      "ui_path": "Contact profile > Note",
+      "notes": ""
+    },
+    {
+      "action": "edit contact note",
+      "status": "performed",
+      "ui_path": "Contact profile > note menu > Edit",
+      "notes": ""
+    },
+    {
+      "action": "pin contact note",
+      "status": "performed",
+      "ui_path": "Contact profile > note menu > Pin",
+      "notes": ""
+    },
+    {
+      "action": "delete contact note",
+      "status": "performed",
+      "ui_path": "Contact profile > note menu > Delete",
+      "notes": "Confirmed in dialog; removal not verified afterwards"
+    },
+    {
+      "action": "change contact email subscription to blocklisted",
+      "status": "performed",
+      "ui_path": "Contact profile > Preferences",
+      "notes": ""
+    },
+    {
+      "action": "add contact to list from profile",
+      "status": "performed",
+      "ui_path": "Contact profile > Lists > Add to a list",
+      "notes": ""
+    },
+    {
+      "action": "remove contact from list",
+      "status": "performed",
+      "ui_path": "Contact profile > Lists > Manage lists",
+      "notes": ""
+    },
+    {
+      "action": "upload file to contact",
+      "status": "performed",
+      "ui_path": "Contact profile > More > File",
+      "notes": ""
+    },
+    {
+      "action": "download contact file",
+      "status": "performed",
+      "ui_path": "Contact profile > History > Download",
+      "notes": "Clicked; download not verified"
+    },
+    {
+      "action": "delete contact file",
+      "status": "performed",
+      "ui_path": "Contact profile > History > Delete",
+      "notes": "No confirmation dialog; removal not verified"
+    },
+    {
+      "action": "filter contact history",
+      "status": "performed",
+      "ui_path": "Contact profile > History > Contact updates",
+      "notes": ""
+    },
+    {
+      "action": "import contacts by copy-paste",
+      "status": "failed",
+      "ui_path": "Contacts > Import contacts > Copy-paste",
+      "notes": "Data check, mapping and list selection done; final confirmation denied by the harness permission check"
+    },
+    {
+      "action": "create contact list",
+      "status": "performed",
+      "ui_path": "Lists > Create a list",
+      "notes": ""
+    },
+    {
+      "action": "search contact lists",
+      "status": "performed",
+      "ui_path": "Lists > Search",
+      "notes": ""
+    },
+    {
+      "action": "rename contact list",
+      "status": "performed",
+      "ui_path": "Lists > row menu > Rename",
+      "notes": ""
+    },
+    {
+      "action": "duplicate contact list",
+      "status": "performed",
+      "ui_path": "Lists > row menu > Duplicate",
+      "notes": ""
+    },
+    {
+      "action": "update list settings",
+      "status": "performed",
+      "ui_path": "Lists > row menu > List settings > Save",
+      "notes": ""
+    },
+    {
+      "action": "move contact list to folder",
+      "status": "performed",
+      "ui_path": "Lists > row menu > Move",
+      "notes": ""
+    },
+    {
+      "action": "delete contact list",
+      "status": "blocked",
+      "ui_path": "Lists > row menu > Delete list",
+      "notes": ""
+    },
+    {
+      "action": "create list folder",
+      "status": "performed",
+      "ui_path": "Lists > All folders > Create a new folder",
+      "notes": ""
+    },
+    {
+      "action": "rename list folder",
+      "status": "performed",
+      "ui_path": "Lists > Edit folder",
+      "notes": ""
+    },
+    {
+      "action": "delete list folder",
+      "status": "blocked",
+      "ui_path": "Lists > Delete folder",
+      "notes": ""
+    },
+    {
+      "action": "recalculate list contact counts",
+      "status": "plan_gated",
+      "ui_path": "Lists > Recalculate now",
+      "notes": "Shows a lock icon"
+    },
+    {
+      "action": "list segments",
+      "status": "performed",
+      "ui_path": "Segments",
+      "notes": "Direct URL /contact/segment-listing rendered blank; the menu link works"
+    },
+    {
+      "action": "open segment and view its contacts",
+      "status": "performed",
+      "ui_path": "Segments > segment name",
+      "notes": ""
+    },
+    {
+      "action": "edit segment conditions",
+      "status": "performed",
+      "ui_path": "Segment page > Save changes",
+      "notes": ""
+    },
+    {
+      "action": "rename segment",
+      "status": "performed",
+      "ui_path": "Segments > row menu > Rename",
+      "notes": ""
+    },
+    {
+      "action": "duplicate segment",
+      "status": "performed",
+      "ui_path": "Segments > row menu > Duplicate",
+      "notes": ""
+    },
+    {
+      "action": "refresh segment data",
+      "status": "performed",
+      "ui_path": "Segments > row menu > Refresh data",
+      "notes": ""
+    },
+    {
+      "action": "move segment to folder",
+      "status": "performed",
+      "ui_path": "Segments > row menu > Move segment",
+      "notes": ""
+    },
+    {
+      "action": "split segment into lists",
+      "status": "plan_gated",
+      "ui_path": "Segments > row menu > Split into lists",
+      "notes": "Requires Professional"
+    },
+    {
+      "action": "delete segment",
+      "status": "blocked",
+      "ui_path": "Segments > row menu > Delete segment",
+      "notes": "Segment was still listed afterwards"
+    },
+    {
+      "action": "create segment folder",
+      "status": "performed",
+      "ui_path": "Segments > All folders > Create a new folder",
+      "notes": ""
+    },
+    {
+      "action": "rename segment folder",
+      "status": "performed",
+      "ui_path": "Segments > Edit folder",
+      "notes": ""
+    },
+    {
+      "action": "delete segment folder",
+      "status": "performed",
+      "ui_path": "Segments > Delete folder",
+      "notes": "UI reported it deleted; not blocked by the recorder"
+    },
+    {
+      "action": "create contact attribute",
+      "status": "performed",
+      "ui_path": "Contact settings > Contact attributes > Create attribute",
+      "notes": "Hyphens not allowed; named zz_catalog_test_attr"
+    },
+    {
+      "action": "edit contact attribute",
+      "status": "not_found",
+      "ui_path": "Contact attributes > row menu > Edit",
+      "notes": "Name is read-only and Save is disabled for text attributes"
+    },
+    {
+      "action": "delete contact attribute",
+      "status": "blocked",
+      "ui_path": "Contact attributes > row menu > Delete",
+      "notes": ""
+    },
+    {
+      "action": "create attribute group for contact details page",
+      "status": "performed",
+      "ui_path": "Contact attributes > Manage attributes visibility > +",
+      "notes": ""
+    },
+    {
+      "action": "rename attribute group",
+      "status": "performed",
+      "ui_path": "Attribute visibility > group menu > Rename",
+      "notes": ""
+    },
+    {
+      "action": "delete attribute group",
+      "status": "blocked",
+      "ui_path": "Attribute visibility > group menu > Delete",
+      "notes": ""
+    },
+    {
+      "action": "enable last detected location tracking",
+      "status": "performed",
+      "ui_path": "Contact settings > Last detected location",
+      "notes": ""
+    },
+    {
+      "action": "disable last detected location tracking",
+      "status": "performed",
+      "ui_path": "Contact settings > Last detected location",
+      "notes": "Restored to the original state"
+    }
+  ],
+  "not_explored": [
+    "Import from a file, from another tool, and 'Import contacts to the list': not run after the import confirmation was denied",
+    "Compose email, send SMS and call from a contact profile: not opened",
+    "Create task from contact: requires Deals setup first; meeting and deal quick actions belong to other areas",
+    "Add to automation: belongs to Automations",
+    "Copy SMS number to WhatsApp: test contacts have no SMS number",
+    "Contact scores and 'Discover Scores': upsell preview, not opened",
+    "Companies attributes: belongs to Companies",
+    "Associations tab on contact profile: not exercised",
+    "Reordering attributes by drag and drop: not exercised",
+    "Transactional email preference and sender preferences on the contact profile: not changed"
+  ]
+}

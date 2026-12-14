@@ -1,0 +1,66 @@
+{
+ "actions": [
+  {
+   "id": "companies.search_companies",
+   "name": "Search companies by name or domain",
+   "description": "Finds companies whose name matches the search term; with domain and deduplication=true the app also uses it to warn about duplicates before creating a company.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/attribute/companies",
+    "query": {
+     "name": "{{name}}",
+     "domain": "{{domain}}",
+     "deduplication": "{{deduplication}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Company name to search for. The API rejects the call when no search term is given.",
+      "default": "zz-catalog-test-acme"
+     },
+     "domain": {
+      "type": "string",
+      "description": "Company domain to search for. The web app sends it (without name) for the duplicate check."
+     },
+     "deduplication": {
+      "type": "string",
+      "description": "Set to 'true' together with domain to run a duplicate check."
+     }
+    }
+   },
+   "produces": {
+    "companyIds": "$[*].id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "by": null,
+    "at": null,
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: create company; FLOW: companies: delete company; FLOW: companies: edit company name and fields; FLOW: companies: open company detail page. The API rejects the call without a search term (name or domain), so name is required, with the value the web app sent as its schema default."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/attribute/companies"
+   }
+  }
+ ],
+ "rejected": []
+}

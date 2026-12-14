@@ -1,0 +1,1113 @@
+{
+ "actions": [
+  {
+   "id": "forms.list_form_contact_attributes",
+   "name": "List attributes available for form fields",
+   "description": "List the contact and company attributes that can be added as fields to a form. Use it when building or editing a form to choose which fields to collect.",
+   "domain": "forms",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://forms-api.brevo.com/forms-api/attributes",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "attributes": "$.attributes",
+    "entityTypes": "$.entityTypes"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: forms: open profile update form in editor; forms: rename profile update form"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET forms-api.brevo.com/forms-api/attributes"
+   }
+  },
+  {
+   "id": "forms.list_form_contact_lists",
+   "name": "List contact lists for form subscription",
+   "description": "List the contact lists and their folders that a form can add subscribers to. Use it to pick the target list when setting up a sign-up or unsubscribe form.",
+   "domain": "forms",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://forms-api.brevo.com/forms-api/contact-lists",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "lists": "$.listsAttributes",
+    "folders": "$.foldersAttributes"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: forms: create unsubscribe form; forms: open profile update form in editor"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET forms-api.brevo.com/forms-api/contact-lists"
+   }
+  },
+  {
+   "id": "forms.list_form_email_templates",
+   "name": "List email templates for form confirmations",
+   "description": "List the email templates a form can use for confirmation, double opt-in and follow-up emails. Use it to find a template id before updating form settings.",
+   "domain": "forms",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://forms-api.brevo.com/forms-api/email-templates",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "confirmationTemplates": "$.confirmation",
+    "emailTemplates": "$.email",
+    "optinTemplates": "$.optin"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: forms: open profile update form in editor; forms: rename profile update form"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET forms-api.brevo.com/forms-api/email-templates"
+   }
+  },
+  {
+   "id": "forms.create_signup_form",
+   "name": "Create sign-up form",
+   "description": "Create a new subscription (sign-up) form that collects contacts into a list. Use it to start building an embeddable or hosted sign-up form.",
+   "domain": "forms",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://forms-api.brevo.com/forms-api/forms",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}",
+     "type": "subscription",
+     "enableGDPR": "{{enableGDPR}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Name of the new form"
+     },
+     "enableGDPR": {
+      "type": "boolean",
+      "description": "Whether to add GDPR consent fields to the form",
+      "default": false
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": true,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "creates a new form in the account"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: forms: create sign-up form; request blocked during capture; response not observed (recorder pattern matched the word 'subscription' in the body, not a billing call)"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST forms-api.brevo.com/forms-api/forms"
+   }
+  },
+  {
+   "id": "forms.create_unsubscribe_form",
+   "name": "Create unsubscribe form",
+   "description": "Create a new unsubscription form that lets contacts opt out of lists. Use it to give contacts a hosted way to unsubscribe.",
+   "domain": "forms",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://forms-api.brevo.com/forms-api/forms",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}",
+     "type": "unsubscription"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Name of the new form"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": true,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "creates a new form in the account"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: forms: create unsubscribe form; request blocked during capture; response not observed (recorder pattern matched 'subscription' inside 'unsubscription', not a billing call)"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST forms-api.brevo.com/forms-api/forms"
+   }
+  },
+  {
+   "id": "forms.delete_form",
+   "name": "Delete form",
+   "description": "Permanently delete a form. Use it to remove a sign-up, unsubscribe or profile update form that is no longer needed.",
+   "domain": "forms",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://forms-api.brevo.com/forms-api/forms/{{formId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "formId"
+    ],
+    "properties": {
+     "formId": {
+      "type": "string",
+      "description": "Identifier of the form (24-char hex id from the form editor URL or forms listing)"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "form stops accepting submissions"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: forms: delete profile update form; request blocked during capture; response not observed (DELETE method)"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE forms-api.brevo.com/forms-api/forms/{{formId}}"
+   }
+  },
+  {
+   "id": "forms.get_form_details",
+   "name": "Get form details",
+   "description": "Fetch a form's full configuration: setup (name, type, status, submit counts), settings, design and messages. Use it to inspect a form before editing it.",
+   "domain": "forms",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://forms-api.brevo.com/forms-api/forms/{{formId}}/data",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "formId"
+    ],
+    "properties": {
+     "formId": {
+      "type": "string",
+      "description": "Identifier of the form (24-char hex id from the form editor URL or forms listing)"
+     }
+    }
+   },
+   "produces": {
+    "setupId": "$.setup.id",
+    "formName": "$.setup.name",
+    "formType": "$.setup.type",
+    "formStatus": "$.setup.status",
+    "settings": "$.settings",
+    "design": "$.design.json",
+    "messages": "$.messages"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: forms: open profile update form in editor"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET forms-api.brevo.com/forms-api/forms/{{formId}}/data"
+   }
+  },
+  {
+   "id": "forms.update_form_design",
+   "name": "Update form design",
+   "description": "Save a form's visual design: field layout and styling (colors, fonts, buttons, alerts). Use it after editing the form in the builder.",
+   "domain": "forms",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://forms-api.brevo.com/forms-api/forms/{{formId}}/design",
+    "query": {},
+    "headers": {},
+    "body": {
+     "data": "{{data}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "formId",
+     "data"
+    ],
+    "properties": {
+     "formId": {
+      "type": "string",
+      "description": "Identifier of the form (24-char hex id from the form editor URL or forms listing)"
+     },
+     "data": {
+      "type": "object",
+      "description": "Full design document of the form with its 'configuration' (styles for background, button, container, labels, alerts, text, title) and field layout, same structure as design.json returned by get form details"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "data": "forms.get_form_details.design"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "changes how the published form looks"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: forms: save profile update form design"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH forms-api.brevo.com/forms-api/forms/{{formId}}/design"
+   }
+  },
+  {
+   "id": "forms.duplicate_form",
+   "name": "Duplicate form",
+   "description": "Create a copy of an existing form with its settings and design. Use it to start a new form from one that already works.",
+   "domain": "forms",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://forms-api.brevo.com/forms-api/forms/{{formId}}/duplicate",
+    "query": {},
+    "headers": {},
+    "body": {}
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "formId"
+    ],
+    "properties": {
+     "formId": {
+      "type": "string",
+      "description": "Identifier of the form (24-char hex id from the form editor URL or forms listing)"
+     }
+    }
+   },
+   "produces": {
+    "formId": "$.id",
+    "formName": "$.name"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "creates a new form in the account"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: forms: duplicate profile update form"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST forms-api.brevo.com/forms-api/forms/{{formId}}/duplicate"
+   }
+  },
+  {
+   "id": "forms.update_form_messages",
+   "name": "Update form messages",
+   "description": "Change the success and error messages a form shows to contacts after they submit. Use it to customize the wording of form feedback.",
+   "domain": "forms",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://forms-api.brevo.com/forms-api/forms/{{formId}}/messages",
+    "query": {},
+    "headers": {},
+    "body": {
+     "data": {
+      "successMessage": "{{successMessage}}",
+      "invalidUserInformation": "{{invalidUserInformation}}",
+      "errorMessage": "{{errorMessage}}",
+      "emptyField": "{{emptyField}}",
+      "emailAddressNotExists": "{{emailAddressNotExists}}"
+     }
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "formId",
+     "successMessage",
+     "invalidUserInformation",
+     "errorMessage",
+     "emptyField"
+    ],
+    "properties": {
+     "formId": {
+      "type": "string",
+      "description": "Identifier of the form (24-char hex id from the form editor URL or forms listing)"
+     },
+     "successMessage": {
+      "type": "string",
+      "description": "Message shown after a successful submission"
+     },
+     "invalidUserInformation": {
+      "type": "string",
+      "description": "Message shown when a field has an invalid format"
+     },
+     "errorMessage": {
+      "type": "string",
+      "description": "Message shown when the submission fails"
+     },
+     "emptyField": {
+      "type": "string",
+      "description": "Message shown when a required field is left blank"
+     },
+     "emailAddressNotExists": {
+      "type": "string",
+      "description": "Message shown when the email is not yet subscribed (profile update forms); omitted in one sample"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: forms: save profile update form design; forms: update profile update form settings"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH forms-api.brevo.com/forms-api/forms/{{formId}}/messages"
+   }
+  },
+  {
+   "id": "forms.update_form_settings",
+   "name": "Update form settings",
+   "description": "Change a form's behavior after submission: confirmation type and page, redirect URL, spam check, blocking free email domains, auto-hide and follow-up email. Use it to configure what happens when a contact submits.",
+   "domain": "forms",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://forms-api.brevo.com/forms-api/forms/{{formId}}/settings",
+    "query": {},
+    "headers": {},
+    "body": {
+     "data": {
+      "confirmationEnabled": "{{confirmationEnabled}}",
+      "confirmationPageTemplate": "{{confirmationPageTemplate}}",
+      "confirmationRedirectUrl": "{{confirmationRedirectUrl}}",
+      "confirmationPageType": "{{confirmationPageType}}",
+      "spamCheckEnabled": "{{spamCheckEnabled}}",
+      "preventFreeEmails": "{{preventFreeEmails}}",
+      "autoHide": "{{autoHide}}",
+      "followupEmailEnabled": "{{followupEmailEnabled}}",
+      "followupEmailTemplate": "{{followupEmailTemplate}}",
+      "confirmationType": "{{confirmationType}}"
+     }
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "formId",
+     "confirmationEnabled",
+     "confirmationType",
+     "spamCheckEnabled",
+     "preventFreeEmails",
+     "autoHide",
+     "followupEmailEnabled"
+    ],
+    "properties": {
+     "formId": {
+      "type": "string",
+      "description": "Identifier of the form (24-char hex id from the form editor URL or forms listing)"
+     },
+     "confirmationEnabled": {
+      "type": "boolean",
+      "description": "Whether a confirmation page or message is shown"
+     },
+     "confirmationPageTemplate": {
+      "type": "string",
+      "description": "Confirmation page template id; empty string when unused"
+     },
+     "confirmationRedirectUrl": {
+      "type": "string",
+      "description": "URL to redirect to after submission; empty string when unused"
+     },
+     "confirmationPageType": {
+      "type": "string",
+      "description": "Kind of confirmation page, observed 'template'"
+     },
+     "confirmationType": {
+      "type": "string",
+      "description": "Confirmation email mode, observed 'none'"
+     },
+     "spamCheckEnabled": {
+      "type": "boolean",
+      "description": "Enable spam protection on submissions"
+     },
+     "preventFreeEmails": {
+      "type": "boolean",
+      "description": "Reject submissions from free email providers"
+     },
+     "autoHide": {
+      "type": "boolean",
+      "description": "Hide the form after a successful submission"
+     },
+     "followupEmailEnabled": {
+      "type": "boolean",
+      "description": "Send a follow-up email after submission"
+     },
+     "followupEmailTemplate": {
+      "type": "string",
+      "description": "Email template id for the follow-up email, as a string (e.g. '8')"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: forms: update profile update form settings"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH forms-api.brevo.com/forms-api/forms/{{formId}}/settings"
+   }
+  },
+  {
+   "id": "forms.rename_form",
+   "name": "Rename form",
+   "description": "Rename a form. Use it to give a sign-up, unsubscribe or profile update form a clearer name.",
+   "domain": "forms",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://forms-api.brevo.com/forms-api/setup/{{setupId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}",
+     "type": "{{formType}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "setupId",
+     "name",
+     "formType"
+    ],
+    "properties": {
+     "setupId": {
+      "type": "string",
+      "description": "Setup id of the form (setup.id from get form details)"
+     },
+     "name": {
+      "type": "string",
+      "description": "New name for the form"
+     },
+     "formType": {
+      "type": "string",
+      "description": "Type of the form, as setup.type from get form details; observed 'update' (profile update form)"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "setupId": "forms.get_form_details.setupId",
+    "formType": "forms.get_form_details.formType"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: forms: rename profile update form"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST forms-api.brevo.com/forms-api/setup/{{setupId}}"
+   }
+  },
+  {
+   "id": "integrations.add_integration_instance",
+   "name": "Add integration",
+   "description": "Create a new instance of a third-party app integration (for example MailChimp) from the app store. Use it to start connecting an external tool before configuring sync.",
+   "domain": "integrations",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://integration-workflow-backend.brevo.com/user_workflow",
+    "query": {},
+    "headers": {},
+    "body": {
+     "workflow_name": "{{workflowName}}",
+     "app_id": "{{appId}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowName",
+     "appId"
+    ],
+    "properties": {
+     "workflowName": {
+      "type": "string",
+      "description": "Name for the new integration instance"
+     },
+     "appId": {
+      "type": "integer",
+      "description": "App store id of the integration app; observed 5 for MailChimp"
+     }
+    }
+   },
+   "produces": {
+    "userWorkflowId": "$.id",
+    "workflowName": "$.name"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "creates an integration instance in the account"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: integrations: add integration instance (set up MailChimp integration)"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST integration-workflow-backend.brevo.com/user_workflow"
+   }
+  },
+  {
+   "id": "integrations.get_integration_instance",
+   "name": "Get integration details",
+   "description": "Fetch an integration instance: name, active state, sync schedule, target list, template and connected accounts. Use it to check how an integration is configured.",
+   "domain": "integrations",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://integration-workflow-backend.brevo.com/user_workflows/{{userworkflowId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "userworkflowId"
+    ],
+    "properties": {
+     "userworkflowId": {
+      "type": "string",
+      "description": "Identifier of the integration instance (user workflow), 24-char hex id"
+     }
+    }
+   },
+   "produces": {
+    "active": "$.active",
+    "sibListId": "$.sib_list_id",
+    "workflowName": "$.name"
+   },
+   "consumes": {
+    "userworkflowId": "integrations.add_integration_instance.userWorkflowId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: integrations: add integration instance (set up MailChimp integration); integrations: configure contact synchronization (connect MailChimp account); integrations: enable integration"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET integration-workflow-backend.brevo.com/user_workflows/{{userworkflowId}}"
+   }
+  },
+  {
+   "id": "integrations.rename_integration_instance",
+   "name": "Rename integration",
+   "description": "Rename an integration instance. Use it to tell several connections of the same app apart.",
+   "domain": "integrations",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://integration-workflow-backend.brevo.com/user_workflows/{{userworkflowId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "workflow_name": "{{workflowName}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "userworkflowId",
+     "workflowName"
+    ],
+    "properties": {
+     "userworkflowId": {
+      "type": "string",
+      "description": "Identifier of the integration instance (user workflow), 24-char hex id"
+     },
+     "workflowName": {
+      "type": "string",
+      "description": "New name for the integration"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "userworkflowId": "integrations.add_integration_instance.userWorkflowId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: integrations: rename integration"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT integration-workflow-backend.brevo.com/user_workflows/{{userworkflowId}}"
+   }
+  },
+  {
+   "id": "integrations.deactivate_integration_sync",
+   "name": "Turn off integration contact sync",
+   "description": "Deactivate an integration instance so it stops synchronizing contacts. Use it to pause an integration without deleting it.",
+   "domain": "integrations",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://integration-workflow-backend.brevo.com/user_workflows/{{userworkflowId}}/deactivate",
+    "query": {},
+    "headers": {},
+    "body": {}
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "userworkflowId"
+    ],
+    "properties": {
+     "userworkflowId": {
+      "type": "string",
+      "description": "Identifier of the integration instance (user workflow), 24-char hex id"
+     }
+    }
+   },
+   "produces": {
+    "success": "$.success"
+   },
+   "consumes": {
+    "userworkflowId": "integrations.add_integration_instance.userWorkflowId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "stops contact synchronization for this integration"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: integrations: turn off contact sync for integration"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST integration-workflow-backend.brevo.com/user_workflows/{{userworkflowId}}/deactivate"
+   }
+  },
+  {
+   "id": "email_campaigns.list_recipient_segments",
+   "name": "List segments for campaign recipients",
+   "description": "List the contact segments, with their categories, that can be chosen as recipients of an email campaign. Use it when picking who a campaign goes to.",
+   "domain": "email_campaigns",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/advance_segments",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "segments": "$.segments",
+    "segmentIds": "$.segments[*]._id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+    ],
+    "note": "FLOW: campaigns: add subject line to email campaign; campaigns: schedule email campaign"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET marketing-campaign-api.brevo.com/marketing-campaign/api/advance_segments"
+   }
+  },
+  {
+   "id": "email_campaigns.validate_campaign_content",
+   "name": "Validate email campaign content",
+   "description": "Check an email campaign's content for errors (for example missing links or broken blocks) before it is scheduled or sent. Use it to confirm a campaign is ready.",
+   "domain": "email_campaigns",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{{campaignId}}/validate-content",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "campaignId"
+    ],
+    "properties": {
+     "campaignId": {
+      "type": "integer",
+      "description": "Numeric id of the email campaign"
+     }
+    }
+   },
+   "produces": {
+    "hasError": "$.hasError",
+    "errors": "$.errors"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+    ],
+    "note": "FLOW: campaigns: save email design; campaigns: search and filter email campaigns"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET marketing-campaign-api.brevo.com/marketing-campaign/api/campaign/{{campaignId}}/validate-content"
+   }
+  },
+  {
+   "id": "email_campaigns.list_recipient_lists",
+   "name": "List contact lists for campaign recipients",
+   "description": "List contact lists grouped by folder, keyed by id, as offered in the campaign recipient picker. Use it to find the list ids to send a campaign to.",
+   "domain": "email_campaigns",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/lists/details",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "lists": "$.lists"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+    ],
+    "note": "FLOW: campaigns: add subject line to email campaign; campaigns: schedule email campaign"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET marketing-campaign-api.brevo.com/marketing-campaign/api/lists/details"
+   }
+  },
+  {
+   "id": "senders.list_active_senders",
+   "name": "List active senders",
+   "description": "List the verified, active senders (name, email, signing domain, DMARC compliance) that can be used as the From address. Use it when choosing a sender for a template or campaign.",
+   "domain": "senders",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/senders/active",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "senders": "$.senders_details",
+    "senderEmails": "$.senders_details[*].from_email"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl",
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: templates: create email template; templates: open email template detail page; transactional: open email template to edit"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET marketing-campaign-api.brevo.com/marketing-campaign/api/senders/active"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/9429.076d898e0d3a0f2f123c.js",
+   "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+  },
+  {
+   "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/9444.746191c43c84d0e91c23.js",
+   "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+  },
+  {
+   "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/9541.42b62ab92c91c8cd7044.js",
+   "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+  },
+  {
+   "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/972.43cf7ecb9889d41e7cf4.js",
+   "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+  },
+  {
+   "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/BoilerPlate-Style.less.b0ed9f06478d90686481.js",
+   "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+  },
+  {
+   "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/MeetingEvents.95a6c4143ce877cf6dff.js",
+   "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+  },
+  {
+   "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/NotFoundPage.6f2f78f877037c06d12c.js",
+   "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+  },
+  {
+   "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/Onboarding.46c66255901191c8c31d.js",
+   "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+  },
+  {
+   "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/remoteEntryContainer.js",
+   "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+  },
+  {
+   "endpoint": "GET folder-engine.brevo.com/folders/get-details",
+   "reason": "folder labels the template listing loads on its own for the visible template ids (empty response in every sample); not a user action"
+  },
+  {
+   "endpoint": "POST forms-api.brevo.com/forms-api/config/country/BR",
+   "reason": "auxiliary call the form editor fires during save to sync a default phone country (hardcoded in the path, no body); the user intent is carried by the design save"
+  },
+  {
+   "endpoint": "GET in-automate.brevo.com/p",
+   "reason": "page-view tracking pixel"
+  },
+  {
+   "endpoint": "POST in-automate.brevo.com/p",
+   "reason": "analytics/performance event tracking"
+  },
+  {
+   "endpoint": "GET integration-workflow-backend.brevo.com/integration_user",
+   "reason": "session user, plan and feature-toggle bootstrap loaded by the integrations app on its own"
+  },
+  {
+   "endpoint": "GET marketing-campaign-api.brevo.com/marketing-campaign/api/client/config",
+   "reason": "plan, credits, permissions and feature-flag bootstrap loaded on every campaign page"
+  },
+  {
+   "endpoint": "GET marketing-campaign-api.brevo.com/marketing-campaign/api/client/info",
+   "reason": "account bootstrap (includes an auth token) loaded on campaign pages, not a user action"
+  }
+ ]
+}

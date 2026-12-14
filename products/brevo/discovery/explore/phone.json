@@ -1,0 +1,25 @@
+{
+  "area": "phone",
+  "flows": [
+    {
+      "action": "open phone call log",
+      "status": "plan_gated",
+      "ui_path": "Conversations > Phone (/phone)",
+      "notes": "Redirects to /phone/onboarding, which says 'Available in the Sales Advanced package'."
+    },
+    {
+      "action": "open phone settings",
+      "status": "plan_gated",
+      "ui_path": "/phone/settings",
+      "notes": "Redirects to /phone/onboarding. No settings are accessible."
+    }
+  ],
+  "not_explored": [
+    "'Get package' button on /phone/onboarding: it is an upgrade or purchase action, which the safety rules forbid",
+    "Choosing or porting a business number, advertised on the onboarding page: locked behind Sales Advanced",
+    "Making calls, click-to-call from contacts, call transcripts and AI summaries, and AI follow-up emails: locked behind Sales Advanced",
+    "Advanced calling features (welcome message, phone menu, working hours, voicemail, number assignment): locked behind Sales Advanced",
+    "Call analytics, filters and export: locked behind Sales Advanced",
+    "Phone entries elsewhere in the app, such as account settings or contact pages: not checked"
+  ]
+}

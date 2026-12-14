@@ -1,0 +1,23 @@
+{
+  "area": "conversations",
+  "flows": [
+    {
+      "action": "open shared inbox",
+      "status": "failed",
+      "ui_path": "Conversations > Inbox (https://conversations-app.brevo.com/)",
+      "notes": "Page is wiped during load by the app's botDetector.js in the automated browser; document left as <html></html>, Meteor connection offline. Detection was not bypassed."
+    },
+    {
+      "action": "open conversations settings",
+      "status": "failed",
+      "ui_path": "https://conversations-app.brevo.com/settings",
+      "notes": "Same blank page on this route."
+    }
+  ],
+  "not_explored": [
+    "Conversation lifecycle (list, search, filter, open, reply, assign, close, delete): inbox UI never renders in the automated browser",
+    "Shared inbox and individual email settings: same cause; plan gating unverified",
+    "Conversations > Phone (app.brevo.com/phone/onboarding): appears to be a separate product from the inbox and email settings, not opened",
+    "Meetings (app.brevo.com/meetings/offer/all): separate product outside this area, not opened"
+  ]
+}

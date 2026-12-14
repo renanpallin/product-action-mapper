@@ -1,0 +1,1058 @@
+[
+ {
+  "endpoint": "GET account-app.brevo.com/account/api/{{apiId}}/setup",
+  "reason": "loaded automatically on the two-factor authentication page with an empty response; security setup bootstrap, no observable user action"
+ },
+ {
+  "endpoint": "GET account-app.brevo.com/account/apps/information",
+  "reason": "account/app bootstrap context loaded on every settings page (user, plan, activated apps, flags), not a user action"
+ },
+ {
+  "endpoint": "GET account-management-backend.brevo.com/api/keys/api_v3/expiring",
+  "reason": "expiring-keys warning check loaded automatically with the API keys page to render a banner, not a user action"
+ },
+ {
+  "endpoint": "GET account-management-backend.brevo.com/api/settings",
+  "reason": "account preferences context (timezone, date format, locale) loaded on every settings page; app bootstrap, not a user action"
+ },
+ {
+  "endpoint": "GET account-management-backend.brevo.com/api/settings/list-timezone",
+  "reason": "static timezone reference list used to populate dropdowns, not a user action"
+ },
+ {
+  "endpoint": "GET agent-insight.brevo.com/api/agent/chats",
+  "reason": "AI agent sidebar widget data loaded on page load, not a user action"
+ },
+ {
+  "endpoint": "GET agent-insight.brevo.com/api/agent/organization",
+  "reason": "AI agent feature toggles and org classification, loaded automatically"
+ },
+ {
+  "endpoint": "GET ai-assistant-backend.brevo.com/organization",
+  "reason": "AI assistant organization context loaded automatically on page load, not a user action"
+ },
+ {
+  "endpoint": "GET ai-support-saas-api-tickets.brevo.com/api/v1/userInfo",
+  "reason": "support widget user/org context loaded automatically, not a user action"
+ },
+ {
+  "endpoint": "GET analytics-api.brevo.com/orders/count",
+  "reason": "background count on the plan upgrade page that failed with 401; no response observed and not a user action"
+ },
+ {
+  "endpoint": "GET analytics-api.brevo.com/settings",
+  "reason": "e-commerce app bootstrap config (account, plan, feature flags), loaded automatically"
+ },
+ {
+  "endpoint": "GET analytics-api.brevo.com/store/detection",
+  "reason": "automatic store detection check on the e-commerce page, not a user action"
+ },
+ {
+  "endpoint": "GET analytics-api.brevo.com/v1/{{vId}}",
+  "reason": "e-commerce onboarding eligibility status loaded automatically to render the page, not a user action"
+ },
+ {
+  "endpoint": "GET app-store-backend.brevo.com/account-info",
+  "reason": "app store bootstrap context (account, feature toggles, permissions), not a user action"
+ },
+ {
+  "endpoint": "GET app-store-backend.brevo.com/extensibility/integrations",
+  "reason": "extension slot data loaded automatically for the contact page sidebar, empty in capture; not a user action"
+ },
+ {
+  "endpoint": "POST app.brevo.com/cdn-cgi/rum",
+  "reason": "Cloudflare real-user-monitoring telemetry (tracking), blocked by the recorder"
+ },
+ {
+  "endpoint": "GET app.brevo.com/undefined/",
+  "reason": "malformed frontend request to an undefined path returning a string; not a user action"
+ },
+ {
+  "endpoint": "GET asset-sharing.brevo.com/api/notifications",
+  "reason": "asset sharing notifications loaded automatically on the templates listing, not a user action"
+ },
+ {
+  "endpoint": "GET ato-manager.brevo.com/user/feature-toggle",
+  "reason": "feature toggle, not a user action"
+ },
+ {
+  "endpoint": "GET billing-v2.brevo.com/billing/api/v2/organization/currency",
+  "reason": "organization currency lookup used to format prices, loaded automatically"
+ },
+ {
+  "endpoint": "GET billing-v2.brevo.com/billing/api/v2/organization/push-credits",
+  "reason": "push credit quota fetched automatically to render usage, not a user action"
+ },
+ {
+  "endpoint": "GET billing-v2.brevo.com/billing/api/v2/plans",
+  "reason": "plan pricing loaded automatically on the members page for seat upsell, not a deliberate user action"
+ },
+ {
+  "endpoint": "GET billing.brevo.com/billing/api/organization/currency",
+  "reason": "organization currency lookup used to format prices, loaded automatically"
+ },
+ {
+  "endpoint": "GET campaign-common-api.brevo.com/feature-toggle/unleash",
+  "reason": "feature toggle, not a user action"
+ },
+ {
+  "endpoint": "GET campaign-common-api.brevo.com/getTotalUsersConfig",
+  "reason": "contact totals/attribute config loaded automatically with the campaign listing to render counts, not a user action"
+ },
+ {
+  "endpoint": "GET campaign-common-api.brevo.com/v2/FeatureToggle",
+  "reason": "feature toggle, not a user action"
+ },
+ {
+  "endpoint": "GET cdp-analytics-api.brevo.com/account",
+  "reason": "analytics plan/eligibility context loaded automatically on the analytics page, not a user action"
+ },
+ {
+  "endpoint": "GET compliance-centre.brevo.com/sms/client/{{clientId}}/status",
+  "reason": "SMS compliance status check the app makes on its own when loading campaign settings; no user flow"
+ },
+ {
+  "endpoint": "GET contact-service-api.brevo.com/v1/consent-groups/status",
+  "reason": "plan and consent-group feature flags loaded with every contacts page, not a user action"
+ },
+ {
+  "endpoint": "GET contacts-api-v2.brevo.com/events/presentation_config",
+  "reason": "UI presentation config for the contact activity timeline, loaded automatically"
+ },
+ {
+  "endpoint": "GET contacts-api-v2.brevo.com/feature-toggle",
+  "reason": "feature toggle, not a user action"
+ },
+ {
+  "endpoint": "DELETE contacts-api.brevo.com/__guard_selftest",
+  "reason": "capture recorder self-test request, not a Brevo endpoint"
+ },
+ {
+  "endpoint": "POST contacts-api.brevo.com/contact/backend/contacts/lists",
+  "reason": "lookup that resolves list and folder names for the contact profile panel; supporting render call"
+ },
+ {
+  "endpoint": "GET contacts-api.brevo.com/contact/backend/contacts/lists_and_segments",
+  "reason": "lists/segments/folders picker and filter data loaded with every contacts page; lists and folders are covered by contacts.search_contact_lists and contacts.list_contact_list_folders"
+ },
+ {
+  "endpoint": "GET contacts-api.brevo.com/contact/backend/contacts/{{contactId}}",
+  "reason": "templated path merges different calls (email-existence check before create/import and a process-status poll); app-side validation, not a user action"
+ },
+ {
+  "endpoint": "GET contacts-api.brevo.com/contact/backend/contacts/{{contactId}}/calc-attributes",
+  "reason": "calculated-attribute summary fetched automatically to render the contact profile; covered by contacts.get_contact_profile_summary"
+ },
+ {
+  "endpoint": "GET contacts-api.brevo.com/contact/backend/segment/properties",
+  "reason": "segment filter builder metadata loaded automatically with contact listings"
+ },
+ {
+  "endpoint": "GET contacts-api.brevo.com/contact/backend/settings",
+  "reason": "app bootstrap config (organization config, members, feature toggles) loaded with every contacts page"
+ },
+ {
+  "endpoint": "GET contacts-api.brevo.com/contact/backend/settings/segment",
+  "reason": "page bootstrap data (organization config and current user), not a user action"
+ },
+ {
+  "endpoint": "GET contacts-api.brevo.com/contact/backend/transactional/senders/<pii>@example.com",
+  "reason": "sender data auto-loaded for the contact page composer; path holds a scrubbed email, no deliberate user action"
+ },
+ {
+  "endpoint": "GET content-library-api.brevo.com/content-library-v2/account",
+  "reason": "account locale and feature flags for the content hub, app bootstrap"
+ },
+ {
+  "endpoint": "GET conversations-app.brevo.com/feApi/liveUpdatesToken",
+  "reason": "real-time updates token fetched on every page, background polling"
+ },
+ {
+  "endpoint": "GET conversations-app.brevo.com/feApi/{{feApiId}}",
+  "reason": "conversations channel/feature availability, feature toggles"
+ },
+ {
+  "endpoint": "GET conversations-app.brevo.com/sockjs/info",
+  "reason": "websocket transport handshake, not a user action"
+ },
+ {
+  "endpoint": "GET conversations-app.brevo.com/static/favicon.svg",
+  "reason": "static asset"
+ },
+ {
+  "endpoint": "GET conversations-app.brevo.com/static/sounds/castanets.mp3",
+  "reason": "static notification sound asset"
+ },
+ {
+  "endpoint": "GET conversations-app.brevo.com/static/sounds/clogtick.mp3",
+  "reason": "static notification sound asset"
+ },
+ {
+  "endpoint": "GET conversations-app.brevo.com/static/sounds/maraca.mp3",
+  "reason": "static notification sound asset"
+ },
+ {
+  "endpoint": "GET conversations-app.brevo.com/static/sounds/sleighbells.mp3",
+  "reason": "static notification sound asset"
+ },
+ {
+  "endpoint": "GET conversations-app.brevo.com/static/sounds/triangle.mp3",
+  "reason": "static notification sound asset"
+ },
+ {
+  "endpoint": "GET conversations-app.brevo.com/static/sounds/washboard.mp3",
+  "reason": "static notification sound asset"
+ },
+ {
+  "endpoint": "GET conversations-app.brevo.com/static/sounds/windchimes.mp3",
+  "reason": "static notification sound asset"
+ },
+ {
+  "endpoint": "GET conversions-backend.brevo.com/conversions-goals/config",
+  "reason": "conversions page config auto-loaded without a user flow"
+ },
+ {
+  "endpoint": "GET crm-backend-api.brevo.com/crm/backend/account-settings",
+  "reason": "CRM user preferences (notification and view settings) auto-loaded on page render"
+ },
+ {
+  "endpoint": "GET crm-backend-api.brevo.com/crm/backend/attributes/rules",
+  "reason": "attribute rule metadata auto-loaded on /companies, no user flow"
+ },
+ {
+  "endpoint": "GET crm-backend-api.brevo.com/crm/backend/contact-attributes",
+  "reason": "attribute metadata auto-loaded on deals/tasks pages, no user flow"
+ },
+ {
+  "endpoint": "GET crm-backend-api.brevo.com/crm/backend/crm-config/get-form-attributes",
+  "reason": "CRM configuration (pipeline, currency, sync flags) auto-loaded to render forms"
+ },
+ {
+  "endpoint": "GET crm-backend-api.brevo.com/crm/backend/organization-info",
+  "reason": "app bootstrap: activated applications and feature toggles loaded on every CRM page"
+ },
+ {
+  "endpoint": "GET crm-backend-api.brevo.com/crm/backend/organization/config",
+  "reason": "app bootstrap: CRM organization config loaded on every CRM page"
+ },
+ {
+  "endpoint": "GET crm-backend-api.brevo.com/crm/backend/plan-manager-info",
+  "reason": "plan and quota info fetched automatically to gate UI, not a user action"
+ },
+ {
+  "endpoint": "GET crm-backend-api.brevo.com/crm/backend/{{backendId}}",
+  "reason": "feature flag lookup (feature/source query, boolean response)"
+ },
+ {
+  "endpoint": "GET dp-functions-api.brevo.com/api/functions",
+  "reason": "only a 403 was observed; called automatically on contact settings page, purpose and successful response unknown"
+ },
+ {
+  "endpoint": "GET editor-api.brevo.com/editor-api/localization/languages",
+  "reason": "reference language list loaded automatically to render the templates listing"
+ },
+ {
+  "endpoint": "GET editor-api.brevo.com/editor-api/localization/settings",
+  "reason": "feature/plan gate for localization (featureEnabled, maxLanguages)"
+ },
+ {
+  "endpoint": "GET email-campaigns-backend.brevo.com/email-campaign/api/config",
+  "reason": "app bootstrap: plan info, limits and permissions loaded on every campaign page"
+ },
+ {
+  "endpoint": "GET events-management-http.brevo.com/categories",
+  "reason": "UI metadata (event categories) loaded automatically on contact list pages"
+ },
+ {
+  "endpoint": "GET events-timeline-http.brevo.com/organizations/{{organizationId}}/objects/contacts/filters",
+  "reason": "UI metadata: filter chips for the contact activity timeline"
+ },
+ {
+  "endpoint": "GET external-feeds-api.brevo.com/feeds/account",
+  "reason": "feature/plan status for external feeds, loaded automatically"
+ },
+ {
+  "endpoint": "GET folder-engine.brevo.com/folders/layers",
+  "reason": "sidebar folder tree for listings; only 204 empty responses observed"
+ },
+ {
+  "endpoint": "GET forms-api.brevo.com/forms-api/account",
+  "reason": "app bootstrap: account and organization config for the forms app"
+ },
+ {
+  "endpoint": "GET ip-management-api.brevo.com/api/account/permissions",
+  "reason": "permissions and feature flags for the senders UI"
+ },
+ {
+  "endpoint": "GET loyalty-api.brevo.com/loyalty/{{loyaltyId}}",
+  "reason": "user permission check (observed as /loyalty/get-user-permissions), not a user action"
+ },
+ {
+  "endpoint": "GET marketing-campaign-api.brevo.com/marketing-campaign/api/client/toggle-features",
+  "reason": "feature toggles"
+ },
+ {
+  "endpoint": "GET marketing-common-api.brevo.com/client/feature-toggles",
+  "reason": "feature toggles"
+ },
+ {
+  "endpoint": "GET marketing-common-api.brevo.com/client/info",
+  "reason": "app bootstrap: current client info loaded automatically"
+ },
+ {
+  "endpoint": "GET marketing-common-api.brevo.com/client/upgrade-flags",
+  "reason": "upsell banner flags"
+ },
+ {
+  "endpoint": "GET marketing-notification.brevo.com/marketing/notification-list",
+  "reason": "notification polling on every page"
+ },
+ {
+  "endpoint": "GET marketing-notification.brevo.com/marketing/user-privilege",
+  "reason": "user privilege lookup used to gate UI on every page"
+ },
+ {
+  "endpoint": "GET meetings-api.brevo.com/plan/",
+  "reason": "Meetings plan/feature entitlement check loaded automatically on meetings pages, not a user action"
+ },
+ {
+  "endpoint": "POST my.brevo.com/import/{{importId}}",
+  "reason": "import-process status poll fired automatically on the list settings page (no body), not a user action"
+ },
+ {
+  "endpoint": "GET my.brevo.com/public/language2/lang_en.properties",
+  "reason": "static UI translation file, not a user action"
+ },
+ {
+  "endpoint": "GET notifications-banner-api.brevo.com/banner-info",
+  "reason": "notification banner fetch on every page (always 204), not a user action"
+ },
+ {
+  "endpoint": "GET notifications-banner-api.brevo.com/banner-info/applications-banner",
+  "reason": "applications banner fetch on every page (always 204), not a user action"
+ },
+ {
+  "endpoint": "GET onboarding-api-v2.brevo.com/dashboard-contacts",
+  "reason": "homepage dashboard widget counters loaded automatically, no flow, not a deliberate user action"
+ },
+ {
+  "endpoint": "GET onboarding-api-v2.brevo.com/{{itemId}}",
+  "reason": "onboarding/user bootstrap data loaded automatically by the shell (templated item id), not a user action"
+ },
+ {
+  "endpoint": "GET onboarding-backend-api.brevo.com/events/dates",
+  "reason": "homepage calendar widget data polled automatically (45 calls, empty responses), not a user action"
+ },
+ {
+  "endpoint": "GET onboarding-backend-api.brevo.com/events/list",
+  "reason": "homepage/events widget feed loaded automatically, response empty, not a user action"
+ },
+ {
+  "endpoint": "GET onboarding-backend-api.brevo.com/homepage/user/widget/list",
+  "reason": "homepage widget layout data, not a user action"
+ },
+ {
+  "endpoint": "GET onboarding-backend-api.brevo.com/homepage/widget/list",
+  "reason": "homepage widget catalog for rendering the dashboard, not a user action"
+ },
+ {
+  "endpoint": "GET onboarding-backend-api.brevo.com/phone/call-enabled",
+  "reason": "phone-call feature toggle, not a user action"
+ },
+ {
+  "endpoint": "GET onboarding-backend-api.brevo.com/scores-days",
+  "reason": "dashboard score widget data loaded automatically, empty response, no flow"
+ },
+ {
+  "endpoint": "GET onboarding-backend-api.brevo.com/scores-history",
+  "reason": "dashboard score history widget data loaded automatically, empty response, no flow"
+ },
+ {
+  "endpoint": "GET onboarding-backend-api.brevo.com/settings/ai/agents",
+  "reason": "AI agents config loaded on many pages by the app shell, not a user action"
+ },
+ {
+  "endpoint": "GET onboarding-backend-api.brevo.com/sms/countries",
+  "reason": "reference country list for a phone-number dropdown, not a user action"
+ },
+ {
+  "endpoint": "GET ph.brevo.com/array/{{arrayId}}/config",
+  "reason": "product analytics (PostHog) tracking configuration, not a user action"
+ },
+ {
+  "endpoint": "GET phone-management-api.brevo.com/auth",
+  "reason": "phone app bootstrap/auth context loaded automatically, not a user action"
+ },
+ {
+  "endpoint": "GET phone-management-api.brevo.com/plan",
+  "reason": "phone plan feature entitlement check, not a user action"
+ },
+ {
+  "endpoint": "GET plugin.brevo.com/integrations/api/user_connections",
+  "reason": "background integration-connection check on the billing page, empty response, not a user action"
+ },
+ {
+  "endpoint": "GET pricing-backend.brevo.com/public/pricing/api/account/information",
+  "reason": "pricing bootstrap (feature toggles, pricing experiment) loaded automatically on the billing page, not a user action"
+ },
+ {
+  "endpoint": "GET pricing-backend.brevo.com/public/pricing/api/addons/user-seat-marketing/quantity-limits",
+  "reason": "user-seat quantity limits used to render the seat picker, not a user action"
+ },
+ {
+  "endpoint": "GET pricing-backend.brevo.com/public/pricing/api/{{apiId}}",
+  "reason": "ambiguous templated pricing path (one 400, one empty 200); intent cannot be determined from the evidence"
+ },
+ {
+  "endpoint": "GET segments-api.brevo.com/segment/all-contact-<pii>s",
+  "reason": "path segment is redacted (<pii>) so the URL cannot be reconstructed; data populates a filter dropdown"
+ },
+ {
+  "endpoint": "POST segments-api.brevo.com/segment/count",
+  "reason": "automatic total count rendered next to the contact table; the same totals come back in contacts.search_contacts metadata"
+ },
+ {
+  "endpoint": "POST segments-api.brevo.com/segment/paginated_count",
+  "reason": "automatic pagination count fired alongside every contact table load; duplicates contacts.search_contacts metadata"
+ },
+ {
+  "endpoint": "GET segments-api.brevo.com/segment/events/status",
+  "reason": "filter-builder metadata loaded automatically with the contact table, not a user action"
+ },
+ {
+  "endpoint": "GET segments-api.brevo.com/segment/events/unified",
+  "reason": "filter-builder event catalog loaded automatically with the contact table, not a user action"
+ },
+ {
+  "endpoint": "GET segments-api.brevo.com/segment/lists",
+  "reason": "lists-by-folder data loaded automatically to populate the contact filter picker; documented contacts.get_lists covers listing lists"
+ },
+ {
+  "endpoint": "GET segments-api.brevo.com/segment/unified_object/paths/contact/associations",
+  "reason": "object association metadata loaded automatically for the filter builder, not a user action"
+ },
+ {
+  "endpoint": "GET sidebar-backend.brevo.com/sidebar/api/header/info",
+  "reason": "app header/session bootstrap data fetched on every page"
+ },
+ {
+  "endpoint": "GET sidebar-backend.brevo.com/sidebar/api/metaInfo",
+  "reason": "sidebar badge count (backlogCount), not a user action"
+ },
+ {
+  "endpoint": "GET sidebar-backend.brevo.com/sidebar/api/v2/brevo/config/listing",
+  "reason": "sidebar feature configuration/toggles fetched on every page"
+ },
+ {
+  "endpoint": "GET sidebar-backend.brevo.com/sidebar/api/v2/credit",
+  "reason": "plan credit widget in the sidebar fetched on every page"
+ },
+ {
+  "endpoint": "GET sidebar-backend.brevo.com/sidebar/api/v4/brevo/listing",
+  "reason": "sidebar navigation menu data"
+ },
+ {
+  "endpoint": "GET sidebar-backend.brevo.com/sidebar/api/v4/settings/listing",
+  "reason": "settings navigation menu data"
+ },
+ {
+  "endpoint": "GET static.brevo.com/js/countries-production.json",
+  "reason": "static country reference file for form dropdowns, not a user action"
+ },
+ {
+  "endpoint": "GET static.brevo.com/js/countries.json",
+  "reason": "static country reference file for form dropdowns, not a user action"
+ },
+ {
+  "endpoint": "GET tag-engine.brevo.com/tags",
+  "reason": "tag filter options loaded automatically with the campaign listing; no flow shows a deliberate user action"
+ },
+ {
+  "endpoint": "GET transactional-app-backend-sms.brevo.com/api/sms/realtime/activity",
+  "reason": "only a 500 error was observed; no successful response to base an action on"
+ },
+ {
+  "endpoint": "GET transactional-app-backend-sms.brevo.com/api/sms/realtime/stats/minutes",
+  "reason": "only a 500 error was observed; no successful response to base an action on"
+ },
+ {
+  "endpoint": "GET transactional-app-backend-sms.brevo.com/api/sms/realtime/wizard/status",
+  "reason": "onboarding wizard state check made by the app on its own"
+ },
+ {
+  "endpoint": "GET transactional-app-backend.brevo.com/api/email/realtime/wizard/status",
+  "reason": "onboarding wizard state check made by the app on its own"
+ },
+ {
+  "endpoint": "GET transactional-app-backend.brevo.com/api/email/user/info",
+  "reason": "app bootstrap data (account, config, privileges) fetched on page load"
+ },
+ {
+  "endpoint": "GET unified-objects.brevo.com/app/objects/plan",
+  "reason": "plan and feature eligibility flags loaded automatically on objects pages, not a user action"
+ },
+ {
+  "endpoint": "GET unified-objects.brevo.com/app/objects/user/info",
+  "reason": "access/feature flags for the current user loaded automatically, not a user action"
+ },
+ {
+  "endpoint": "GET unified-objects.brevo.com/app/objects/view",
+  "reason": "onboarding state (completed steps, do-not-show-again) used to render a banner, not a user action"
+ },
+ {
+  "endpoint": "GET user-management-api.brevo.com/user/account/information",
+  "reason": "account bootstrap data (permissions, feature flags, seat info) loaded automatically on page load, not a user action"
+ },
+ {
+  "endpoint": "GET user-management-api.brevo.com/user/invitation/limit",
+  "reason": "invitation limit used to render the invite button state, not a user action"
+ },
+ {
+  "endpoint": "GET views-manager-service.brevo.com/view/listing/hidden",
+  "reason": "loaded automatically on every contacts/companies table page to render view tabs; listing views is covered by GET /view/listing"
+ },
+ {
+  "endpoint": "GET views-manager-service.brevo.com/view/listing/visible",
+  "reason": "loaded automatically on every contacts/companies table page to render view tabs; listing views is covered by GET /view/listing"
+ },
+ {
+  "endpoint": "GET whatsapp-api.brevo.com/whatsapp-campaign/api/client/info",
+  "reason": "WhatsApp client bootstrap (feature toggles, privileges, token) loaded automatically on unrelated pages, not a user action"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/contact/{{contactId}}/workflows",
+  "reason": "loaded automatically on the contact detail page; only 404 responses observed, so no usable behavior to catalog"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/sidebar/contactCount",
+  "reason": "sidebar counter (automation contacts vs limit) used to render the menu, not a user action"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/sidebar/deferredCount",
+  "reason": "sidebar counter of deferred emails used to render the menu, not a user action"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/workflow/bannerDetails",
+  "reason": "banner data (profile completeness, sending status), not a user action"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/workflow/metaInfo",
+  "reason": "automation app bootstrap (privileges, feature flags) loaded automatically on page load, not a user action"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/workflow/{{workflowId}}",
+  "reason": "only error responses (202 with error body) observed and no FLOW line ties it to a user step; cannot claim working behavior"
+ },
+ {
+  "endpoint": "GET agent-insight.brevo.com/api/agent/suggestions",
+  "reason": "suggested prompts auto-loaded when the AI assistant opens, not a user action"
+ },
+ {
+  "endpoint": "GET app-store-backend.brevo.com/integry/integrations",
+  "reason": "companion call loaded with the installed integrations page next to /apps/installed; always returned an empty array"
+ },
+ {
+  "endpoint": "GET branding-api.brevo.com/branding-api/brand",
+  "reason": "brand kit auto-loaded by the email editor, not a deliberate user action"
+ },
+ {
+  "endpoint": "GET campaign-common-api.brevo.com/client/config",
+  "reason": "client configuration bootstrap (organization name, timezone, app activation flags)"
+ },
+ {
+  "endpoint": "GET compliance-centre.brevo.com/sms/sender-id-status",
+  "reason": "status flags used to render SMS sender-ID notices, not a user action"
+ },
+ {
+  "endpoint": "GET contacts-api.brevo.com/contact/backend/settings/generate/csrf-token/add_contact",
+  "reason": "CSRF token fetch, handled by the session"
+ },
+ {
+  "endpoint": "GET contacts-api.brevo.com/contact/backend/transactional/senders/zz-catalog-test-bruno@example.com",
+  "reason": "sender data auto-loaded for the contact page composer; path holds a test email, no deliberate user action"
+ },
+ {
+  "endpoint": "GET conversations-app.brevo.com/",
+  "reason": "HTML page load of the conversations micro-frontend, not an API action"
+ },
+ {
+  "endpoint": "GET conversions-backend.brevo.com/conversions-goals/all",
+  "reason": "auto-loaded on the automations page and failed with 422 every time"
+ },
+ {
+  "endpoint": "PATCH crm-backend-api.brevo.com/crm/backend/account/settings/stepper",
+  "reason": "CRM onboarding checklist UI state (doNotShow flags); blocked during capture"
+ },
+ {
+  "endpoint": "GET crm-backend-api.brevo.com/crm/backend/accounts/notifications/{{notificationId}}",
+  "reason": "user notification preferences auto-loaded to render the task form"
+ },
+ {
+  "endpoint": "GET crm-backend-api.brevo.com/crm/backend/check-crm-db",
+  "reason": "CRM onboarding readiness check made by the app on its own"
+ },
+ {
+  "endpoint": "GET crm-backend-api.brevo.com/crm/backend/csrf/token",
+  "reason": "CSRF token fetch; session plumbing handled by the executor, not a user action"
+ },
+ {
+  "endpoint": "POST crm-backend-api.brevo.com/crm/backend/log-event",
+  "reason": "analytics event logging (onboarding started/ended), not a user action"
+ },
+ {
+  "endpoint": "GET crm-backend-api.brevo.com/crm/backend/pipeline/{{pipelineId}}/{{pipelineId_2}}",
+  "reason": "per-stage deal counts loaded automatically on the pipeline settings page; no flow, and the second path segment's meaning is unclear"
+ },
+ {
+  "endpoint": "GET crm-backend-api.brevo.com/crm/backend/rate-limit-status",
+  "reason": "background rate-limit check, not a user action"
+ },
+ {
+  "endpoint": "POST crm-dashboard-backend.brevo.com/crm/dashboard/{{dashboardId}}",
+  "reason": "app-initiated dashboard setup call (body only {language}, empty response) with no visible user intent"
+ },
+ {
+  "endpoint": "POST custom-ua-logger.brevo.com/user-event-logs/event/ai-agent",
+  "reason": "user-activity analytics logging"
+ },
+ {
+  "endpoint": "POST custom-ua-logger.brevo.com/user-event-logs/event/form-apps",
+  "reason": "user-activity analytics logging (also blocked during capture)"
+ },
+ {
+  "endpoint": "POST custom-ua-logger.brevo.com/user-event-logs/event/insight-agent",
+  "reason": "user-activity analytics logging"
+ },
+ {
+  "endpoint": "POST custom-ua-logger.brevo.com/user-event-logs/event/preview-modal",
+  "reason": "user-activity analytics logging"
+ },
+ {
+  "endpoint": "GET editor-api.brevo.com/editor-api/account",
+  "reason": "editor bootstrap: account settings and feature flags loaded automatically"
+ },
+ {
+  "endpoint": "GET editor-api.brevo.com/editor-api/fonts",
+  "reason": "editor font list loaded automatically when the email/form editor opens; not a user action"
+ },
+ {
+  "endpoint": "GET editor-api.brevo.com/editor-api/inbox-preview/status",
+  "reason": "feature toggle (clientPreviewEnabled) checked automatically by the preview/test dialogs"
+ },
+ {
+  "endpoint": "GET editor-api.brevo.com/editor-api/modules",
+  "reason": "editor sidebar block/saved-section palette loaded automatically when the editor opens"
+ },
+ {
+  "endpoint": "GET editor-api.brevo.com/editor-api/placeholders",
+  "reason": "personalization placeholder menu data loaded automatically by the SMS/email editor"
+ },
+ {
+  "endpoint": "GET editor-api.brevo.com/editor-api/profile-forms",
+  "reason": "profile-update form options loaded automatically to fill editor link pickers"
+ },
+ {
+  "endpoint": "GET editor-api.brevo.com/editor-api/template-tags",
+  "reason": "category tag list used to render the template gallery filter menu"
+ },
+ {
+  "endpoint": "GET editor-api.brevo.com/editor-api/test-emails",
+  "reason": "prefill of previously used test addresses, loaded automatically when the send-test dialog opens"
+ },
+ {
+  "endpoint": "GET editor-api.brevo.com/editor-api/unsubscribe-forms",
+  "reason": "unsubscribe form options loaded automatically to fill editor link pickers"
+ },
+ {
+  "endpoint": "GET editor-api.brevo.com/editor-api/variable-schema/events",
+  "reason": "event variable schema loaded automatically by the editor personalization menu"
+ },
+ {
+  "endpoint": "GET email-campaigns-backend.brevo.com/email-campaign/api/campaign-count",
+  "reason": "campaign totals used only to render listing counters/badges"
+ },
+ {
+  "endpoint": "GET email-campaigns-backend.brevo.com/email-campaign/api/recent-recipient",
+  "reason": "recent recipients suggestions loaded automatically on the campaign edit page (response was empty)"
+ },
+ {
+  "endpoint": "GET email-campaigns-backend.brevo.com/email-campaign/api/sending-health",
+  "reason": "sending-health verdict polled for an account banner on the campaign listing"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/1132.481e58bb75f4fc9520aa.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/1145.4139646024778fc0311a.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/1163.6e7044ccb72ddf386a95.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/128.477d6738f049e24ba3c6.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/1760.14ae825c41b958a27f6d.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/1770.0130ef8c61f76c21894b.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/1995.ec5d3ef2528f3cff630c.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/2081.09a4d901548a399d03ea.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/2313.d3908b88f0dfcad8d68c.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/2586.dd4a53fbce41e52753bd.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/285.38e4cb99d2d917157253.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/3210.407fc46bbf21d63ff24a.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/3985.aa451cebad842e733aaa.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/4140.e84b822005eb3a22e8bc.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/444.c96ef8b9e555697bec68.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/4701.1f4c97e3f01fe660973a.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/4746.0056125170f93ee5b9b3.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/4800.b4289a3afcd773eff762.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/486.56b80457194d444e7a12.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/496.6eb35684fcd94e3812f5.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/5672.f3f848cd7ece3bd16e4c.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/5775.9d6a1db7ba0e917b8eea.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/6052.6cb97eb08db6800cee4a.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/6197.3324119c1cdd91720277.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/6336.017025c7d669abbbf92b.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/6420.b55eb6fb8abceabe81f0.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/6686.1e83426c021666d7f0d6.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/6909.27a6c30a223d52c23263.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/6966.47520832e15b569da19c.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/7477.24a640d616c0ad175f96.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/7531.1b4a1116022f0b0d16a1.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/7573.beec443b89a319341269.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/804.db89c6c396edad787df8.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/8305.10e479cdfee4d1f53173.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/8308.eac41c5a9e1006172bf0.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/8436.3920b175f2613468781a.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/8689.471319a114c68db101cc.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/8697.b1a7000e5c2d053734e0.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/883.438bcf911bb0ca1aec61.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/9285.c3d4baec95c10785f4f9.js",
+  "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/9429.076d898e0d3a0f2f123c.js",
+  "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/9444.746191c43c84d0e91c23.js",
+  "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/9541.42b62ab92c91c8cd7044.js",
+  "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/972.43cf7ecb9889d41e7cf4.js",
+  "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/BoilerPlate-Style.less.b0ed9f06478d90686481.js",
+  "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/MeetingEvents.95a6c4143ce877cf6dff.js",
+  "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/NotFoundPage.6f2f78f877037c06d12c.js",
+  "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/Onboarding.46c66255901191c8c31d.js",
+  "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+ },
+ {
+  "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/remoteEntryContainer.js",
+  "reason": "static JavaScript bundle for the Meetings frontend, not an API call"
+ },
+ {
+  "endpoint": "GET folder-engine.brevo.com/folders/get-details",
+  "reason": "folder labels the template listing loads on its own for the visible template ids (empty response in every sample); not a user action"
+ },
+ {
+  "endpoint": "POST forms-api.brevo.com/forms-api/config/country/BR",
+  "reason": "auxiliary call the form editor fires during save to sync a default phone country (hardcoded in the path, no body); the user intent is carried by the design save"
+ },
+ {
+  "endpoint": "GET in-automate.brevo.com/p",
+  "reason": "page-view tracking pixel"
+ },
+ {
+  "endpoint": "POST in-automate.brevo.com/p",
+  "reason": "analytics/performance event tracking"
+ },
+ {
+  "endpoint": "GET integration-workflow-backend.brevo.com/integration_user",
+  "reason": "session user, plan and feature-toggle bootstrap loaded by the integrations app on its own"
+ },
+ {
+  "endpoint": "GET marketing-campaign-api.brevo.com/marketing-campaign/api/client/config",
+  "reason": "plan, credits, permissions and feature-flag bootstrap loaded on every campaign page"
+ },
+ {
+  "endpoint": "GET marketing-campaign-api.brevo.com/marketing-campaign/api/client/info",
+  "reason": "account bootstrap (includes an auth token) loaded on campaign pages, not a user action"
+ },
+ {
+  "endpoint": "PUT marketing-notification.brevo.com/marketing/update-notification",
+  "reason": "marks notifications as seen automatically when the notification center opens; no body, not a deliberate action"
+ },
+ {
+  "endpoint": "GET meet.brevo.com/assets_clients/brevo-svg/Clock.svg",
+  "reason": "static icon asset for the public booking page, not an action"
+ },
+ {
+  "endpoint": "GET meet.brevo.com/assets_clients/brevo-svg/Video.svg",
+  "reason": "static icon asset for the public booking page, not an action"
+ },
+ {
+  "endpoint": "GET meet.brevo.com/assets_clients/locales/en.json",
+  "reason": "static UI translation strings for the public booking page, not an action"
+ },
+ {
+  "endpoint": "GET meetings-api.brevo.com/integrations/",
+  "reason": "loaded automatically on the meeting-type setup page to render calendar connection state; response was an empty object"
+ },
+ {
+  "endpoint": "GET meetings-api.brevo.com/public/availability/",
+  "reason": "guest-side slot lookup on the public booking page that only returned 400 during capture; a working request was never observed"
+ },
+ {
+  "endpoint": "GET meetings-api.brevo.com/users/cancellation-policy/",
+  "reason": "form default (a single integer) loaded automatically when the meeting-type form opens"
+ },
+ {
+  "endpoint": "GET meetings-api.brevo.com/users/length/prefill-address/",
+  "reason": "address prefill loaded automatically by the meeting-type form; empty response"
+ },
+ {
+  "endpoint": "GET meetings-api.brevo.com/users/reminders/",
+  "reason": "account reminder defaults loaded automatically when the meeting-type form opens; no flow reads or changes them deliberately"
+ },
+ {
+  "endpoint": "GET outbound-campaign-api.brevo.com/client/permissions",
+  "reason": "account permissions and activated-apps bootstrap loaded automatically by campaign pages"
+ },
+ {
+  "endpoint": "GET plugin.brevo.com/integrations/api/users",
+  "reason": "user/session bootstrap with feature toggles loaded automatically by the integrations app"
+ },
+ {
+  "endpoint": "POST tag-engine.brevo.com/tags-entity",
+  "reason": "tags for the rows of the automation list, fetched automatically when the list renders"
+ },
+ {
+  "endpoint": "GET transactional-app-backend-sms.brevo.com/api/sms/tags",
+  "reason": "tag filter options loaded automatically with the SMS logs page"
+ },
+ {
+  "endpoint": "GET transactional-app-backend.brevo.com/api/email/logs/filters/data",
+  "reason": "tag and sender filter options loaded automatically with the email logs page"
+ },
+ {
+  "endpoint": "GET unified-campaign-creation.brevo.com/marketing-sms/flow/status",
+  "reason": "feature flag for the unified SMS creation flow, loaded automatically"
+ },
+ {
+  "endpoint": "GET unified-campaign-creation.brevo.com/marketing-sms/shortener-domains",
+  "reason": "reference list of public URL-shortener domains auto-loaded by the SMS editor for link validation, not a user action"
+ },
+ {
+  "endpoint": "GET unified-campaign-creation.brevo.com/marketing-sms/sub-domain",
+  "reason": "account short-link subdomain auto-loaded when the SMS editor opens; page configuration, not a user action"
+ },
+ {
+  "endpoint": "GET unified-campaign-creation.brevo.com/sms-campaigns/api/account-details",
+  "reason": "profile-complete and SMS-disabled flags loaded to gate the SMS listing UI, app bootstrap"
+ },
+ {
+  "endpoint": "GET webhooks-backend.brevo.com/userInfo",
+  "reason": "account, plan and locale bootstrap fetched on every webhooks page, not a user action"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1//camp/{{campId}}",
+  "reason": "background automation lookup fired during campaign creation; never returned a response (status None) and no user intent behind it"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/workflow/categories",
+  "reason": "automation category metadata auto-loaded on home and campaign listing pages, not a user action"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/workflow/getCategoryData",
+  "reason": "workflow editor trigger/action palette metadata auto-loaded on home and campaign listing, not a user action"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/workflow/option-info",
+  "reason": "feature toggle flags for the automation editor"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/workflow/premade/check-creatable",
+  "reason": "eligibility flags for premade automation templates auto-loaded on home and campaign listing, not a user action"
+ },
+ {
+  "endpoint": "GET automation.brevo.com/scenarios/getAllSteps",
+  "reason": "filter options (automations and steps, old editor) auto-loaded by the automation logs pages; per-automation steps are covered by automation.list_workflow_steps"
+ },
+ {
+  "endpoint": "POST automation.brevo.com/web/activate",
+  "reason": "app activation call fired automatically when the automation onboarding page opens, no user input"
+ },
+ {
+  "endpoint": "POST sdm-backend.brevo.com/api/entri/check-domain",
+  "reason": "auto-run detection of the domain's DNS provider for the third-party Entri setup widget; carries a short-lived Entri token"
+ },
+ {
+  "endpoint": "GET sdm-backend.brevo.com/api/entri/get-token",
+  "reason": "fetches a token for the third-party Entri DNS widget; credential plumbing, not a user action"
+ },
+ {
+  "endpoint": "GET sdm-backend.brevo.com/api/ip/list/available",
+  "reason": "dropdown options (dedicated IPs) auto-loaded by the add-domain form; returned empty"
+ },
+ {
+  "endpoint": "GET user-activity.brevo.com/api/org-members",
+  "reason": "user filter options auto-loaded by the activity logs page; team listing already covered by user.list_team_members"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/settings/get-attributes",
+  "reason": "contact attribute picker data auto-loaded by the automation editor; attributes covered by contacts.list_contact_attributes"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/workflow/actiondata/{{actiondataId}}/{{actiondataId_2}}",
+  "reason": "step form definition auto-loaded by the automation editor when a step is added (ids 2/0, 8/0); editor internals, not a user action on its own"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/workflow/listing/filter",
+  "reason": "automation filter dropdown auto-loaded by the automation messages page; automations listed by automation.list_automation_workflows"
+ },
+ {
+  "endpoint": "POST workflow-apis.brevo.com/v1/workflow/sendEvent",
+  "reason": "product analytics tracking events (e.g. 'workflow created'), not a user action"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/workflow/tracker-check",
+  "reason": "background check the automation editor runs on load (returns only a status flag), not a user action"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/workflow/triggerdata/{{triggerdataId}}/{{triggerdataId_2}}",
+  "reason": "editor UI metadata: form presentation (inputs, preferences, required fields) for rendering a trigger panel; no flow, not a user action"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/workflow/unified-ddl",
+  "reason": "editor UI component configuration (dropdown/label/sidebar settings) loaded automatically, not a user action"
+ },
+ {
+  "endpoint": "GET workflow-apis.brevo.com/v1/workflow/{{workflowId}}/goto-mapping",
+  "reason": "linked-workflow count fetched automatically on every automation page (list, edit, settings, stats) for UI rendering, not a user action"
+ }
+]

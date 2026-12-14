@@ -1,0 +1,2882 @@
+{
+ "account.get_account": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:15.023440Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "2053447534c2"
+ },
+ "account.get_account_activity": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:46:15.971715Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: plan_gated: HTTP 400: {'code': 'bad_request', 'message': 'Upgrade to Enterprise plan to access this API.'}",
+  "fingerprint": "911bc33e8f0e"
+ },
+ "account.get_compliance_validation_status": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:09.467610Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "863b7316c5ca"
+ },
+ "account.get_profile_information": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:10.435615Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "e3809d632cf2"
+ },
+ "automation.get_automation_catalog": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:16.994316Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "e10f4a8c2f83"
+ },
+ "automation.get_processing_status": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:11.493473Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "6e3a7c6b9050"
+ },
+ "automation.list_automation_workflows": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:12.468941Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "80f4f74e6582"
+ },
+ "automation.list_condition_events": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:13.423809Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "ba7de864b1a2"
+ },
+ "automation.list_workflows": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:17.699309Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "096369031945"
+ },
+ "billing.get_current_subscription": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:14.412045Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "c39f45ef4530"
+ },
+ "branding.get_brand": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:18.740385Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "01059ea99c16"
+ },
+ "branding.get_social_icons": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:19.666619Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "5985a6866bc0"
+ },
+ "companies.add_company": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:31.050576Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 tasks lifecycle: create task, read, edit and link to deal and company, timelines, mark done (internal CRM API)",
+  "fingerprint": "2b19d81bab19"
+ },
+ "companies.create_company": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705371Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task crm: In Brevo's CRM, create a company called 'zz-agent-203955 Inc' and a deal called 'zz-agent-203955 deal' linked to that company.",
+  "fingerprint": "adce5e3476d1"
+ },
+ "companies.create_company_attribute": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:58.166788Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 company attributes lifecycle: create custom text attribute, list, relabel",
+  "fingerprint": "60f7b5365df1"
+ },
+ "companies.delete_company": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:41.522586Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 tasks lifecycle: create task, read, edit and link to deal and company, timelines, mark done (internal CRM API) cleanup",
+  "fingerprint": "29c1eb9eb1fb"
+ },
+ "companies.delete_company_attribute": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:01.022790Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 company attributes lifecycle: create custom text attribute, list, relabel cleanup",
+  "fingerprint": "0b50f3f89178"
+ },
+ "companies.delete_company_by_id": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705586Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task cleanup: Clean up the Brevo test data: delete the email campaign, the deal, the company, the contact and the contact list whose names or emails contain 'zz-agent-203955'. I am asking you to delete these, and only these.",
+  "fingerprint": "cdb128da0c69"
+ },
+ "companies.edit_company_attributes": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:49.420019Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 companies lifecycle: create, read, rename, link contact, timeline, search (internal CRM API)",
+  "fingerprint": "c18f1ef6e305"
+ },
+ "companies.get_company_by_id": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:25.687559Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "crm lifecycle: company, deal, note",
+  "fingerprint": "dbda7ab9e151"
+ },
+ "companies.get_company_details": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:24.578396Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 deals lifecycle: create deal in default pipeline, edit, move stage, link company, list (internal CRM API)",
+  "fingerprint": "e62b5cd63425"
+ },
+ "companies.get_company_timeline": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:36.637234Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 tasks lifecycle: create task, read, edit and link to deal and company, timelines, mark done (internal CRM API)",
+  "fingerprint": "430d7cd0c4ff"
+ },
+ "companies.get_company_with_associations": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:48.379045Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 companies lifecycle: create, read, rename, link contact, timeline, search (internal CRM API)",
+  "fingerprint": "92d113d72ae3"
+ },
+ "companies.link_contacts_to_company": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:50.402867Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 companies lifecycle: create, read, rename, link contact, timeline, search (internal CRM API)",
+  "fingerprint": "3c3e7c0d6046"
+ },
+ "companies.list_companies": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705692Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task cleanup: Clean up the Brevo test data: delete the email campaign, the deal, the company, the contact and the contact list whose names or emails contain 'zz-agent-203955'. I am asking you to delete these, and only these.",
+  "fingerprint": "bcc2d64df06b"
+ },
+ "companies.list_companies_for_contact": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:23.229704Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact lifecycle: add contact, profile reads, list membership, bulk edit, notes",
+  "fingerprint": "e1753f0fb71a"
+ },
+ "companies.list_company_contacts": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:51.373910Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 companies lifecycle: create, read, rename, link contact, timeline, search (internal CRM API)",
+  "fingerprint": "3f9defa94a73"
+ },
+ "companies.list_company_import_fields": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:16.496015Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "1c8eec22b629"
+ },
+ "companies.list_crm_attributes_companies": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:21.603991Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "bfe72d8f08a2"
+ },
+ "companies.rename_company_attribute": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:00.088503Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 company attributes lifecycle: create custom text attribute, list, relabel",
+  "fingerprint": "a9830777e6f3"
+ },
+ "companies.search_companies": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:54.380375Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 companies lifecycle: create, read, rename, link contact, timeline, search (internal CRM API)",
+  "fingerprint": "74e821ddd96b"
+ },
+ "companies.update_companies_link_unlink_by_id": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:23.829184Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 deals lifecycle: create deal in default pipeline, edit, move stage, link company, list (internal CRM API)",
+  "fingerprint": "6ed81cbf0dc6"
+ },
+ "companies.update_company_by_id": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:26.499482Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "crm lifecycle: company, deal, note",
+  "fingerprint": "5bdcabbb819b"
+ },
+ "consent_groups.get_consent_groups": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:46:22.362250Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: plan_gated: HTTP 403: {'code': 'CONSENT_GROUP_NOT_ENABLED', 'message': 'consent group is not enabled for this client'}",
+  "fingerprint": "2b022acb6f15"
+ },
+ "contacts.add_contact": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:16.323713Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact lifecycle: add contact, profile reads, list membership, bulk edit, notes",
+  "fingerprint": "ab7ee2f73aa5"
+ },
+ "contacts.add_contact_to_list": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:19.381908Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "contacts lifecycle: folder, list, contact, membership",
+  "fingerprint": "4812ce54228d"
+ },
+ "contacts.add_contacts_to_lists": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:24.231988Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact lifecycle: add contact, profile reads, list membership, bulk edit, notes",
+  "fingerprint": "60e7f1535ac8"
+ },
+ "contacts.assign_contacts_to_owner": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:26.502732Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact lifecycle: add contact, profile reads, list membership, bulk edit, notes",
+  "fingerprint": "058265f20452"
+ },
+ "contacts.blocklist_contacts": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:10.780567Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 contact profile edits: subscription, details, list membership link/unlink, bulk blocklist",
+  "fingerprint": "98fd7863f613"
+ },
+ "contacts.bulk_edit_contact_attribute": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:25.418608Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact lifecycle: add contact, profile reads, list membership, bulk edit, notes",
+  "fingerprint": "cda0f4dca1a7"
+ },
+ "contacts.check_list_automation_dependencies": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:44.625757Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private lists lifecycle: list folders, create, rename, move, duplicate (internal lists API)",
+  "fingerprint": "a7b77c2118c0"
+ },
+ "contacts.check_list_folder_automation_dependencies": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:40.068429Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private lists lifecycle: list folders, create, rename, move, duplicate (internal lists API)",
+  "fingerprint": "40764cc60258"
+ },
+ "contacts.check_segment_automation_dependencies": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.833828Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task cleanup_private: Clean up Brevo test data: delete the contact segments, segment folders, saved contact views and contact lists whose names contain 'zz-agent-215515' (including copies). I am asking you to delete these, and only these.",
+  "fingerprint": "7c057546a346"
+ },
+ "contacts.create_contact": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705085Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task contact: Add a new contact with email zz-agent-203955@example.com and first name Agent to the Brevo list named 'zz-agent-203955'.",
+  "fingerprint": "ffeed7413d04"
+ },
+ "contacts.create_contact_attribute": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:10.888270Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact attribute lifecycle: create text attribute, list, delete",
+  "fingerprint": "c3674f4fc080"
+ },
+ "contacts.create_contact_list": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.833235Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task duplicate_list: In Brevo, create a contact list named 'zz-agent-215515' and then make a duplicate of it.",
+  "fingerprint": "a366fe126cd0"
+ },
+ "contacts.create_contact_view": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.833095Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task view: Save a contact table view in Brevo named 'zz-agent-215515' (any columns are fine).",
+  "fingerprint": "98876dc7c334"
+ },
+ "contacts.create_folder": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:10.954040Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "contacts lifecycle: folder, list, contact, membership",
+  "fingerprint": "5bf858b082b2"
+ },
+ "contacts.create_list": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705006Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task list: In our Brevo account, create a contact list named 'zz-agent-203955'. Put it in an existing folder if you need one.",
+  "fingerprint": "c5789856777f"
+ },
+ "contacts.create_list_folder": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:39.102672Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private lists lifecycle: list folders, create, rename, move, duplicate (internal lists API)",
+  "fingerprint": "bdf64d77bd8e"
+ },
+ "contacts.create_segment": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.832905Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task segment: In our Brevo account, create a contact segment named 'zz-agent-215515' that matches contacts whose JOB_TITLE equals 'zz-agent-test'. Create a new segment folder named 'zz-agent-215515' for it first.",
+  "fingerprint": "8f773c730de6"
+ },
+ "contacts.create_segment_folder": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.832844Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task segment: In our Brevo account, create a contact segment named 'zz-agent-215515' that matches contacts whose JOB_TITLE equals 'zz-agent-test'. Create a new segment folder named 'zz-agent-215515' for it first.",
+  "fingerprint": "e60f5e6ad53f"
+ },
+ "contacts.delete_attribute_group": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:09.796615Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private attribute groups lifecycle: create, list, rename contact attribute group cleanup",
+  "fingerprint": "1580fa06adcc"
+ },
+ "contacts.delete_contact": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705598Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task cleanup: Clean up the Brevo test data: delete the email campaign, the deal, the company, the contact and the contact list whose names or emails contain 'zz-agent-203955'. I am asking you to delete these, and only these.",
+  "fingerprint": "52874b1c8346"
+ },
+ "contacts.delete_contact_attribute": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:12.956167Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact attribute lifecycle: create text attribute, list, delete cleanup",
+  "fingerprint": "2a7516fb2b5b"
+ },
+ "contacts.delete_contact_list": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:51.784678Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private lists lifecycle: list folders, create, rename, move, duplicate (internal lists API) cleanup",
+  "fingerprint": "4089a4541eb2"
+ },
+ "contacts.delete_contact_view": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.833940Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task cleanup_private: Clean up Brevo test data: delete the contact segments, segment folders, saved contact views and contact lists whose names contain 'zz-agent-215515' (including copies). I am asking you to delete these, and only these.",
+  "fingerprint": "6ae329e07d25"
+ },
+ "contacts.delete_folder": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:23.841802Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "contacts lifecycle: folder, list, contact, membership cleanup",
+  "fingerprint": "6a8c1505437f"
+ },
+ "contacts.delete_list": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.834035Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task cleanup_private: Clean up Brevo test data: delete the contact segments, segment folders, saved contact views and contact lists whose names contain 'zz-agent-215515' (including copies). I am asking you to delete these, and only these.",
+  "fingerprint": "4f1b6698c112"
+ },
+ "contacts.delete_list_folder": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:53.743318Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private lists lifecycle: list folders, create, rename, move, duplicate (internal lists API) cleanup",
+  "fingerprint": "80a7ab15990d"
+ },
+ "contacts.delete_segment": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.833889Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task cleanup_private: Clean up Brevo test data: delete the contact segments, segment folders, saved contact views and contact lists whose names contain 'zz-agent-215515' (including copies). I am asking you to delete these, and only these.",
+  "fingerprint": "963fab181e64"
+ },
+ "contacts.delete_segment_folder": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.834069Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task cleanup_private: Clean up Brevo test data: delete the contact segments, segment folders, saved contact views and contact lists whose names contain 'zz-agent-215515' (including copies). I am asking you to delete these, and only these.",
+  "fingerprint": "9282f2524694"
+ },
+ "contacts.duplicate_contact_list": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.833294Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task duplicate_list: In Brevo, create a contact list named 'zz-agent-215515' and then make a duplicate of it.",
+  "fingerprint": "fa32d6b3a7e4"
+ },
+ "contacts.duplicate_segment": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:52:01.320512Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private segments lifecycle: segment folders, create, rename, conditions, duplicate, move, counts",
+  "fingerprint": "3645faa75e6b"
+ },
+ "contacts.get_attributes": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.832621Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task segment: In our Brevo account, create a contact segment named 'zz-agent-215515' that matches contacts whose JOB_TITLE equals 'zz-agent-test'. Create a new segment folder named 'zz-agent-215515' for it first.",
+  "fingerprint": "1d39fd26f05c"
+ },
+ "contacts.get_contact_activity": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:20.384980Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact lifecycle: add contact, profile reads, list membership, bulk edit, notes",
+  "fingerprint": "8a36e70c40fc"
+ },
+ "contacts.get_contact_attribute_layout": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:17.429328Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "4bdd2de91c99"
+ },
+ "contacts.get_contact_info": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705256Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task contact: Add a new contact with email zz-agent-203955@example.com and first name Agent to the Brevo list named 'zz-agent-203955'.",
+  "fingerprint": "a7df9f0aaaad"
+ },
+ "contacts.get_contact_object_schema": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:18.467660Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "991d1def8107"
+ },
+ "contacts.get_contact_profile_summary": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:17.255566Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact lifecycle: add contact, profile reads, list membership, bulk edit, notes",
+  "fingerprint": "1de79a9b555b"
+ },
+ "contacts.get_contacts": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705714Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task cleanup: Clean up the Brevo test data: delete the email campaign, the deal, the company, the contact and the contact list whose names or emails contain 'zz-agent-203955'. I am asking you to delete these, and only these.",
+  "fingerprint": "366194e8b5e0"
+ },
+ "contacts.get_contacts_from_list": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705147Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task contact: Add a new contact with email zz-agent-203955@example.com and first name Agent to the Brevo list named 'zz-agent-203955'.",
+  "fingerprint": "ef74a47f1dae"
+ },
+ "contacts.get_folder": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:11.681882Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "contacts lifecycle: folder, list, contact, membership",
+  "fingerprint": "b73d792deb4e"
+ },
+ "contacts.get_folders": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.704720Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task list: In our Brevo account, create a contact list named 'zz-agent-203955'. Put it in an existing folder if you need one.",
+  "fingerprint": "e58ce4a70c33"
+ },
+ "contacts.get_list": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.833378Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task duplicate_list: In Brevo, create a contact list named 'zz-agent-215515' and then make a duplicate of it.",
+  "fingerprint": "c4705a12aaae"
+ },
+ "contacts.get_lists": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.834298Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task cleanup_private: Clean up Brevo test data: delete the contact segments, segment folders, saved contact views and contact lists whose names contain 'zz-agent-215515' (including copies). I am asking you to delete these, and only these.",
+  "fingerprint": "d086cb4d4dd1"
+ },
+ "contacts.get_segment_counts": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:52:05.036457Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private segments lifecycle: segment folders, create, rename, conditions, duplicate, move, counts",
+  "fingerprint": "206b33225da7"
+ },
+ "contacts.get_segments": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.833716Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task cleanup_private: Clean up Brevo test data: delete the contact segments, segment folders, saved contact views and contact lists whose names contain 'zz-agent-215515' (including copies). I am asking you to delete these, and only these.",
+  "fingerprint": "d9d52cae6505"
+ },
+ "contacts.list_consent_groups": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:19.452363Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "89da588c92b1"
+ },
+ "contacts.list_contact_attribute_fields": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.832673Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task segment: In our Brevo account, create a contact segment named 'zz-agent-215515' that matches contacts whose JOB_TITLE equals 'zz-agent-test'. Create a new segment folder named 'zz-agent-215515' for it first.",
+  "fingerprint": "caf4717ec9f8"
+ },
+ "contacts.list_contact_attributes": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:11.783817Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact attribute lifecycle: create text attribute, list, delete",
+  "fingerprint": "1579ecfaa148"
+ },
+ "contacts.list_contact_list_folders": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.833181Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task duplicate_list: In Brevo, create a contact list named 'zz-agent-215515' and then make a duplicate of it.",
+  "fingerprint": "28f2d3d45920"
+ },
+ "contacts.list_contact_owners": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:23.252207Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "793887bf5a7b"
+ },
+ "contacts.list_contact_views": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.834220Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task cleanup_private: Clean up Brevo test data: delete the contact segments, segment folders, saved contact views and contact lists whose names contain 'zz-agent-215515' (including copies). I am asking you to delete these, and only these.",
+  "fingerprint": "576b1a09a702"
+ },
+ "contacts.list_contact_visited_webpages": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:21.398248Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact lifecycle: add contact, profile reads, list membership, bulk edit, notes",
+  "fingerprint": "fe9b5b8326c1"
+ },
+ "contacts.list_lists_by_folder": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:24.241895Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "e0e8210e76ac"
+ },
+ "contacts.list_segment_folders": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.834173Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task cleanup_private: Clean up Brevo test data: delete the contact segments, segment folders, saved contact views and contact lists whose names contain 'zz-agent-215515' (including copies). I am asking you to delete these, and only these.",
+  "fingerprint": "81a29b862277"
+ },
+ "contacts.list_segments": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.834118Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task cleanup_private: Clean up Brevo test data: delete the contact segments, segment folders, saved contact views and contact lists whose names contain 'zz-agent-215515' (including copies). I am asking you to delete these, and only these.",
+  "fingerprint": "f306b0b5ada0"
+ },
+ "contacts.move_contact_list_to_folder": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:45.596123Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private lists lifecycle: list folders, create, rename, move, duplicate (internal lists API)",
+  "fingerprint": "c61d321ca5c4"
+ },
+ "contacts.move_segment_to_folder": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:52:02.281496Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private segments lifecycle: segment folders, create, rename, conditions, duplicate, move, counts",
+  "fingerprint": "a4946cb2de32"
+ },
+ "contacts.preview_contacts": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:18.135336Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact lifecycle: add contact, profile reads, list membership, bulk edit, notes",
+  "fingerprint": "5dd04a4484a5"
+ },
+ "contacts.recalculate_list_counts": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:49.535719Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private lists lifecycle: list folders, create, rename, move, duplicate (internal lists API)",
+  "fingerprint": "9e39bf9c2191"
+ },
+ "contacts.refresh_segment_count": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:52:04.075775Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private segments lifecycle: segment folders, create, rename, conditions, duplicate, move, counts",
+  "fingerprint": "1d59fb6bb7c1"
+ },
+ "contacts.remove_contact_from_list": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:21.240875Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "contacts lifecycle: folder, list, contact, membership",
+  "fingerprint": "adc8b9c895dd"
+ },
+ "contacts.rename_contact_list": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:42.284991Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private lists lifecycle: list folders, create, rename, move, duplicate (internal lists API)",
+  "fingerprint": "28dbc5717ea8"
+ },
+ "contacts.rename_contact_view": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:35.234220Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact views lifecycle: create, list, rename, update layout and filter",
+  "fingerprint": "6f9876bf47b1"
+ },
+ "contacts.rename_list_folder": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:47.718918Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private lists lifecycle: list folders, create, rename, move, duplicate (internal lists API)",
+  "fingerprint": "5e99bbdca124"
+ },
+ "contacts.rename_segment": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:59.382113Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private segments lifecycle: segment folders, create, rename, conditions, duplicate, move, counts",
+  "fingerprint": "9db720ba5b12"
+ },
+ "contacts.rename_segment_folder": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:56.404972Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private segments lifecycle: segment folders, create, rename, conditions, duplicate, move, counts",
+  "fingerprint": "74d077df1342"
+ },
+ "contacts.search_contact_lists": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:48.635880Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private lists lifecycle: list folders, create, rename, move, duplicate (internal lists API)",
+  "fingerprint": "314b7ba8a50b"
+ },
+ "contacts.search_contacts": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:57:14.832737Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T215515Z/report.json"
+  ],
+  "note": "task segment: In our Brevo account, create a contact segment named 'zz-agent-215515' that matches contacts whose JOB_TITLE equals 'zz-agent-test'. Create a new segment folder named 'zz-agent-215515' for it first.",
+  "fingerprint": "fec7cad6b66b"
+ },
+ "contacts.update_attribute_group": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:08.992941Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private attribute groups lifecycle: create, list, rename contact attribute group",
+  "fingerprint": "03ab392f0463"
+ },
+ "contacts.update_contact": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705228Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task contact: Add a new contact with email zz-agent-203955@example.com and first name Agent to the Brevo list named 'zz-agent-203955'.",
+  "fingerprint": "539be1674b29"
+ },
+ "contacts.update_contact_details": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:06.368397Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 contact profile edits: subscription, details, list membership link/unlink, bulk blocklist",
+  "fingerprint": "46343dc0f450"
+ },
+ "contacts.update_contact_email_subscription": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:05.263585Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 contact profile edits: subscription, details, list membership link/unlink, bulk blocklist",
+  "fingerprint": "ef59ee322d08"
+ },
+ "contacts.update_contact_list_membership": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:09.868276Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 contact profile edits: subscription, details, list membership link/unlink, bulk blocklist",
+  "fingerprint": "6d7ea74819eb"
+ },
+ "contacts.update_contact_view": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:36.232179Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact views lifecycle: create, list, rename, update layout and filter",
+  "fingerprint": "6b9b2866f340"
+ },
+ "contacts.update_folder": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:12.691282Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "contacts lifecycle: folder, list, contact, membership",
+  "fingerprint": "51cace9ec407"
+ },
+ "contacts.update_list": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:15.484945Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "contacts lifecycle: folder, list, contact, membership",
+  "fingerprint": "c8db1b383005"
+ },
+ "contacts.update_segment_conditions": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:52:00.353404Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private segments lifecycle: segment folders, create, rename, conditions, duplicate, move, counts",
+  "fingerprint": "93e44601f484"
+ },
+ "content.create_media_folder": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:50.348829Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 media library lifecycle: create folders, list, rename folder, import image from URL, rename and move file",
+  "fingerprint": "03a1c0498c1c"
+ },
+ "content.delete_media_item": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:59.850959Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 media library lifecycle: create folders, list, rename folder, import image from URL, rename and move file cleanup",
+  "fingerprint": "7ed265a10bc6"
+ },
+ "content.import_media_from_url": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:54.341438Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 media library lifecycle: create folders, list, rename folder, import image from URL, rename and move file",
+  "fingerprint": "86ebf75a6f32"
+ },
+ "content.list_library_files": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:57.199311Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 media library lifecycle: create folders, list, rename folder, import image from URL, rename and move file",
+  "fingerprint": "fe62d6879f6a"
+ },
+ "content.move_media_file_to_folder": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:56.232326Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 media library lifecycle: create folders, list, rename folder, import image from URL, rename and move file",
+  "fingerprint": "af41d6a13250"
+ },
+ "content.rename_media_file": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:55.279564Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 media library lifecycle: create folders, list, rename folder, import image from URL, rename and move file",
+  "fingerprint": "3634d2909a57"
+ },
+ "content.rename_media_folder": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:52.201168Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 media library lifecycle: create folders, list, rename folder, import image from URL, rename and move file",
+  "fingerprint": "e2c195cdaddc"
+ },
+ "coupons.get_coupon_collections": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:46:27.506991Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: client_error: HTTP 403: {'message': 'Forbidden'}",
+  "fingerprint": "4cd0acde2f77"
+ },
+ "crm.create_attribute_group": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:06.827055Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private attribute groups lifecycle: create, list, rename contact attribute group",
+  "fingerprint": "a135c69a0c8c"
+ },
+ "crm.list_account_users": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:05.948994Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private attribute groups lifecycle: create, list, rename contact attribute group",
+  "fingerprint": "905ad7098644"
+ },
+ "crm.list_attribute_groups": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:07.938692Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private attribute groups lifecycle: create, list, rename contact attribute group",
+  "fingerprint": "92fa26c050ca"
+ },
+ "crm.list_crm_attributes": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:59.163345Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 company attributes lifecycle: create custom text attribute, list, relabel",
+  "fingerprint": "4ee4ce396b18"
+ },
+ "custom_objects.list_object_types": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:31.116302Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "f4a826ab09e5"
+ },
+ "deals.create_crm_deal": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705389Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task crm: In Brevo's CRM, create a company called 'zz-agent-203955 Inc' and a deal called 'zz-agent-203955 deal' linked to that company.",
+  "fingerprint": "2a9742bd6e38"
+ },
+ "deals.create_deal": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:29.910707Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 tasks lifecycle: create task, read, edit and link to deal and company, timelines, mark done (internal CRM API)",
+  "fingerprint": "5ae35aed208c"
+ },
+ "deals.delete_crm_deal_by_id": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705574Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task cleanup: Clean up the Brevo test data: delete the email campaign, the deal, the company, the contact and the contact list whose names or emails contain 'zz-agent-203955'. I am asking you to delete these, and only these.",
+  "fingerprint": "2d637b5bb6eb"
+ },
+ "deals.delete_deals": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:40.504752Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 tasks lifecycle: create task, read, edit and link to deal and company, timelines, mark done (internal CRM API) cleanup",
+  "fingerprint": "25eb70b3b1fc"
+ },
+ "deals.get_crm_deal_by_id": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705407Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task crm: In Brevo's CRM, create a company called 'zz-agent-203955 Inc' and a deal called 'zz-agent-203955 deal' linked to that company.",
+  "fingerprint": "6f38c1575d65"
+ },
+ "deals.get_crm_pipeline_details_all": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:28.511910Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "7dc15948b4f6"
+ },
+ "deals.get_deal_timeline": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:35.885680Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 tasks lifecycle: create task, read, edit and link to deal and company, timelines, mark done (internal CRM API)",
+  "fingerprint": "2f212a99577d"
+ },
+ "deals.list_company_deals": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:25.558822Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 deals lifecycle: create deal in default pipeline, edit, move stage, link company, list (internal CRM API)",
+  "fingerprint": "e552441ae465"
+ },
+ "deals.list_crm_attributes_deals": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:29.468965Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "b778beb2fb94"
+ },
+ "deals.list_crm_deals": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705660Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task cleanup: Clean up the Brevo test data: delete the email campaign, the deal, the company, the contact and the contact list whose names or emails contain 'zz-agent-203955'. I am asking you to delete these, and only these.",
+  "fingerprint": "060d9d370400"
+ },
+ "deals.list_crm_pipeline_details": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:31.283992Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "15b327ceec3e"
+ },
+ "deals.list_deal_attributes": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:17.115198Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 deals lifecycle: create deal in default pipeline, edit, move stage, link company, list (internal CRM API)",
+  "fingerprint": "d382e7b11d04"
+ },
+ "deals.list_deals_for_contact": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:22.166263Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact lifecycle: add contact, profile reads, list membership, bulk edit, notes",
+  "fingerprint": "7878830b3365"
+ },
+ "deals.list_pipeline_deals": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:26.519718Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 deals lifecycle: create deal in default pipeline, edit, move stage, link company, list (internal CRM API)",
+  "fingerprint": "197d1b611557"
+ },
+ "deals.list_pipeline_templates": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:33.145970Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "149266da0992"
+ },
+ "deals.list_pipelines": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:28.822207Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 tasks lifecycle: create task, read, edit and link to deal and company, timelines, mark done (internal CRM API)",
+  "fingerprint": "ed59dbf46409"
+ },
+ "deals.move_deal_to_stage": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:22.851959Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 deals lifecycle: create deal in default pipeline, edit, move stage, link company, list (internal CRM API)",
+  "fingerprint": "5477455d148a"
+ },
+ "deals.update_crm_deal_by_id": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:29.381214Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "crm lifecycle: company, deal, note",
+  "fingerprint": "24aa6e47f620"
+ },
+ "deals.update_deal_attributes": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:21.601624Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 deals lifecycle: create deal in default pipeline, edit, move stage, link company, list (internal CRM API)",
+  "fingerprint": "6d5928193812"
+ },
+ "domains.get_domains": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:32.176352Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "e7dca0708098"
+ },
+ "domains.list_sender_domains": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:35.219635Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "25bcff0563c8"
+ },
+ "domains.search_sending_domains": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:36.319660Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "851722641132"
+ },
+ "ecommerce.get_categories": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:46:33.091901Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: plan_gated: HTTP 403: {'message': 'Your eCommerce section is not yet activated.', 'code': 'permission_denied'}",
+  "fingerprint": "b2a406cb00a1"
+ },
+ "ecommerce.get_ecommerce_config_display_currency": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:46:34.083577Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: client_error: HTTP 403: {'message': 'Forbidden'}",
+  "fingerprint": "316de478930d"
+ },
+ "ecommerce.get_orders": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:46:34.982558Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: plan_gated: HTTP 403: {'message': 'Your eCommerce section is not yet activated.', 'code': 'permission_denied'}",
+  "fingerprint": "c40042290a30"
+ },
+ "ecommerce.get_products": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:46:35.896729Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: plan_gated: HTTP 403: {'message': 'Your eCommerce section is not yet activated.', 'code': 'permission_denied'}",
+  "fingerprint": "48af3bdded9e"
+ },
+ "ecommerce.get_wishlists": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:46:36.813344Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: client_error: HTTP 400: {'error': {'code': 'MISSING_CONTACT_IDENTIFIERS', 'status': 400, 'message': 'at least one contact identifier is required'}}",
+  "fingerprint": "8f368da13356"
+ },
+ "ecommerce.list_ecommerce_attribution_metrics": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:46:37.823467Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: client_error: HTTP 403: {'message': 'Forbidden'}",
+  "fingerprint": "0f633c1a5dce"
+ },
+ "email_campaigns.count_campaign_recipients": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:34.505854Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email campaign draft lifecycle: create, subject, recipient count, design, preview, validate, share link, duplicate (internal campaigns and editor APIs; nothing is sent or scheduled)",
+  "fingerprint": "18bd456dc2a0"
+ },
+ "email_campaigns.create_email_campaign": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705290Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task campaign: Create a draft email campaign in Brevo named 'zz-agent-203955' with the subject 'Hello from the catalog', sent from the account's existing sender. Do not send or schedule it.",
+  "fingerprint": "1ffab63fd4a3"
+ },
+ "email_campaigns.create_email_campaign_draft": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:31.522348Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email campaign draft lifecycle: create, subject, recipient count, design, preview, validate, share link, duplicate (internal campaigns and editor APIs; nothing is sent or scheduled)",
+  "fingerprint": "04fa92e536f0"
+ },
+ "email_campaigns.delete_email_campaign": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705560Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task cleanup: Clean up the Brevo test data: delete the email campaign, the deal, the company, the contact and the contact list whose names or emails contain 'zz-agent-203955'. I am asking you to delete these, and only these.",
+  "fingerprint": "b9bb2ab83868"
+ },
+ "email_campaigns.delete_email_campaigns": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:46.214918Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email campaign draft lifecycle: create, subject, recipient count, design, preview, validate, share link, duplicate (internal campaigns and editor APIs; nothing is sent or scheduled) cleanup",
+  "fingerprint": "2917d39c051f"
+ },
+ "email_campaigns.duplicate_email_campaign": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:44.561529Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email campaign draft lifecycle: create, subject, recipient count, design, preview, validate, share link, duplicate (internal campaigns and editor APIs; nothing is sent or scheduled)",
+  "fingerprint": "e7643249f275"
+ },
+ "email_campaigns.get_campaign_share_link": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:41.461908Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email campaign draft lifecycle: create, subject, recipient count, design, preview, validate, share link, duplicate (internal campaigns and editor APIs; nothing is sent or scheduled)",
+  "fingerprint": "7312d56e4643"
+ },
+ "email_campaigns.get_email_campaign": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705353Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task campaign: Create a draft email campaign in Brevo named 'zz-agent-203955' with the subject 'Hello from the catalog', sent from the account's existing sender. Do not send or schedule it.",
+  "fingerprint": "b47dc042440b"
+ },
+ "email_campaigns.get_email_campaign_setup": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:32.533472Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email campaign draft lifecycle: create, subject, recipient count, design, preview, validate, share link, duplicate (internal campaigns and editor APIs; nothing is sent or scheduled)",
+  "fingerprint": "b268f8e61923"
+ },
+ "email_campaigns.get_email_campaigns": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705627Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task cleanup: Clean up the Brevo test data: delete the email campaign, the deal, the company, the contact and the contact list whose names or emails contain 'zz-agent-203955'. I am asking you to delete these, and only these.",
+  "fingerprint": "b1eddfd3e520"
+ },
+ "email_campaigns.list_ai_campaign_sessions": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:42.281232Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email campaign draft lifecycle: create, subject, recipient count, design, preview, validate, share link, duplicate (internal campaigns and editor APIs; nothing is sent or scheduled)",
+  "fingerprint": "200134f45664"
+ },
+ "email_campaigns.list_email_campaigns": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:43.323756Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email campaign draft lifecycle: create, subject, recipient count, design, preview, validate, share link, duplicate (internal campaigns and editor APIs; nothing is sent or scheduled)",
+  "fingerprint": "457deb5138f3"
+ },
+ "email_campaigns.list_recipient_lists": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:38.073734Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "4bb33bd73541"
+ },
+ "email_campaigns.list_recipient_segments": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:39.074975Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "e0e86652cdd1"
+ },
+ "email_campaigns.set_campaign_subject": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:33.522808Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email campaign draft lifecycle: create, subject, recipient count, design, preview, validate, share link, duplicate (internal campaigns and editor APIs; nothing is sent or scheduled)",
+  "fingerprint": "66b12c88db7e"
+ },
+ "email_campaigns.update_email_campaign": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:38.590327Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "email lifecycle: draft campaign and transactional template (nothing is sent)",
+  "fingerprint": "2932e0ea1c80"
+ },
+ "email_campaigns.validate_campaign_content": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:40.491506Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email campaign draft lifecycle: create, subject, recipient count, design, preview, validate, share link, duplicate (internal campaigns and editor APIs; nothing is sent or scheduled)",
+  "fingerprint": "fe6733286108"
+ },
+ "email_editor.get_email_design": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:35.492146Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email campaign draft lifecycle: create, subject, recipient count, design, preview, validate, share link, duplicate (internal campaigns and editor APIs; nothing is sent or scheduled)",
+  "fingerprint": "ece8ebeaa7b9"
+ },
+ "email_editor.preview_email": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:56.229077Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email templates lifecycle: read, duplicate, activate, deactivate, gallery, preview (template created via the documented API, then handled by the internal templates API; nothing is sent)",
+  "fingerprint": "58156b877545"
+ },
+ "email_editor.save_email_design": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:38.554636Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email campaign draft lifecycle: create, subject, recipient count, design, preview, validate, share link, duplicate (internal campaigns and editor APIs; nothing is sent or scheduled)",
+  "fingerprint": "f29849611851"
+ },
+ "event.get_events": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:39.344437Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "6575537f8cc5"
+ },
+ "external_feeds.get_all_external_feeds": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:46:40.385919Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: plan_gated: HTTP 403: {'code': 'permission_denied', 'message': 'This feature is only available to customers with an Enterprise plan. To enable it, please contact your customer success manager.'}",
+  "fingerprint": "a2b9d7631c07"
+ },
+ "files.list_crm_files": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:41.393398Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "6eb7976e8714"
+ },
+ "forms.create_signup_form": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:12.152523Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private sign-up form lifecycle: create, read, rename, update messages, settings and design, duplicate (internal forms API)",
+  "fingerprint": "b09bee3637a3"
+ },
+ "forms.create_unsubscribe_form": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:00.712720Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private unsubscribe form lifecycle: create, read, rename (internal forms API)",
+  "fingerprint": "7a4579ca6ec4"
+ },
+ "forms.delete_form": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:04.990990Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private unsubscribe form lifecycle: create, read, rename (internal forms API) cleanup",
+  "fingerprint": "70f746447d06"
+ },
+ "forms.get_form_details": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:03.407260Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private unsubscribe form lifecycle: create, read, rename (internal forms API)",
+  "fingerprint": "35d9084befb3"
+ },
+ "forms.list_form_contact_attributes": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:40.121152Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "fc05d73ae253"
+ },
+ "forms.list_form_contact_lists": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:41.023451Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "86c888d25106"
+ },
+ "forms.list_form_email_templates": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:41.915977Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "389327fff56a"
+ },
+ "forms.list_subscription_forms": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:43.011024Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "e07c2bf80b91"
+ },
+ "forms.rename_form": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:02.487250Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private unsubscribe form lifecycle: create, read, rename (internal forms API)",
+  "fingerprint": "74fefc325d02"
+ },
+ "forms.update_form_design": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:50:16.937870Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private sign-up form lifecycle: create, read, rename, update messages, settings and design, duplicate (internal forms API): client_error: HTTP 400: {'message': 'invalid design format'}",
+  "fingerprint": "2f2b7227d4fe"
+ },
+ "forms.update_form_messages": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:14.915300Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private sign-up form lifecycle: create, read, rename, update messages, settings and design, duplicate (internal forms API)",
+  "fingerprint": "b5cdacfd7da0"
+ },
+ "forms.update_form_settings": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:15.973703Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private sign-up form lifecycle: create, read, rename, update messages, settings and design, duplicate (internal forms API)",
+  "fingerprint": "f2f52d68bfd4"
+ },
+ "inbound_parsing.get_inbound_email_events": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:42.293890Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "c56153fced58"
+ },
+ "integrations.list_app_store_categories": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:44.044498Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "b786c4fac410"
+ },
+ "integrations.list_installed_integrations": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:45.056744Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "b98722b409db"
+ },
+ "integrations.search_app_store": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:46.307214Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "2e7fbb8f6067"
+ },
+ "loyalty.list_loyalty_programs": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:47.271448Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "036ef133727a"
+ },
+ "master_account.get_corporate_invited_users_list": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:46:43.156481Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: plan_gated: HTTP 403: {'message': 'Current account is not a corporate user', 'code': 'permission_denied'}",
+  "fingerprint": "731d22724f4c"
+ },
+ "master_account.get_corporate_ip": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:46:43.904851Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: plan_gated: HTTP 403: {'message': 'Current account is not a corporate user', 'code': 'permission_denied'}",
+  "fingerprint": "126059cf2eee"
+ },
+ "master_account.get_corporate_master_account": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:46:44.814839Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: plan_gated: HTTP 403: {'message': 'Current account is not a corporate user', 'code': 'permission_denied'}",
+  "fingerprint": "fec627281bef"
+ },
+ "master_account.get_sub_account_groups": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:46:45.805617Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: plan_gated: HTTP 403: {'message': 'Current account is not a corporate user', 'code': 'permission_denied'}",
+  "fingerprint": "8efe1a6c876a"
+ },
+ "meetings.get_booking_settings": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:47:48.219422Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: client_error: HTTP 401: None",
+  "fingerprint": "bc984f9a1749"
+ },
+ "meetings.get_default_availability": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:47:49.190899Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: client_error: HTTP 401: None",
+  "fingerprint": "492f022916ea"
+ },
+ "notes.add_contact_note": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:27.478229Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact lifecycle: add contact, profile reads, list membership, bulk edit, notes",
+  "fingerprint": "9f91ea17f1c7"
+ },
+ "notes.create_crm_note": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:30.240424Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "crm lifecycle: company, deal, note",
+  "fingerprint": "fba1a069d36c"
+ },
+ "notes.delete_contact_note": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:29.489712Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact lifecycle: add contact, profile reads, list membership, bulk edit, notes cleanup",
+  "fingerprint": "37a6d991813a"
+ },
+ "notes.delete_crm_note_by_id": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:32.864395Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "crm lifecycle: company, deal, note cleanup",
+  "fingerprint": "ae91f38065b4"
+ },
+ "notes.edit_contact_note": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:51:28.472157Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private contact lifecycle: add contact, profile reads, list membership, bulk edit, notes",
+  "fingerprint": "31f5762a6f75"
+ },
+ "notes.get_crm_note_by_id": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:30.974793Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "crm lifecycle: company, deal, note",
+  "fingerprint": "11394cb165dd"
+ },
+ "notes.list_crm_notes": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:46.726230Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "bb7ece54b241"
+ },
+ "notes.update_crm_note_by_id": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:31.889388Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "crm lifecycle: company, deal, note",
+  "fingerprint": "f1751cd6386c"
+ },
+ "process.get_processes": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:47.729547Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "f4185c0770b2"
+ },
+ "program.get_lp_list": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:48.443225Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "36c1dc31825a"
+ },
+ "reports.get_carbon_footprint": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:50.089405Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "9edd3b774b70"
+ },
+ "security.list_authorised_ips": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:51.053296Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "98f814e64061"
+ },
+ "senders.get_ips": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:49.171774Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "e752bf3262a1"
+ },
+ "senders.get_senders": {
+  "status": "replayed_ok",
+  "by": "fresh_agent",
+  "at": "2026-12-13T21:52:14.705273Z",
+  "evidence": [
+   "products/brevo/verification/agent/20261213T203955Z/report.json"
+  ],
+  "note": "task campaign: Create a draft email campaign in Brevo named 'zz-agent-203955' with the subject 'Hello from the catalog', sent from the account's existing sender. Do not send or schedule it.",
+  "fingerprint": "53973cdbe53d"
+ },
+ "senders.list_active_senders": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:52.064768Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "ff5f882d2232"
+ },
+ "senders.list_senders": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:47.981288Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email templates lifecycle: read, duplicate, activate, deactivate, gallery, preview (template created via the documented API, then handled by the internal templates API; nothing is sent)",
+  "fingerprint": "e4cba1423947"
+ },
+ "settings.get_smtp_settings": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:54.064454Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "604564a35294"
+ },
+ "settings.get_utm_settings": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:54.964175Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "243a2513aefa"
+ },
+ "settings.list_api_keys": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:55.947408Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "428fa814266d"
+ },
+ "sms_campaigns.create_sms_campaign_draft": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:19.679176Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private SMS campaign draft lifecycle: create, read, rename, edit message (internal SMS campaign API; nothing is sent or scheduled)",
+  "fingerprint": "1345d6c38734"
+ },
+ "sms_campaigns.delete_sms_campaigns": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:25.922170Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private SMS campaign draft lifecycle: create, read, rename, edit message (internal SMS campaign API; nothing is sent or scheduled) cleanup",
+  "fingerprint": "e59f35f9cd33"
+ },
+ "sms_campaigns.edit_sms_message_content": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:22.419922Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private SMS campaign draft lifecycle: create, read, rename, edit message (internal SMS campaign API; nothing is sent or scheduled)",
+  "fingerprint": "15f9ee4d7bda"
+ },
+ "sms_campaigns.get_sms_campaign_draft": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:23.336931Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private SMS campaign draft lifecycle: create, read, rename, edit message (internal SMS campaign API; nothing is sent or scheduled)",
+  "fingerprint": "e94dfcf93f26"
+ },
+ "sms_campaigns.get_sms_campaigns": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:51.025472Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "740b1ff9ba99"
+ },
+ "sms_campaigns.list_sms_campaigns_page": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:24.978168Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private SMS campaign draft lifecycle: create, read, rename, edit message (internal SMS campaign API; nothing is sent or scheduled)",
+  "fingerprint": "e2076b771d4e"
+ },
+ "sms_campaigns.list_verified_sms_sender_ids": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:24.170600Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private SMS campaign draft lifecycle: create, read, rename, edit message (internal SMS campaign API; nothing is sent or scheduled)",
+  "fingerprint": "58833bf219d2"
+ },
+ "sms_campaigns.rename_sms_campaign": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:21.444628Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private SMS campaign draft lifecycle: create, read, rename, edit message (internal SMS campaign API; nothing is sent or scheduled)",
+  "fingerprint": "ebeea35e7b83"
+ },
+ "sms_templates.get_sms_templates": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:51.802657Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "b9001f5dc632"
+ },
+ "tags.list_campaign_tags": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:57.971444Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "370b83835a87"
+ },
+ "tasks.create_task": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:32.116643Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 tasks lifecycle: create task, read, edit and link to deal and company, timelines, mark done (internal CRM API)",
+  "fingerprint": "f0d76aa7a79d"
+ },
+ "tasks.delete_tasks": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:39.521195Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 tasks lifecycle: create task, read, edit and link to deal and company, timelines, mark done (internal CRM API) cleanup",
+  "fingerprint": "d0222e85b3b8"
+ },
+ "tasks.edit_task": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:34.102736Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 tasks lifecycle: create task, read, edit and link to deal and company, timelines, mark done (internal CRM API)",
+  "fingerprint": "55ec5ea2dbdd"
+ },
+ "tasks.get_task": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:38.523297Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 tasks lifecycle: create task, read, edit and link to deal and company, timelines, mark done (internal CRM API)",
+  "fingerprint": "c5549bc83017"
+ },
+ "tasks.list_crm_tasks": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:52.727103Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "ae1890aa99d6"
+ },
+ "tasks.list_crm_tasktypes": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:53.495450Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "329881b0d094"
+ },
+ "tasks.list_task_types": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:27.696677Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 tasks lifecycle: create task, read, edit and link to deal and company, timelines, mark done (internal CRM API)",
+  "fingerprint": "d2b223ca10a8"
+ },
+ "tasks.list_tasks": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:35.074338Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 tasks lifecycle: create task, read, edit and link to deal and company, timelines, mark done (internal CRM API)",
+  "fingerprint": "3c8f9cf2f2db"
+ },
+ "tasks.mark_task_done": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:37.713555Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private2 tasks lifecycle: create task, read, edit and link to deal and company, timelines, mark done (internal CRM API)",
+  "fingerprint": "07ee3b74461d"
+ },
+ "templates.activate_email_templates": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:51.582235Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email templates lifecycle: read, duplicate, activate, deactivate, gallery, preview (template created via the documented API, then handled by the internal templates API; nothing is sent)",
+  "fingerprint": "23331cfbf38e"
+ },
+ "templates.browse_template_gallery": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:54.293895Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email templates lifecycle: read, duplicate, activate, deactivate, gallery, preview (template created via the documented API, then handled by the internal templates API; nothing is sent)",
+  "fingerprint": "e8fa9da78529"
+ },
+ "templates.create_email_template_draft": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:43.462217Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email template draft: create in the web app's template service, read, rename (nothing is sent)",
+  "fingerprint": "721743fe4a5a"
+ },
+ "templates.deactivate_email_templates": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:52.344573Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email templates lifecycle: read, duplicate, activate, deactivate, gallery, preview (template created via the documented API, then handled by the internal templates API; nothing is sent)",
+  "fingerprint": "30c37846aeeb"
+ },
+ "templates.delete_email_templates": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:58.184191Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email templates lifecycle: read, duplicate, activate, deactivate, gallery, preview (template created via the documented API, then handled by the internal templates API; nothing is sent) cleanup",
+  "fingerprint": "49c03aec91ef"
+ },
+ "templates.duplicate_email_templates": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:50.763068Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email templates lifecycle: read, duplicate, activate, deactivate, gallery, preview (template created via the documented API, then handled by the internal templates API; nothing is sent)",
+  "fingerprint": "d8fec907349d"
+ },
+ "templates.get_email_template_details": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:49.753563Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email templates lifecycle: read, duplicate, activate, deactivate, gallery, preview (template created via the documented API, then handled by the internal templates API; nothing is sent)",
+  "fingerprint": "485ee4a0bdf4"
+ },
+ "templates.get_gallery_template_design": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:37.586588Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email campaign draft lifecycle: create, subject, recipient count, design, preview, validate, share link, duplicate (internal campaigns and editor APIs; nothing is sent or scheduled)",
+  "fingerprint": "6ac6b8871168"
+ },
+ "templates.get_ready_template_html": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:55.258133Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email templates lifecycle: read, duplicate, activate, deactivate, gallery, preview (template created via the documented API, then handled by the internal templates API; nothing is sent)",
+  "fingerprint": "8a2a227ed616"
+ },
+ "templates.list_email_templates": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:53.324141Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email templates lifecycle: read, duplicate, activate, deactivate, gallery, preview (template created via the documented API, then handled by the internal templates API; nothing is sent)",
+  "fingerprint": "2d806246441c"
+ },
+ "templates.list_layout_templates": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:49:36.257753Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email campaign draft lifecycle: create, subject, recipient count, design, preview, validate, share link, duplicate (internal campaigns and editor APIs; nothing is sent or scheduled)",
+  "fingerprint": "392ad0d8a342"
+ },
+ "templates.update_email_template_settings": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:44.983435Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email template draft: create in the web app's template service, read, rename (nothing is sent)",
+  "fingerprint": "c4fa28c7dad5"
+ },
+ "transactional_email.get_realtime_activity": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:01.759881Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "72daaea6fff9"
+ },
+ "transactional_email.get_smtp_credentials": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:02.671057Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "06ffe1194fba"
+ },
+ "transactional_email.list_blocked_domains": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:03.668021Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "a28c80cbe142"
+ },
+ "transactional_email.search_email_logs": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:59.956322Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private transactional email logs search (read-only POST; creates nothing)",
+  "fingerprint": "8229435a76a2"
+ },
+ "transactional_emails.create_smtp_template": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:48.763882Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private email templates lifecycle: read, duplicate, activate, deactivate, gallery, preview (template created via the documented API, then handled by the internal templates API; nothing is sent)",
+  "fingerprint": "e65136447e49"
+ },
+ "transactional_emails.delete_smtp_template": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:43.189441Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "email lifecycle: draft campaign and transactional template (nothing is sent) cleanup",
+  "fingerprint": "6cf96e512c8e"
+ },
+ "transactional_emails.get_aggregated_smtp_report": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:54.286469Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "1802ad20a531"
+ },
+ "transactional_emails.get_blocked_domains": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:55.170862Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "76bdc6417024"
+ },
+ "transactional_emails.get_email_event_report": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:56.121771Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "e0062d97119c"
+ },
+ "transactional_emails.get_smtp_report": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:57.069248Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "dc87a0f09e8b"
+ },
+ "transactional_emails.get_smtp_template": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:40.418122Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "email lifecycle: draft campaign and transactional template (nothing is sent)",
+  "fingerprint": "ccf748b80032"
+ },
+ "transactional_emails.get_smtp_templates": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:57.853515Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "cd68f6cf9264"
+ },
+ "transactional_emails.get_transac_blocked_contacts": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:46:58.776404Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "615c2e8be49c"
+ },
+ "transactional_emails.get_transac_emails_list": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:46:59.654858Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: client_error: HTTP 400: {'code': 'missing_parameter', 'message': 'Please pass atleast one of the following filters: email, messageId, templateId'}",
+  "fingerprint": "5164641068c4"
+ },
+ "transactional_emails.update_smtp_template": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:41.356911Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "email lifecycle: draft campaign and transactional template (nothing is sent)",
+  "fingerprint": "f3f7ea14d56a"
+ },
+ "transactional_sms.get_realtime_sms_stats": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:04.593473Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "eb08df2945fb"
+ },
+ "transactional_sms.get_realtime_sms_totals": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:05.593624Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "a7b13efc8bfa"
+ },
+ "transactional_sms.get_sms_events": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:00.576743Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "049e66987d9e"
+ },
+ "transactional_sms.get_transac_aggregated_sms_report": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:01.282765Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "af2af6508117"
+ },
+ "transactional_sms.get_transac_sms_report": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:02.157916Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "4a9d7cf2d4ba"
+ },
+ "transactional_whats_app.get_whatsapp_event_report": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:03.091576Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "f49efe995829"
+ },
+ "user.get_custom_roles": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:47:04.079785Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: plan_gated: HTTP 403: {'code': 'forbidden', 'message': 'custom roles are only available for enterprise sub-accounts'}",
+  "fingerprint": "a30a6db24bd5"
+ },
+ "user.get_invited_users_list": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:04.991948Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "06436a04590b"
+ },
+ "user.list_team_members": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:06.548087Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "94b8413b6f21"
+ },
+ "webhooks.activate_outbound_webhook": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:05.663110Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private outbound webhook lifecycle: create, read, update, deactivate, activate (internal webhooks API)",
+  "fingerprint": "63bb436fde9f"
+ },
+ "webhooks.create_outbound_webhook": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:01.735575Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private outbound webhook lifecycle: create, read, update, deactivate, activate (internal webhooks API)",
+  "fingerprint": "1154e795e485"
+ },
+ "webhooks.create_webhook": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:52:11.855044Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "webhook lifecycle",
+  "fingerprint": "b7516f7069d7"
+ },
+ "webhooks.deactivate_outbound_webhook": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:06.699123Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private outbound webhook lifecycle: create, read, update, deactivate, activate (internal webhooks API)",
+  "fingerprint": "3963cf9c7f7b"
+ },
+ "webhooks.delete_outbound_webhook": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:11.176220Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private outbound webhook lifecycle: create, read, update, deactivate, activate (internal webhooks API) cleanup",
+  "fingerprint": "517899cc906e"
+ },
+ "webhooks.delete_webhook": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:52:14.430725Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "webhook lifecycle cleanup",
+  "fingerprint": "1e069e255f16"
+ },
+ "webhooks.get_outbound_webhook": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:09.231390Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private outbound webhook lifecycle: create, read, update, deactivate, activate (internal webhooks API)",
+  "fingerprint": "acd4ef3f8e87"
+ },
+ "webhooks.get_webhook": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:52:12.564838Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "webhook lifecycle",
+  "fingerprint": "f35985eb36b3"
+ },
+ "webhooks.get_webhooks": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:47:05.902834Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "d8ce18cbc08b"
+ },
+ "webhooks.list_inbound_webhooks": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:48:07.518858Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep",
+  "fingerprint": "2f0f476af12c"
+ },
+ "webhooks.list_outbound_webhooks": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:10.205023Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private outbound webhook lifecycle: create, read, update, deactivate, activate (internal webhooks API)",
+  "fingerprint": "ff40cd8ffdc1"
+ },
+ "webhooks.list_webhook_event_categories": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:00.847754Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private outbound webhook lifecycle: create, read, update, deactivate, activate (internal webhooks API)",
+  "fingerprint": "1f379547bbd9"
+ },
+ "webhooks.update_outbound_webhook": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:50:03.715880Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "private outbound webhook lifecycle: create, read, update, deactivate, activate (internal webhooks API)",
+  "fingerprint": "59b22a0a8e6d"
+ },
+ "webhooks.update_webhook": {
+  "status": "replayed_ok",
+  "by": "replay",
+  "at": "2026-12-13T21:52:13.506477Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "webhook lifecycle",
+  "fingerprint": "c59a6dfd5fd8"
+ },
+ "whats_app_campaigns.get_whats_app_campaigns": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:47:06.830627Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: plan_gated: HTTP 403: {'message': 'plan not eligible for using whatsapp'}",
+  "fingerprint": "8ac57b67d18d"
+ },
+ "whats_app_campaigns.get_whats_app_config": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:47:07.695391Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: plan_gated: HTTP 403: {'message': 'plan not eligible for using whatsapp'}",
+  "fingerprint": "e96eb503d463"
+ },
+ "whats_app_campaigns.get_whats_app_templates": {
+  "status": "replayed_failed",
+  "by": "replay",
+  "at": "2026-12-13T21:47:08.586855Z",
+  "evidence": [
+   "products/brevo/verification/replay/20261213T214614Z-replay.jsonl"
+  ],
+  "note": "read-only sweep: plan_gated: HTTP 403: {'message': 'plan not eligible for using whatsapp'}",
+  "fingerprint": "f1f6f58193c1"
+ }
+}

@@ -1,0 +1,819 @@
+{
+ "actions": [
+  {
+   "id": "automation.get_automation_details",
+   "name": "Get automation details",
+   "description": "Returns one automation's name, description, active/paused status and, once built, its triggers and steps (keyed by step id, with type, links to previous/next step and completeness). Use it to inspect an automation before editing, activating or reporting on it.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/{{workflowId}}/description",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "ID of the automation workflow (from the automations list)."
+     }
+    }
+   },
+   "produces": {
+    "workflowName": "$.name",
+    "description": "$.description",
+    "status": "$.status",
+    "isActive": "$.is_active",
+    "isPaused": "$.is_paused",
+    "triggers": "$.triggers",
+    "steps": "$.actions"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId"
+   },
+   "same_as": "automation.get_workflow",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: view automation settings; automations: view full automation report; automations: create automation from scratch. Called from /automation/edit/1 and /automation/settings/1; 4x 200."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET workflow-apis.brevo.com/v1/workflow/{{workflowId}}/description"
+   }
+  },
+  {
+   "id": "automation.check_automation_activation_readiness",
+   "name": "Check if automation can be activated",
+   "description": "Checks whether an automation is complete enough to be activated and lists incomplete triggers, steps and conditions, plus whether triggers/steps may be deleted. Use it before activating or resuming an automation.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/{{workflowId}}/activatestatus",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "ID of the automation workflow (from the automations list)."
+     }
+    }
+   },
+   "produces": {
+    "canActivate": "$.can_activate",
+    "incompleteTriggers": "$.triggers",
+    "incompleteSteps": "$.actions",
+    "incompleteConditions": "$.conditions"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: activate automation; automations: resume paused automation; automations: add contact action step to automation. Called from /automation/edit/1; 4x 200, response has can_activate plus triggers/actions/conditions (null or lists)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET workflow-apis.brevo.com/v1/workflow/{{workflowId}}/activatestatus"
+   }
+  },
+  {
+   "id": "automation.get_automation_step_stats",
+   "name": "Get automation step statistics",
+   "description": "Returns, for a date range, how many contacts reached each trigger and step of an automation. Use it to see where contacts are in the flow or where they drop off.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/{{workflowId}}/steps-stats",
+    "query": {
+     "from_date": "{{from_date}}",
+     "to_date": "{{to_date}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId",
+     "from_date",
+     "to_date"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "ID of the automation workflow (from the automations list)."
+     },
+     "from_date": {
+      "type": "string",
+      "description": "Start of the period, ISO 8601 UTC (e.g. 2026-12-13T03:00:00Z)."
+     },
+     "to_date": {
+      "type": "string",
+      "description": "End of the period, ISO 8601 UTC (e.g. 2026-12-14T02:59:59Z)."
+     }
+    }
+   },
+   "produces": {
+    "isStatsEmpty": "$.is_stats_empty",
+    "triggerStats": "$.triggers",
+    "stepStats": "$.actions"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: view automation activity and contact statistics. Called from /automation/stats/1 with from_date=2026-12-13T03:00:00Z and to_date=2026-12-14T02:59:59Z in every sample; 2x 200."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET workflow-apis.brevo.com/v1/workflow/{{workflowId}}/steps-stats"
+   }
+  },
+  {
+   "id": "automation.rename_automation",
+   "name": "Rename automation",
+   "description": "Changes an automation's name as shown in the automations list and editor.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/{{workflowId}}/metadata",
+    "query": {},
+    "headers": {},
+    "body": {
+     "workflowId": "{{workflowId}}",
+     "workflow_name": "{{workflow_name}}",
+     "new_editor": true
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId",
+     "workflow_name"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "ID of the automation workflow (from the automations list)."
+     },
+     "workflow_name": {
+      "type": "string",
+      "description": "New name of the automation."
+     }
+    }
+   },
+   "produces": {
+    "ok": "$.status"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: rename automation. Called from /automation/automations with body {workflowId, workflow_name, new_editor: true}; 200 {status: bool}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT workflow-apis.brevo.com/v1/workflow/{{workflowId}}/metadata"
+   }
+  },
+  {
+   "id": "automation.edit_automation_description",
+   "name": "Edit automation description",
+   "description": "Sets the internal description of an automation. The current name must be sent along with it (the same endpoint also renames).",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/{{workflowId}}/metadata",
+    "query": {},
+    "headers": {},
+    "body": {
+     "workflowId": "{{workflowId}}",
+     "workflow_name": "{{workflow_name}}",
+     "description": "{{description}}",
+     "new_editor": true
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId",
+     "workflow_name",
+     "description"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "ID of the automation workflow (from the automations list)."
+     },
+     "workflow_name": {
+      "type": "string",
+      "description": "Name of the automation (keep the current one to only change the description)."
+     },
+     "description": {
+      "type": "string",
+      "description": "New internal description of the automation."
+     }
+    }
+   },
+   "produces": {
+    "ok": "$.status"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId",
+    "workflow_name": "automation.get_automation_details.workflowName"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: edit automation description. Called from /automation/edit/1 with body {workflowId, workflow_name, description, new_editor: true}; 200 {status: bool}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT workflow-apis.brevo.com/v1/workflow/{{workflowId}}/metadata"
+   }
+  },
+  {
+   "id": "automation.activate_automation",
+   "name": "Activate or resume automation",
+   "description": "Starts an automation for real contacts, or resumes a paused one. Check readiness first with automation.check_automation_activation_readiness.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/{{workflowId}}/status",
+    "query": {},
+    "headers": {},
+    "body": {
+     "status": "active"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "ID of the automation workflow (from the automations list)."
+     }
+    }
+   },
+   "produces": {
+    "ok": "$.status"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId"
+   },
+   "same_as": "automation.update_workflow_status",
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "Contacts start entering the automation and receive its messages and actions."
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: resume paused automation. Body {status: 'active'} observed; 200 {status: bool}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT workflow-apis.brevo.com/v1/workflow/{{workflowId}}/status"
+   }
+  },
+  {
+   "id": "automation.pause_automation",
+   "name": "Pause automation",
+   "description": "Pauses an active automation so no new contacts enter it.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/{{workflowId}}/status",
+    "query": {},
+    "headers": {},
+    "body": {
+     "status": "pause"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "ID of the automation workflow (from the automations list)."
+     }
+    }
+   },
+   "produces": {
+    "ok": "$.status"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId"
+   },
+   "same_as": "automation.update_workflow_status",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "New contacts stop entering the automation."
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: pause automation. Body {status: 'pause'} observed; 200 {status: bool}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT workflow-apis.brevo.com/v1/workflow/{{workflowId}}/status"
+   }
+  },
+  {
+   "id": "automation.deactivate_automation",
+   "name": "Deactivate automation",
+   "description": "Stops an automation entirely; contacts still in it leave the flow. The app also does this before deleting an automation.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/{{workflowId}}/status",
+    "query": {},
+    "headers": {},
+    "body": {
+     "status": "inactive"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "ID of the automation workflow (from the automations list)."
+     }
+    }
+   },
+   "produces": {
+    "ok": "$.status"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId"
+   },
+   "same_as": "automation.update_workflow_status",
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "Automation stops; contacts in progress exit the flow."
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: deactivate automation; automations: delete automation. Body {status: 'inactive'} observed; 200 {status: bool}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT workflow-apis.brevo.com/v1/workflow/{{workflowId}}/status"
+   }
+  },
+  {
+   "id": "automation.set_manual_entry_trigger",
+   "name": "Set manual entry trigger",
+   "description": "Adds the 'contacts added manually' entry trigger to an automation being built, choosing whether contacts may enter more than once.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/{{workflowId}}/trigger",
+    "query": {
+     "platform": "web"
+    },
+    "headers": {},
+    "body": {
+     "trigger_name": "manual_trigger",
+     "multiple_entry": "{{multiple_entry}}",
+     "internal_action_id": 54,
+     "source": "contacts"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "ID of the automation workflow (from the automations list)."
+     },
+     "multiple_entry": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether a contact can enter the automation more than once (observed: false)."
+     }
+    }
+   },
+   "produces": {
+    "triggerId": "$.start_point_id"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "No FLOW line recorded just before this call; observed once from /automation/edit/1 with ?platform=web and body {trigger_name: 'manual_trigger', multiple_entry: false, internal_action_id: 54, source: 'contacts'}; 200 {status, start_point_id}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST workflow-apis.brevo.com/v1/workflow/{{workflowId}}/trigger"
+   }
+  },
+  {
+   "id": "automation.add_delay_step",
+   "name": "Add delay step to automation",
+   "description": "Inserts an empty 'wait' (delay) step into an automation after the given step; configure its duration with automation.configure_delay_step.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/{{workflowId}}/step",
+    "query": {
+     "platform": "web"
+    },
+    "headers": {},
+    "body": {
+     "next": 0,
+     "prev": "{{prev}}",
+     "type": "add_delay",
+     "internal_action_id": 2,
+     "is_condition": true
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "ID of the automation workflow (from the automations list)."
+     },
+     "prev": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "default": null,
+      "description": "Step id this step follows; null to place it first after the trigger."
+     }
+    }
+   },
+   "produces": {
+    "stepId": "$.step_id"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: add delay step to automation. POST ?platform=web body {next: 0, prev: null, type: 'add_delay', internal_action_id: 2, is_condition: true}; 200 {status, step_id}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST workflow-apis.brevo.com/v1/workflow/{{workflowId}}/step"
+   }
+  },
+  {
+   "id": "automation.add_update_contact_attribute_step",
+   "name": "Add 'update contact attribute' step to automation",
+   "description": "Inserts an empty 'update contact attribute' action step into an automation after the given step; configure it with automation.configure_update_contact_attribute_step.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/{{workflowId}}/step",
+    "query": {
+     "platform": "web"
+    },
+    "headers": {},
+    "body": {
+     "next": 0,
+     "prev": "{{prev}}",
+     "type": "update_contact_attribute",
+     "internal_action_id": 8,
+     "is_condition": false,
+     "source": "contacts"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId",
+     "prev"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "ID of the automation workflow (from the automations list)."
+     },
+     "prev": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "description": "Step id this step follows (observed: 2, the delay step)."
+     }
+    }
+   },
+   "produces": {
+    "stepId": "$.step_id"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId",
+    "prev": "automation.add_delay_step.stepId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: add contact action step to automation. POST ?platform=web body {next: 0, prev: 2, type: 'update_contact_attribute', internal_action_id: 8, is_condition: false, source: 'contacts'}; 200 {status, step_id}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST workflow-apis.brevo.com/v1/workflow/{{workflowId}}/step"
+   }
+  },
+  {
+   "id": "automation.configure_delay_step",
+   "name": "Configure automation delay step",
+   "description": "Sets how long a delay step in an automation waits before contacts move on.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/{{workflowId}}/step",
+    "query": {},
+    "headers": {},
+    "body": {
+     "step_id": "{{step_id}}",
+     "step_name": "add_delay",
+     "step_type": "",
+     "add_delay": {
+      "wait_for": [
+       {
+        "unit": "{{unit}}",
+        "delay": "{{delay}}"
+       }
+      ]
+     },
+     "workflowId": "{{workflowId}}",
+     "internal_action_id": 2,
+     "is_condition": true
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId",
+     "step_id",
+     "unit",
+     "delay"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "ID of the automation workflow (from the automations list)."
+     },
+     "step_id": {
+      "type": "integer",
+      "description": "Id of the delay step (from automation.add_delay_step)."
+     },
+     "unit": {
+      "type": "string",
+      "description": "Time unit of the wait (observed: 'Days')."
+     },
+     "delay": {
+      "type": "string",
+      "description": "Amount of time units to wait, as a string (observed: '2')."
+     }
+    }
+   },
+   "produces": {
+    "ok": "$.status"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId",
+    "step_id": "automation.add_delay_step.stepId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: add delay step to automation. PUT body {step_id: 2, step_name: 'add_delay', add_delay: {wait_for: [{unit: 'Days', delay: '2'}]}, workflowId: 1, internal_action_id: 2, is_condition: true}; 200 {status: bool}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT workflow-apis.brevo.com/v1/workflow/{{workflowId}}/step"
+   }
+  },
+  {
+   "id": "automation.configure_update_contact_attribute_step",
+   "name": "Configure automation 'update contact attribute' step",
+   "description": "Sets which contact attribute an automation step updates and the value it writes.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/{{workflowId}}/step",
+    "query": {},
+    "headers": {},
+    "body": {
+     "step_id": "{{step_id}}",
+     "step_name": "update_contact_attribute",
+     "step_type": "",
+     "update_contact_attribute": {
+      "attribute_action": "update_attribute_value",
+      "type": "{{attribute_type}}",
+      "name": "{{attribute_name}}",
+      "value": "{{value}}"
+     },
+     "workflowId": "{{workflowId}}",
+     "internal_action_id": 8,
+     "is_condition": false,
+     "source": "contacts"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId",
+     "step_id",
+     "attribute_type",
+     "attribute_name",
+     "value"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "ID of the automation workflow (from the automations list)."
+     },
+     "step_id": {
+      "type": "integer",
+      "description": "Id of the step (from automation.add_update_contact_attribute_step)."
+     },
+     "attribute_type": {
+      "type": "string",
+      "description": "Type of the contact attribute (observed: 'text')."
+     },
+     "attribute_name": {
+      "type": "string",
+      "description": "Name of the contact attribute to update (e.g. ZZ_CATALOG_TEST_ATTR)."
+     },
+     "value": {
+      "type": "string",
+      "description": "Value written to the attribute (observed: '42')."
+     }
+    }
+   },
+   "produces": {
+    "ok": "$.status"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId",
+    "step_id": "automation.add_update_contact_attribute_step.stepId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: add contact action step to automation. PUT body {step_id: 3, step_name: 'update_contact_attribute', update_contact_attribute: {attribute_action: 'update_attribute_value', type: 'text', name: 'ZZ_CATALOG_TEST_ATTR', value: '42'}, workflowId: 1, internal_action_id: 8, is_condition: false, source: 'contacts'}; 200 {status: bool}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT workflow-apis.brevo.com/v1/workflow/{{workflowId}}/step"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "endpoint": "GET workflow-apis.brevo.com/v1/workflow/tracker-check",
+   "reason": "background check the automation editor runs on load (returns only a status flag), not a user action"
+  },
+  {
+   "endpoint": "GET workflow-apis.brevo.com/v1/workflow/triggerdata/{{triggerdataId}}/{{triggerdataId_2}}",
+   "reason": "editor UI metadata: form presentation (inputs, preferences, required fields) for rendering a trigger panel; no flow, not a user action"
+  },
+  {
+   "endpoint": "GET workflow-apis.brevo.com/v1/workflow/unified-ddl",
+   "reason": "editor UI component configuration (dropdown/label/sidebar settings) loaded automatically, not a user action"
+  },
+  {
+   "endpoint": "GET workflow-apis.brevo.com/v1/workflow/{{workflowId}}/goto-mapping",
+   "reason": "linked-workflow count fetched automatically on every automation page (list, edit, settings, stats) for UI rendering, not a user action"
+  }
+ ]
+}

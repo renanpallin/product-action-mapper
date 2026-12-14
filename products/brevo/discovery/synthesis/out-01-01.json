@@ -1,0 +1,2017 @@
+{
+ "actions": [
+  {
+   "id": "companies.edit_company_attributes",
+   "name": "Edit company details",
+   "description": "Updates attributes of a CRM company, such as its name, domain or industry. Use it to rename or correct a company record.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/company/{{companyId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "attributes": "{{attributes}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "companyId",
+     "attributes"
+    ],
+    "properties": {
+     "companyId": {
+      "type": "string",
+      "description": "Id of the company to edit"
+     },
+     "attributes": {
+      "type": "object",
+      "description": "Company attributes to change, keyed by internal name, e.g. {\"name\": \"Acme\"}"
+     }
+    }
+   },
+   "produces": {
+    "companyId": "$.id",
+    "name": "$.attributes.name"
+   },
+   "consumes": {},
+   "same_as": "companies.update_company_by_id",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: edit company name and fields. Called from /companies/detail/{id}; sample body set attributes.name. The app also sends a gtm analytics object, omitted here."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH crm-backend-api.brevo.com/crm/backend/company/{{companyId}}"
+   }
+  },
+  {
+   "id": "companies.link_contacts_to_company",
+   "name": "Link contacts to company",
+   "description": "Sets which contacts are associated with a CRM company. Send the full list of linked contact ids.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/company/{{companyId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "linkedContactsIds": "{{linkedContactsIds}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "companyId",
+     "linkedContactsIds"
+    ],
+    "properties": {
+     "companyId": {
+      "type": "string",
+      "description": "Id of the company"
+     },
+     "linkedContactsIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Contact ids to associate with the company (full list)"
+     }
+    }
+   },
+   "produces": {
+    "companyId": "$.id",
+    "linkedContactsIds": "$.linkedContactsIds"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "The contacts show the company on their profiles"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: associate contact with company. Called from /companies/detail/{id}; sample body was {\"linkedContactsIds\": [6]} and the response listed the linked id. Whether the list replaces or appends was not tested."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH crm-backend-api.brevo.com/crm/backend/company/{{companyId}}"
+   }
+  },
+  {
+   "id": "companies.list_company_contacts",
+   "name": "List contacts linked to a company",
+   "description": "Returns the contacts linked to a CRM company, as shown on the company detail page.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/company/{{companyId}}/contacts",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "companyId"
+    ],
+    "properties": {
+     "companyId": {
+      "type": "string",
+      "description": "Id of the company"
+     }
+    }
+   },
+   "produces": {
+    "linkedContacts": "$.refs.linkedContacts"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: open company detail page; companies: associate contact with company. refs.linkedContacts was null for a company with no contacts."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/company/{{companyId}}/contacts"
+   }
+  },
+  {
+   "id": "deals.configure_deal_card_fields",
+   "name": "Configure deal card fields",
+   "description": "Chooses which fields are shown on deal cards in a pipeline's kanban board, in display order.",
+   "domain": "deals",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/crm-config/deal-card-view",
+    "query": {},
+    "headers": {},
+    "body": {
+     "pipeline": "{{pipelineId}}",
+     "dealCardView": "{{dealCardView}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "pipelineId",
+     "dealCardView"
+    ],
+    "properties": {
+     "pipelineId": {
+      "type": "string",
+      "description": "Id of the pipeline whose deal cards are configured"
+     },
+     "dealCardView": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ordered field keys to show, e.g. attributes.deal_name, attributes.amount, linked_contacts, attributes.last_activity_date, upcoming_activities"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "pipelineId": "deals.list_pipelines.pipelineIds"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: configure which fields show on deal cards; deals: restore upcoming activity on deal cards. Called from /crm/settings/deals/pipeline; empty response body."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH crm-backend-api.brevo.com/crm/backend/crm-config/deal-card-view"
+   }
+  },
+  {
+   "id": "deals.create_deal",
+   "name": "Create deal",
+   "description": "Creates a CRM deal in a pipeline stage with a name, owner and amount, optionally linked to contacts and with a follow-up task.",
+   "domain": "deals",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/deals",
+    "query": {},
+    "headers": {},
+    "body": {
+     "attributes": {
+      "deal_name": "{{dealName}}",
+      "deal_owner": "{{dealOwner}}",
+      "pipeline": "{{pipelineId}}",
+      "deal_stage": "{{stageId}}",
+      "amount": "{{amount}}"
+     },
+     "linkedContactsIds": "{{linkedContactsIds}}",
+     "followUpTask": "{{followUpTask}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "dealName",
+     "pipelineId",
+     "stageId"
+    ],
+    "properties": {
+     "dealName": {
+      "type": "string",
+      "description": "Deal name"
+     },
+     "dealOwner": {
+      "type": "string",
+      "description": "User id of the deal owner"
+     },
+     "pipelineId": {
+      "type": "string",
+      "description": "Pipeline id"
+     },
+     "stageId": {
+      "type": "string",
+      "description": "Stage id within the pipeline"
+     },
+     "amount": {
+      "type": "number",
+      "description": "Deal amount in the account currency"
+     },
+     "linkedContactsIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Contact ids to link to the deal",
+      "default": []
+     },
+     "followUpTask": {
+      "type": "object",
+      "description": "Optional follow-up task: {taskName, taskTypeId, startAt (ISO datetime)}"
+     }
+    }
+   },
+   "produces": {
+    "dealId": "$.id",
+    "pipelineId": "$.attributes.pipeline",
+    "stageId": "$.attributes.deal_stage"
+   },
+   "consumes": {
+    "pipelineId": "deals.list_pipelines.pipelineIds",
+    "dealOwner": "crm.list_account_users.userIds"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "A follow-up task is created when followUpTask is given"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "Called from /crm/deals/kanban (deals: create deal flow touched the deal list around it). One sample, status 200, with a follow-up task. The gtm analytics object is omitted."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST crm-backend-api.brevo.com/crm/backend/deals"
+   }
+  },
+  {
+   "id": "deals.delete_deals",
+   "name": "Delete deals",
+   "description": "Deletes one or more deals from a pipeline. Use with care: deals are removed permanently.",
+   "domain": "deals",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/deals-bulk/delete",
+    "query": {
+     "filters[attributes.pipeline]": "{{pipelineId}}"
+    },
+    "headers": {},
+    "body": {
+     "items": "{{dealIds}}",
+     "allSelected": false,
+     "pipeline": "{{pipelineId}}",
+     "event": "bulk_delete"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "pipelineId",
+     "dealIds"
+    ],
+    "properties": {
+     "pipelineId": {
+      "type": "string",
+      "description": "Pipeline the deals belong to"
+     },
+     "dealIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids of the deals to delete"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "dealIds": "deals.create_deal.dealId",
+    "pipelineId": "deals.list_pipelines.pipelineIds"
+   },
+   "same_as": null,
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "Deals are removed from the pipeline"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: delete deal. Called from /crm/deals/list; status 204."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH crm-backend-api.brevo.com/crm/backend/deals-bulk/delete"
+   }
+  },
+  {
+   "id": "deals.move_deal_to_stage",
+   "name": "Move deal to another stage",
+   "description": "Moves a deal to a different stage of its pipeline, e.g. from Qualification to Demo scheduled.",
+   "domain": "deals",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/deals-bulk/update-stage",
+    "query": {},
+    "headers": {},
+    "body": {
+     "allSelected": false,
+     "attributes": {},
+     "action": "single_stage_update",
+     "items": [
+      "{{dealId}}"
+     ],
+     "stageId": "{{stageId}}",
+     "pipeline": "{{pipelineId}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "dealId",
+     "stageId",
+     "pipelineId"
+    ],
+    "properties": {
+     "dealId": {
+      "type": "string",
+      "description": "Id of the deal to move"
+     },
+     "stageId": {
+      "type": "string",
+      "description": "Target stage id"
+     },
+     "pipelineId": {
+      "type": "string",
+      "description": "Pipeline the deal belongs to"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "dealId": "deals.create_deal.dealId",
+    "pipelineId": "deals.list_pipelines.pipelineIds"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: move deal to another pipeline stage. Called from /crm/deals/detail/{id}; status 204."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH crm-backend-api.brevo.com/crm/backend/deals-bulk/update-stage"
+   }
+  },
+  {
+   "id": "deals.list_pipeline_deals",
+   "name": "List deals in a pipeline",
+   "description": "Lists the deals of one pipeline, newest first, with paging and an optional name search, as in the deals list and kanban views.",
+   "domain": "deals",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/deals/",
+    "query": {
+     "filters[attributes.pipeline]": "{{pipelineId}}",
+     "limit": "{{limit}}",
+     "page": "{{page}}",
+     "sort": "{{sort}}",
+     "sortBy": "{{sortBy}}",
+     "includes[]": "{{includes}}",
+     "search": "{{search}}",
+     "withoutLimit": "{{withoutLimit}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "pipelineId"
+    ],
+    "properties": {
+     "pipelineId": {
+      "type": "string",
+      "description": "Pipeline id"
+     },
+     "limit": {
+      "type": "string",
+      "description": "Page size",
+      "default": "50"
+     },
+     "page": {
+      "type": "string",
+      "description": "Page number, from 1",
+      "default": "1"
+     },
+     "sort": {
+      "type": "string",
+      "description": "Sort direction",
+      "enum": [
+       "asc",
+       "desc"
+      ],
+      "default": "desc"
+     },
+     "sortBy": {
+      "type": "string",
+      "description": "Field to sort by",
+      "default": "attributes.created_at"
+     },
+     "includes": {
+      "type": "string",
+      "description": "Related data to include: dealsNextTasks or linkedCompanies",
+      "default": "dealsNextTasks"
+     },
+     "search": {
+      "type": "string",
+      "description": "Text to search in deal names"
+     },
+     "withoutLimit": {
+      "type": "string",
+      "description": "'true' to return all deals (used by the kanban view)"
+     }
+    }
+   },
+   "produces": {
+    "items": "$.items",
+    "dealIds": "$.items[*].id",
+    "total": "$.pager.total"
+   },
+   "consumes": {
+    "pipelineId": "deals.list_pipelines.pipelineIds"
+   },
+   "same_as": "deals.list_crm_deals",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: switch deals to list view; deals: search deals by name; deals: create deal. Called from /crm/deals/list and /crm/deals/kanban with limit=50, page=1, sort=desc, sortBy=attributes.created_at."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/deals/"
+   }
+  },
+  {
+   "id": "deals.list_company_deals",
+   "name": "List deals linked to a company",
+   "description": "Lists the deals linked to a CRM company, newest first, as shown on the company detail page.",
+   "domain": "deals",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/deals/",
+    "query": {
+     "filters[linkedCompaniesIds]": "{{companyId}}",
+     "sort": "{{sort}}",
+     "sortBy": "{{sortBy}}",
+     "includes[]": "{{includes}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "companyId"
+    ],
+    "properties": {
+     "companyId": {
+      "type": "string",
+      "description": "Company id the deals must be linked to"
+     },
+     "sort": {
+      "type": "string",
+      "description": "Sort direction",
+      "enum": [
+       "asc",
+       "desc"
+      ],
+      "default": "desc"
+     },
+     "sortBy": {
+      "type": "string",
+      "description": "Field to sort by",
+      "default": "attributes.created_at"
+     },
+     "includes": {
+      "type": "string",
+      "description": "Related data to include",
+      "default": "dealsNextTasks"
+     }
+    }
+   },
+   "produces": {
+    "items": "$.items",
+    "total": "$.pager.total"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: delete company (company detail page loads its deals). Called from /companies/detail/{id}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/deals/"
+   }
+  },
+  {
+   "id": "deals.get_deal_timeline",
+   "name": "Get deal activity timeline",
+   "description": "Returns a deal's activity timeline: planned tasks, past activities, or pinned notes, as shown on the deal detail page.",
+   "domain": "deals",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/deals/timeline",
+    "query": {
+     "dealId": "{{dealId}}",
+     "limit": "{{limit}}",
+     "planned": "{{planned}}",
+     "type": "{{type}}",
+     "pinned": "{{pinned}}",
+     "withCount": "{{withCount}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "dealId"
+    ],
+    "properties": {
+     "dealId": {
+      "type": "string",
+      "description": "Deal id"
+     },
+     "limit": {
+      "type": "string",
+      "description": "Number of items",
+      "default": "10"
+     },
+     "planned": {
+      "type": "string",
+      "description": "'1' for upcoming planned items, '0' for past activity",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "type": {
+      "type": "string",
+      "description": "Restrict to an activity type, e.g. tasks or notes"
+     },
+     "pinned": {
+      "type": "string",
+      "description": "'true' to return only pinned items"
+     },
+     "withCount": {
+      "type": "string",
+      "description": "Whether to include counts",
+      "enum": [
+       "true",
+       "false"
+      ]
+     }
+    }
+   },
+   "produces": {
+    "items": "$.items",
+    "totalTasks": "$.totalTasks"
+   },
+   "consumes": {
+    "dealId": "deals.create_deal.dealId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: open deal detail page; deals: add note to deal. Samples: planned=1&type=tasks&limit=20, planned=0&limit=10, pinned=true&type=notes&limit=10."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/deals/timeline"
+   }
+  },
+  {
+   "id": "deals.update_deal_attributes",
+   "name": "Edit deal details",
+   "description": "Updates attributes of a deal, such as its amount, name or close date.",
+   "domain": "deals",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/deals/{{dealId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "attributes": "{{attributes}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "dealId",
+     "attributes"
+    ],
+    "properties": {
+     "dealId": {
+      "type": "string",
+      "description": "Id of the deal"
+     },
+     "attributes": {
+      "type": "object",
+      "description": "Deal attributes to change, keyed by internal name, e.g. {\"amount\": 3200}"
+     }
+    }
+   },
+   "produces": {
+    "dealId": "$.id",
+    "amount": "$.attributes.amount"
+   },
+   "consumes": {
+    "dealId": "deals.create_deal.dealId"
+   },
+   "same_as": "deals.update_crm_deal_by_id",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: move deal to another pipeline stage (the observed body edited attributes.amount to 3200 on /crm/deals/detail/{id}). The gtm analytics object is omitted."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH crm-backend-api.brevo.com/crm/backend/deals/{{dealId}}"
+   }
+  },
+  {
+   "id": "files.delete_crm_attachment",
+   "name": "Delete attachment",
+   "description": "Deletes a file attached to a CRM record such as a company.",
+   "domain": "files",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/files/{{fileId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "fileId"
+    ],
+    "properties": {
+     "fileId": {
+      "type": "string",
+      "description": "Id of the file to delete"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "fileId": "files.upload_contact_file.fileId"
+   },
+   "same_as": "files.delete_crm_file_by_id",
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: delete company attachment. Called from /companies/detail/{id}. Request blocked during capture; response not observed."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE crm-backend-api.brevo.com/crm/backend/files/{{fileId}}"
+   }
+  },
+  {
+   "id": "crm.complete_crm_onboarding",
+   "name": "Complete CRM onboarding",
+   "description": "Marks the CRM onboarding wizard as done for the organization, optionally loading demo data.",
+   "domain": "crm",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/organizations/current/complete/onboarding-done",
+    "query": {},
+    "headers": {},
+    "body": {
+     "withDemoData": "{{withDemoData}}",
+     "pushAllowed": "{{pushAllowed}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "withDemoData": {
+      "type": "boolean",
+      "description": "Load demo deals and records",
+      "default": true
+     },
+     "pushAllowed": {
+      "type": "boolean",
+      "description": "Allow push notifications",
+      "default": true
+     }
+    }
+   },
+   "produces": {
+    "message": "$.Msg"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "Demo CRM data may be created when withDemoData is true"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: create sales pipeline (done through the onboarding wizard on /crm/onboarding/steps). Sample body {withDemoData: true, pushAllowed: true}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH crm-backend-api.brevo.com/crm/backend/organizations/current/complete/onboarding-done"
+   }
+  },
+  {
+   "id": "deals.update_pipeline",
+   "name": "Edit sales pipeline",
+   "description": "Renames a sales pipeline and sets its stages (names, win probability, order), optionally making it the default pipeline.",
+   "domain": "deals",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline/{{pipelineId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}",
+     "stages": "{{stages}}",
+     "isDefault": "{{isDefault}}",
+     "moveStages": "{{moveStages}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "pipelineId",
+     "name",
+     "stages"
+    ],
+    "properties": {
+     "pipelineId": {
+      "type": "string",
+      "description": "Id of the pipeline"
+     },
+     "name": {
+      "type": "string",
+      "description": "Pipeline name"
+     },
+     "stages": {
+      "type": "array",
+      "description": "Full ordered list of stages: {id, name, probability (0-100), isDeletable, createdAt}",
+      "items": {
+       "type": "object"
+      }
+     },
+     "isDefault": {
+      "type": "boolean",
+      "description": "Make this the default pipeline"
+     },
+     "moveStages": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "Stage moves for deals in removed stages",
+      "default": []
+     }
+    }
+   },
+   "produces": {
+    "pipelineId": "$.id",
+    "stageIds": "$.stages[*].id"
+   },
+   "consumes": {
+    "pipelineId": "deals.list_pipelines.pipelineIds"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: create sales pipeline. Called from /crm/onboarding/steps and /crm/settings/deals/pipeline; both samples sent the full 7-stage list and moveStages: []."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH crm-backend-api.brevo.com/crm/backend/pipeline/{{pipelineId}}"
+   }
+  },
+  {
+   "id": "tasks.list_tasks",
+   "name": "List tasks",
+   "description": "Lists CRM tasks sorted by due date, with paging, optional search and status filter, as on the Tasks page.",
+   "domain": "tasks",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/tasks",
+    "query": {
+     "sortBy": "{{sortBy}}",
+     "sort": "{{sort}}",
+     "includes[]": "{{includes}}",
+     "page": "{{page}}",
+     "limit": "{{limit}}",
+     "search": "{{search}}",
+     "filter[status]": "{{status}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "sortBy": {
+      "type": "string",
+      "description": "Field to sort by",
+      "default": "date"
+     },
+     "sort": {
+      "type": "string",
+      "description": "Sort direction",
+      "enum": [
+       "asc",
+       "desc"
+      ],
+      "default": "asc"
+     },
+     "includes": {
+      "type": "string",
+      "description": "Related data to include",
+      "default": "companiesIds"
+     },
+     "page": {
+      "type": "string",
+      "description": "Page number, from 1",
+      "default": "1"
+     },
+     "limit": {
+      "type": "string",
+      "description": "Page size",
+      "default": "50"
+     },
+     "search": {
+      "type": "string",
+      "description": "Text to search in task names"
+     },
+     "status": {
+      "type": "string",
+      "description": "Status filter, e.g. undone"
+     }
+    }
+   },
+   "produces": {
+    "items": "$.items",
+    "taskIds": "$.items[*].id"
+   },
+   "consumes": {},
+   "same_as": "tasks.list_crm_tasks",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210846Z-parallel-w1.jsonl",
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: list tasks; deals: search tasks. Called from /tasks with sortBy=date, sort=asc, includes[]=companiesIds, page=1, limit=50. The same endpoint with onlyCounter=true returns badge counters only; that variant is not exposed."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/tasks"
+   }
+  },
+  {
+   "id": "tasks.create_task",
+   "name": "Create task",
+   "description": "Creates a CRM task (to-do, call, etc.) with a due date and assignee.",
+   "domain": "tasks",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/tasks/",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}",
+     "taskTypeId": "{{taskTypeId}}",
+     "done": "{{done}}",
+     "reminder": null,
+     "priority_level": "{{priority_level}}",
+     "notes": "{{notes}}",
+     "date": "{{date}}",
+     "duration": "{{duration}}",
+     "assignToId": "{{assignToId}}",
+     "contactsIds": "{{contactsIds}}",
+     "dealsIds": "{{dealsIds}}",
+     "companiesIds": "{{companiesIds}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "name",
+     "taskTypeId",
+     "date"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Task name"
+     },
+     "taskTypeId": {
+      "type": "string",
+      "description": "Task type id"
+     },
+     "date": {
+      "type": "string",
+      "description": "Due date-time, ISO 8601"
+     },
+     "duration": {
+      "type": "integer",
+      "description": "Duration in minutes",
+      "default": 0
+     },
+     "assignToId": {
+      "type": "string",
+      "description": "User id of the assignee"
+     },
+     "notes": {
+      "type": "string",
+      "description": "Notes (HTML)",
+      "default": "<p></p>\n"
+     },
+     "priority_level": {
+      "type": "string",
+      "description": "Priority level",
+      "default": "none"
+     },
+     "done": {
+      "type": "boolean",
+      "description": "Whether the task is already done",
+      "default": false
+     },
+     "contactsIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Contact ids to link"
+     },
+     "dealsIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Deal ids to link"
+     },
+     "companiesIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Company ids to link"
+     }
+    }
+   },
+   "produces": {
+    "taskId": "$.id"
+   },
+   "consumes": {
+    "taskTypeId": "tasks.list_task_types.taskTypeIds",
+    "assignToId": "crm.list_account_users.userIds"
+   },
+   "same_as": "tasks.create_crm_task",
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210846Z-parallel-w1.jsonl",
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: create task; home: create a task from the home calendar. Called from /tasks; status 201. Samples did not include contactsIds/dealsIds/companiesIds; those optional fields are inferred from the response shape. The gtm analytics object is omitted."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST crm-backend-api.brevo.com/crm/backend/tasks/"
+   }
+  },
+  {
+   "id": "tasks.delete_tasks",
+   "name": "Delete tasks",
+   "description": "Deletes one or more CRM tasks.",
+   "domain": "tasks",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/tasks/bulk/delete",
+    "query": {
+     "sortBy": "date",
+     "sort": "asc",
+     "includes[]": "companiesIds",
+     "page": "1",
+     "limit": "50"
+    },
+    "headers": {},
+    "body": {
+     "items": "{{taskIds}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "taskIds"
+    ],
+    "properties": {
+     "taskIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids of the tasks to delete"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "taskIds": "tasks.create_task.taskId"
+   },
+   "same_as": null,
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210846Z-parallel-w1.jsonl",
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: delete task. Called from /tasks; the list query (sortBy=date, sort=asc, includes[]=companiesIds, page=1, limit=50) was sent in every sample and is kept literal. Request blocked during capture; response not observed."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE crm-backend-api.brevo.com/crm/backend/tasks/bulk/delete"
+   }
+  },
+  {
+   "id": "tasks.get_task",
+   "name": "Get task",
+   "description": "Returns one CRM task with its type, due date, assignee, notes and linked records.",
+   "domain": "tasks",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/tasks/{{taskId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "taskId"
+    ],
+    "properties": {
+     "taskId": {
+      "type": "string",
+      "description": "Task id"
+     }
+    }
+   },
+   "produces": {
+    "taskId": "$.id",
+    "name": "$.name",
+    "done": "$.done"
+   },
+   "consumes": {
+    "taskId": "tasks.create_task.taskId"
+   },
+   "same_as": "tasks.get_crm_task_by_id",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: edit task (opening the task loads it). Called from /tasks."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/tasks/{{taskId}}"
+   }
+  },
+  {
+   "id": "tasks.mark_task_done",
+   "name": "Mark task as done",
+   "description": "Marks a CRM task as completed.",
+   "domain": "tasks",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/tasks/{{taskId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "done": true
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "taskId"
+    ],
+    "properties": {
+     "taskId": {
+      "type": "string",
+      "description": "Task id"
+     }
+    }
+   },
+   "produces": {
+    "taskId": "$.id",
+    "done": "$.done"
+   },
+   "consumes": {
+    "taskId": "tasks.create_task.taskId"
+   },
+   "same_as": "tasks.update_crm_task_by_id",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210846Z-parallel-w1.jsonl",
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: complete task from task list; deals: mark follow-up task as done; home: mark a task as done. Called from /tasks and /crm/deals/detail/{id} with body {done: true} plus a gtm analytics object (omitted)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH crm-backend-api.brevo.com/crm/backend/tasks/{{taskId}}"
+   }
+  },
+  {
+   "id": "tasks.edit_task",
+   "name": "Edit task",
+   "description": "Updates a CRM task: rename it, change its type, due date, assignee, notes or priority.",
+   "domain": "tasks",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/tasks/{{taskId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}",
+     "taskTypeId": "{{taskTypeId}}",
+     "date": "{{date}}",
+     "duration": "{{duration}}",
+     "assignToId": "{{assignToId}}",
+     "notes": "{{notes}}",
+     "priority_level": "{{priority_level}}",
+     "done": "{{done}}",
+     "contactsIds": "{{contactsIds}}",
+     "dealsIds": "{{dealsIds}}",
+     "companiesIds": "{{companiesIds}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "taskId"
+    ],
+    "properties": {
+     "taskId": {
+      "type": "string",
+      "description": "Task id"
+     },
+     "name": {
+      "type": "string",
+      "description": "Task name"
+     },
+     "taskTypeId": {
+      "type": "string",
+      "description": "Task type id"
+     },
+     "date": {
+      "type": "string",
+      "description": "Due date-time, ISO 8601"
+     },
+     "duration": {
+      "type": "integer",
+      "description": "Duration in minutes"
+     },
+     "assignToId": {
+      "type": "string",
+      "description": "User id of the assignee"
+     },
+     "notes": {
+      "type": "string",
+      "description": "Notes (HTML)"
+     },
+     "priority_level": {
+      "type": "string",
+      "description": "Priority level, e.g. none"
+     },
+     "done": {
+      "type": "boolean",
+      "description": "Completion state"
+     },
+     "contactsIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Linked contact ids"
+     },
+     "dealsIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Linked deal ids"
+     },
+     "companiesIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Linked company ids"
+     }
+    }
+   },
+   "produces": {
+    "taskId": "$.id",
+    "name": "$.name"
+   },
+   "consumes": {
+    "taskId": "tasks.create_task.taskId",
+    "taskTypeId": "tasks.list_task_types.taskTypeIds",
+    "assignToId": "crm.list_account_users.userIds"
+   },
+   "same_as": "tasks.update_crm_task_by_id",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: edit task. Called from /tasks; the app sent the whole task object (renamed to zz-catalog-test-task-renamed). Partial bodies were accepted for the done-only update, so unset fields are dropped here."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH crm-backend-api.brevo.com/crm/backend/tasks/{{taskId}}"
+   }
+  },
+  {
+   "id": "crm.set_deal_currency",
+   "name": "Set CRM currency",
+   "description": "Sets the currency used for deal amounts in the CRM, e.g. BRL or USD.",
+   "domain": "crm",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/update-currency",
+    "query": {},
+    "headers": {},
+    "body": {
+     "currency": "{{currency}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "currency"
+    ],
+    "properties": {
+     "currency": {
+      "type": "string",
+      "description": "ISO 4217 currency code, e.g. BRL"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: create sales pipeline (currency step of the onboarding wizard on /crm/onboarding/steps). Sample body {currency: BRL}; empty response."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH crm-backend-api.brevo.com/crm/backend/update-currency"
+   }
+  },
+  {
+   "id": "companies.list_company_import_fields",
+   "name": "List company fields for import",
+   "description": "Lists the company attributes that CSV columns can be mapped to when importing companies.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-import-export-backend-api.brevo.com/crm/import-export/api/attributes/type/companies",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "attributes": "$[*].internalName"
+   },
+   "consumes": {},
+   "same_as": "companies.list_crm_attributes_companies",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: import companies from CSV file. Called from /import-export."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-import-export-backend-api.brevo.com/crm/import-export/api/attributes/type/companies"
+   }
+  },
+  {
+   "id": "companies.export_companies",
+   "name": "Export companies",
+   "description": "Starts a CSV export of selected companies with the chosen attributes. Returns a process id to track the export.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://crm-import-export-backend-api.brevo.com/crm/import-export/api/export",
+    "query": {},
+    "headers": {},
+    "body": {
+     "type": "company",
+     "items": "{{companyIds}}",
+     "allSelected": false,
+     "attributes": "{{attributes}}",
+     "delimiter": "{{delimiter}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "companyIds",
+     "attributes"
+    ],
+    "properties": {
+     "companyIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids of the companies to export"
+     },
+     "attributes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Attribute internal names to include, e.g. name, domain, owner, phone_number, website"
+     },
+     "delimiter": {
+      "type": "string",
+      "description": "CSV delimiter",
+      "default": ";"
+     }
+    }
+   },
+   "produces": {
+    "processId": "$.process_id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "An export file is generated for download"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: export selected companies. Called from /companies; response {process_id}. The gtm analytics object is omitted."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST crm-import-export-backend-api.brevo.com/crm/import-export/api/export"
+   }
+  },
+  {
+   "id": "deals.export_deals",
+   "name": "Export deals",
+   "description": "Starts a CSV export of selected deals of a pipeline with the chosen attributes. Returns a process id to track the export.",
+   "domain": "deals",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://crm-import-export-backend-api.brevo.com/crm/import-export/api/export",
+    "query": {},
+    "headers": {},
+    "body": {
+     "type": "deal",
+     "items": "{{dealIds}}",
+     "allSelected": false,
+     "attributes": "{{attributes}}",
+     "pipeline": "{{pipelineId}}",
+     "event": "bulk_export",
+     "delimiter": "{{delimiter}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "dealIds",
+     "pipelineId",
+     "attributes"
+    ],
+    "properties": {
+     "dealIds": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Ids of the deals to export"
+     },
+     "pipelineId": {
+      "type": "string",
+      "description": "Pipeline the deals belong to"
+     },
+     "attributes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Attribute internal names to include, e.g. deal_name, amount, close_date, deal_stage"
+     },
+     "delimiter": {
+      "type": "string",
+      "description": "CSV delimiter",
+      "default": ","
+     }
+    }
+   },
+   "produces": {
+    "processId": "$.process_id"
+   },
+   "consumes": {
+    "dealIds": "deals.list_pipeline_deals.dealIds",
+    "pipelineId": "deals.list_pipelines.pipelineIds"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "An export file is generated for download"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: deals: export selected deals. Called from /crm/deals/export; response {process_id}. The gtm analytics object is omitted."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST crm-import-export-backend-api.brevo.com/crm/import-export/api/export"
+   }
+  },
+  {
+   "id": "companies.confirm_company_import",
+   "name": "Confirm company import",
+   "description": "Starts importing an uploaded company CSV using the chosen column-to-attribute mapping.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://crm-import-export-backend-api.brevo.com/crm/import-export/api/import-confirm",
+    "query": {},
+    "headers": {},
+    "body": {
+     "language": "{{language}}",
+     "accountEmail": "{{accountEmail}}",
+     "mappings": [
+      {
+       "processId": "{{processId}}",
+       "type": "company",
+       "fields": "{{fields}}"
+      }
+     ],
+     "update_existing_records": "{{updateExisting}}",
+     "unset_empty_attributes": "{{unsetEmptyAttributes}}",
+     "use_domain_identifier": "{{useDomainIdentifier}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "processId",
+     "fields",
+     "accountEmail"
+    ],
+    "properties": {
+     "processId": {
+      "type": "integer",
+      "description": "Process id returned by the file upload"
+     },
+     "fields": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Company attribute for each CSV column, in column order, e.g. [name, domain]"
+     },
+     "accountEmail": {
+      "type": "string",
+      "description": "Account email that receives the import report"
+     },
+     "language": {
+      "type": "string",
+      "description": "Language of the report",
+      "default": "en"
+     },
+     "updateExisting": {
+      "type": "boolean",
+      "description": "Update companies that already exist",
+      "default": false
+     },
+     "unsetEmptyAttributes": {
+      "type": "boolean",
+      "description": "Clear attributes whose cell is empty",
+      "default": false
+     },
+     "useDomainIdentifier": {
+      "type": "boolean",
+      "description": "Match existing companies by domain",
+      "default": true
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "processId": "companies.upload_company_import_file.processId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "Companies are created (or updated) from the file"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "Called from /import-export right after the upload in the companies: import companies from CSV file flow (no FLOW line of its own). accountEmail was scrubbed in the sample. The gtm analytics object is omitted."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH crm-import-export-backend-api.brevo.com/crm/import-export/api/import-confirm"
+   }
+  },
+  {
+   "id": "crm.list_import_export_processes",
+   "name": "Get CRM import/export status",
+   "description": "Returns the recent CRM import and export processes with progress, counts and, for exports, the file download URL.",
+   "domain": "crm",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-import-export-backend-api.brevo.com/crm/import-export/api/processes-info/{{processesinfoId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "processesinfoId"
+    ],
+    "properties": {
+     "processesinfoId": {
+      "type": "string",
+      "description": "Path id the app sends; its meaning was not confirmed (it is not shown to be the process id, since the response lists several processes)"
+     }
+    }
+   },
+   "produces": {
+    "processes": "$.items",
+    "processIds": "$.items[*].processId",
+    "fileDownloadURL": "$.items[0].fileDownloadURL",
+    "status": "$.items[0].currentStatus"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: export selected companies; companies: delete company; and other companies flows. Polled 44 times across /companies pages; kept because it is the only observed way to read export results (fileDownloadURL)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-import-export-backend-api.brevo.com/crm/import-export/api/processes-info/{{processesinfoId}}"
+   }
+  },
+  {
+   "id": "companies.upload_company_import_file",
+   "name": "Upload company import file",
+   "description": "Uploads a CSV of companies for import and returns its header, preview rows and a process id for the mapping step.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://crm-import-export-backend-api.brevo.com/crm/import-export/api/upload",
+    "query": {},
+    "headers": {
+     "Content-Type": "multipart/form-data"
+    },
+    "body": {
+     "file": "{{file}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "CSV file to upload (multipart file part)"
+     }
+    }
+   },
+   "produces": {
+    "processId": "$.processId",
+    "columns": "$.importFileMetaData.head",
+    "rowCount": "$.importFileMetaData.total"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: import companies from CSV file. Called from /import-export. Captured body was multipart/form-data with one part named file (text/csv), not JSON."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST crm-import-export-backend-api.brevo.com/crm/import-export/api/upload"
+   }
+  },
+  {
+   "id": "email_campaigns.generate_campaign_with_ai",
+   "name": "Generate email campaign with AI",
+   "description": "Sends a prompt to Brevo's AI campaign assistant to draft an email campaign. Leave threadId empty to start a new conversation.",
+   "domain": "email_campaigns",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://editor-api.brevo.com/editor-api/ai/{{aiId}}/chat",
+    "query": {},
+    "headers": {},
+    "body": {
+     "threadId": "{{threadId}}",
+     "messages": [
+      {
+       "id": "{{messageId}}",
+       "role": "user",
+       "content": "{{prompt}}"
+      }
+     ],
+     "state": {
+      "usePastCampaigns": "{{usePastCampaigns}}",
+      "imageGeneration": "{{imageGeneration}}"
+     }
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "aiId",
+     "prompt",
+     "messageId"
+    ],
+    "properties": {
+     "aiId": {
+      "type": "string",
+      "description": "AI assistant id in the path, as used by the campaigns listing page"
+     },
+     "prompt": {
+      "type": "string",
+      "description": "What the campaign should say"
+     },
+     "messageId": {
+      "type": "string",
+      "description": "Client-generated message id, e.g. msg-<uuid>"
+     },
+     "threadId": {
+      "type": "string",
+      "description": "Existing conversation id, or empty for a new one",
+      "default": ""
+     },
+     "usePastCampaigns": {
+      "type": "boolean",
+      "description": "Let the AI draw on past campaigns",
+      "default": true
+     },
+     "imageGeneration": {
+      "type": "boolean",
+      "description": "Allow image generation",
+      "default": true
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "threadId": "email_campaigns.list_ai_campaign_sessions.threadIds"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "May create a draft campaign or brief (not confirmed in capture)"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+    ],
+    "note": "FLOW: campaigns: generate email campaign with AI. Called from /campaigns/listing; the response was a string (likely streamed text), so no outputs are extracted."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST editor-api.brevo.com/editor-api/ai/{{aiId}}/chat"
+   }
+  },
+  {
+   "id": "email_campaigns.list_ai_campaign_sessions",
+   "name": "List AI campaign conversations",
+   "description": "Lists previous conversations with the AI campaign assistant, with summary and brief status.",
+   "domain": "email_campaigns",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://editor-api.brevo.com/editor-api/ai/{{aiId}}/sessions",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "aiId"
+    ],
+    "properties": {
+     "aiId": {
+      "type": "string",
+      "description": "AI assistant id in the path, as used by the campaigns listing page"
+     }
+    }
+   },
+   "produces": {
+    "sessions": "$.sessions",
+    "threadIds": "$.sessions[*].threadId"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+    ],
+    "note": "FLOW: campaigns: generate email campaign with AI. Called from /campaigns/listing; empty before the first chat, one session after."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET editor-api.brevo.com/editor-api/ai/{{aiId}}/sessions"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "endpoint": "GET crm-backend-api.brevo.com/crm/backend/csrf/token",
+   "reason": "CSRF token fetch; session plumbing handled by the executor, not a user action"
+  },
+  {
+   "endpoint": "POST crm-backend-api.brevo.com/crm/backend/log-event",
+   "reason": "analytics event logging (onboarding started/ended), not a user action"
+  },
+  {
+   "endpoint": "GET crm-backend-api.brevo.com/crm/backend/pipeline/{{pipelineId}}/{{pipelineId_2}}",
+   "reason": "per-stage deal counts loaded automatically on the pipeline settings page; no flow, and the second path segment's meaning is unclear"
+  },
+  {
+   "endpoint": "GET crm-backend-api.brevo.com/crm/backend/rate-limit-status",
+   "reason": "background rate-limit check, not a user action"
+  },
+  {
+   "endpoint": "POST crm-dashboard-backend.brevo.com/crm/dashboard/{{dashboardId}}",
+   "reason": "app-initiated dashboard setup call (body only {language}, empty response) with no visible user intent"
+  },
+  {
+   "endpoint": "POST custom-ua-logger.brevo.com/user-event-logs/event/ai-agent",
+   "reason": "user-activity analytics logging"
+  },
+  {
+   "endpoint": "POST custom-ua-logger.brevo.com/user-event-logs/event/form-apps",
+   "reason": "user-activity analytics logging (also blocked during capture)"
+  },
+  {
+   "endpoint": "POST custom-ua-logger.brevo.com/user-event-logs/event/insight-agent",
+   "reason": "user-activity analytics logging"
+  },
+  {
+   "endpoint": "POST custom-ua-logger.brevo.com/user-event-logs/event/preview-modal",
+   "reason": "user-activity analytics logging"
+  },
+  {
+   "endpoint": "GET editor-api.brevo.com/editor-api/account",
+   "reason": "editor bootstrap: account settings and feature flags loaded automatically"
+  }
+ ]
+}

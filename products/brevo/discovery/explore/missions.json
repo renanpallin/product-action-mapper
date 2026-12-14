@@ -1,0 +1,21 @@
+{
+  "area": "missions",
+  "flows": [
+    {
+      "action": "view Missions area (open the mission list)",
+      "status": "plan_gated",
+      "ui_path": "Main menu > Missions (Beta)",
+      "notes": "/missions redirects to /missions/upgrade, a promotional page for Sales Missions with a single 'Give it a try' button."
+    },
+    {
+      "action": "create mission",
+      "status": "plan_gated",
+      "ui_path": "Direct URL /missions/create",
+      "notes": "The direct URL also redirects to /missions/upgrade, so no creation form is reachable."
+    }
+  ],
+  "not_explored": [
+    "'Give it a try' button on /missions/upgrade: not clicked, as it is the upgrade page's only call to action and may start a trial or plan change",
+    "Mission list, search, detail, edit, duplicate, archive, delete and area settings: not visible behind the upgrade page"
+  ]
+}

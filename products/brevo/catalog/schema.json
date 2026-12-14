@@ -1,0 +1,297 @@
+{
+  "$defs": {
+    "Action": {
+      "properties": {
+        "id": {
+          "description": "Stable id: <domain>.<verb>_<object>",
+          "title": "Id",
+          "type": "string"
+        },
+        "name": {
+          "title": "Name",
+          "type": "string"
+        },
+        "description": {
+          "title": "Description",
+          "type": "string"
+        },
+        "domain": {
+          "title": "Domain",
+          "type": "string"
+        },
+        "auth": {
+          "$ref": "#/$defs/Auth"
+        },
+        "request": {
+          "$ref": "#/$defs/RequestTemplate"
+        },
+        "params": {
+          "additionalProperties": true,
+          "description": "JSON Schema of the params object",
+          "title": "Params",
+          "type": "object"
+        },
+        "produces": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Output name -> JSONPath into the response",
+          "title": "Produces",
+          "type": "object"
+        },
+        "consumes": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Param name -> '<action_id>.<output>' it comes from",
+          "title": "Consumes",
+          "type": "object"
+        },
+        "same_as": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "For a discovered action: the documented action it duplicates",
+          "title": "Same As"
+        },
+        "destructive": {
+          "description": "Sends, deletes or costs money",
+          "title": "Destructive",
+          "type": "boolean"
+        },
+        "idempotent": {
+          "title": "Idempotent",
+          "type": "boolean"
+        },
+        "plan_gated": {
+          "default": false,
+          "title": "Plan Gated",
+          "type": "boolean"
+        },
+        "side_effects": {
+          "items": {
+            "type": "string"
+          },
+          "title": "Side Effects",
+          "type": "array"
+        },
+        "verification": {
+          "$ref": "#/$defs/Verification"
+        },
+        "source": {
+          "$ref": "#/$defs/Source"
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "description",
+        "domain",
+        "auth",
+        "request",
+        "params",
+        "destructive",
+        "idempotent",
+        "verification",
+        "source"
+      ],
+      "title": "Action",
+      "type": "object"
+    },
+    "Auth": {
+      "enum": [
+        "api_key",
+        "session"
+      ],
+      "title": "Auth",
+      "type": "string"
+    },
+    "RequestTemplate": {
+      "properties": {
+        "method": {
+          "enum": [
+            "GET",
+            "POST",
+            "PUT",
+            "PATCH",
+            "DELETE"
+          ],
+          "title": "Method",
+          "type": "string"
+        },
+        "url": {
+          "description": "Absolute URL; path params as {{name}}",
+          "title": "Url",
+          "type": "string"
+        },
+        "query": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "description": "Values may be templates",
+          "title": "Query",
+          "type": "object"
+        },
+        "headers": {
+          "additionalProperties": {
+            "type": "string"
+          },
+          "title": "Headers",
+          "type": "object"
+        },
+        "body": {
+          "anyOf": [
+            {},
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "description": "JSON body template, or None",
+          "title": "Body"
+        }
+      },
+      "required": [
+        "method",
+        "url"
+      ],
+      "title": "RequestTemplate",
+      "type": "object"
+    },
+    "Source": {
+      "properties": {
+        "kind": {
+          "enum": [
+            "openapi",
+            "capture"
+          ],
+          "title": "Kind",
+          "type": "string"
+        },
+        "ref": {
+          "description": "operationId + path for openapi, METHOD host/path for capture",
+          "title": "Ref",
+          "type": "string"
+        }
+      },
+      "required": [
+        "kind",
+        "ref"
+      ],
+      "title": "Source",
+      "type": "object"
+    },
+    "Status": {
+      "enum": [
+        "documented",
+        "observed",
+        "replayed_ok",
+        "replayed_failed"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "Verification": {
+      "properties": {
+        "status": {
+          "$ref": "#/$defs/Status"
+        },
+        "by": {
+          "anyOf": [
+            {
+              "enum": [
+                "replay",
+                "fresh_agent"
+              ],
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "By"
+        },
+        "at": {
+          "anyOf": [
+            {
+              "format": "date-time",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "At"
+        },
+        "evidence": {
+          "description": "Repo paths to evidence",
+          "items": {
+            "type": "string"
+          },
+          "title": "Evidence",
+          "type": "array"
+        },
+        "note": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Note"
+        }
+      },
+      "required": [
+        "status"
+      ],
+      "title": "Verification",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "product": {
+      "title": "Product",
+      "type": "string"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "documented": {
+      "description": "From the public API spec",
+      "items": {
+        "$ref": "#/$defs/Action"
+      },
+      "title": "Documented",
+      "type": "array"
+    },
+    "discovered": {
+      "description": "From observed web app traffic",
+      "items": {
+        "$ref": "#/$defs/Action"
+      },
+      "title": "Discovered",
+      "type": "array"
+    }
+  },
+  "required": [
+    "product",
+    "generated_at",
+    "documented",
+    "discovered"
+  ],
+  "title": "Catalog",
+  "type": "object"
+}

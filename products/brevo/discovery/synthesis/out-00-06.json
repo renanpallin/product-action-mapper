@@ -1,0 +1,476 @@
+{
+ "actions": [
+  {
+   "id": "contacts.get_contact_object_schema",
+   "name": "Get contact object settings",
+   "description": "Returns the contact object's definition (labels, primary attribute, system flag) shown on the contact settings page. Use it to see how contacts are configured before editing contact attributes.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://unified-objects.brevo.com/app/objects/contact/schema",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "objectTypeId": "$.id",
+    "primaryAttribute": "$.attributes_config.primary_attribute"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: open contact settings"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET unified-objects.brevo.com/app/objects/contact/schema"
+   }
+  },
+  {
+   "id": "custom_objects.list_object_types",
+   "name": "List object types",
+   "description": "Lists the object types of the account (contacts, companies, deals and any custom objects) with labels, owning application and, optionally, attribute counts, as shown on the objects settings page.",
+   "domain": "custom_objects",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://unified-objects.brevo.com/app/objects/schema",
+    "query": {
+     "attribute_count": "{{attribute_count}}",
+     "include_associations_count": "{{include_associations_count}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "attribute_count": {
+      "type": "boolean",
+      "description": "Include the number of attributes of each object type."
+     },
+     "include_associations_count": {
+      "type": "boolean",
+      "description": "Include the number of associations of each object type."
+     }
+    }
+   },
+   "produces": {
+    "objectTypes": "$.objects[*].object_type"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line preceded it; called from page /objects/settings when the objects settings page was opened. Query value types inferred from key names only."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET unified-objects.brevo.com/app/objects/schema"
+   }
+  },
+  {
+   "id": "user.list_team_members",
+   "name": "List team members and invited users",
+   "description": "Lists the users of the account (owner, active members and pending invitations) with status, role and app access, as shown on the user management page. Use it to review who has access.",
+   "domain": "user",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://user-management-api.brevo.com/user/invited/list",
+    "query": {
+     "limit": "{{limit}}",
+     "page": "{{page}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": "Page size."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number."
+     }
+    }
+   },
+   "produces": {
+    "userEmails": "$.users[*].email",
+    "userIds": "$.users[*].id",
+    "count": "$.count"
+   },
+   "consumes": {},
+   "same_as": "user.get_invited_users_list",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line preceded it; called from page /user/member when the team members page was opened."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET user-management-api.brevo.com/user/invited/list"
+   }
+  },
+  {
+   "id": "contacts.create_contact_view",
+   "name": "Save contact view",
+   "description": "Saves a new named view of the contacts table. Use it to keep a reusable view of contacts; its filters and columns can then be set with the update action.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://views-manager-service.brevo.com/view",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}",
+     "object_type": "contact",
+     "resource": null,
+     "config": {},
+     "query": {}
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Name of the new view."
+     }
+    }
+   },
+   "produces": {
+    "viewId": "$.data.id",
+    "orderId": "$.data.order_id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "adds a view tab to the contacts table"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: save contact view. Only one sample, created with empty config and query (kept literal)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST views-manager-service.brevo.com/view"
+   }
+  },
+  {
+   "id": "contacts.list_contact_views",
+   "name": "List saved contact views",
+   "description": "Lists the saved views for an object type (name, creator, creation date, visibility), as shown on the manage views page. Use it to find a view id before renaming, updating or deleting it.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://views-manager-service.brevo.com/view/listing",
+    "query": {
+     "objectType": "{{objectType}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "objectType"
+    ],
+    "properties": {
+     "objectType": {
+      "type": "string",
+      "description": "Object type whose views to list, e.g. contact."
+     }
+    }
+   },
+   "produces": {
+    "viewIds": "$.data[*].id",
+    "viewNames": "$.data[*].name"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: save contact view (opened /contact/list/manage-views afterwards)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET views-manager-service.brevo.com/view/listing"
+   }
+  },
+  {
+   "id": "contacts.rename_contact_view",
+   "name": "Rename contact view",
+   "description": "Changes the name of a saved contacts table view.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://views-manager-service.brevo.com/view/{{viewId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "viewId",
+     "name"
+    ],
+    "properties": {
+     "viewId": {
+      "type": "integer",
+      "description": "Id of the saved contact view."
+     },
+     "name": {
+      "type": "string",
+      "description": "New name of the view."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "viewId": "contacts.create_contact_view.viewId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: rename contact view. Body sample contained only name; response 204."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH views-manager-service.brevo.com/view/{{viewId}}"
+   }
+  },
+  {
+   "id": "contacts.update_contact_view",
+   "name": "Update saved contact view",
+   "description": "Saves the column order and filters of a saved contacts table view (for example, show only contacts in a given list). Use it after changing the table to keep the view's layout and filter.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://views-manager-service.brevo.com/view/{{viewId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}",
+     "config": "{{config}}",
+     "query": "{{query}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "viewId",
+     "name",
+     "config",
+     "query"
+    ],
+    "properties": {
+     "viewId": {
+      "type": "integer",
+      "description": "Id of the saved contact view."
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the view (sent unchanged when only layout or filters change)."
+     },
+     "config": {
+      "type": "object",
+      "description": "Table layout, e.g. {\"field_order\": [{\"field\": \"sib_email\"}, ...]}."
+     },
+     "query": {
+      "type": "object",
+      "description": "Filter, e.g. {\"fe_query\": {\"or\": [{\"and\": [{\"contact\": {\"field\": \"List\", \"dataType\": \"list\", \"operator\": \"in\", \"value\": [5]}, \"isValidated\": true}]}]}}."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "viewId": "contacts.create_contact_view.viewId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: update saved contact view. Body sample carried name, config.field_order and query.fe_query; response 204."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH views-manager-service.brevo.com/view/{{viewId}}"
+   }
+  },
+  {
+   "id": "contacts.delete_contact_view",
+   "name": "Delete contact view",
+   "description": "Deletes a saved contacts table view. The contacts themselves are not affected.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://views-manager-service.brevo.com/view/{{viewId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "viewId"
+    ],
+    "properties": {
+     "viewId": {
+      "type": "integer",
+      "description": "Id of the saved contact view."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "viewId": "contacts.create_contact_view.viewId"
+   },
+   "same_as": null,
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "removes the view tab from the contacts table"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: delete contact view. request blocked during capture; response not observed"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE views-manager-service.brevo.com/view/{{viewId}}"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "endpoint": "GET unified-objects.brevo.com/app/objects/plan",
+   "reason": "plan and feature eligibility flags loaded automatically on objects pages, not a user action"
+  },
+  {
+   "endpoint": "GET unified-objects.brevo.com/app/objects/user/info",
+   "reason": "access/feature flags for the current user loaded automatically, not a user action"
+  },
+  {
+   "endpoint": "GET unified-objects.brevo.com/app/objects/view",
+   "reason": "onboarding state (completed steps, do-not-show-again) used to render a banner, not a user action"
+  },
+  {
+   "endpoint": "GET user-management-api.brevo.com/user/account/information",
+   "reason": "account bootstrap data (permissions, feature flags, seat info) loaded automatically on page load, not a user action"
+  },
+  {
+   "endpoint": "GET user-management-api.brevo.com/user/invitation/limit",
+   "reason": "invitation limit used to render the invite button state, not a user action"
+  },
+  {
+   "endpoint": "GET views-manager-service.brevo.com/view/listing/hidden",
+   "reason": "loaded automatically on every contacts/companies table page to render view tabs; listing views is covered by GET /view/listing"
+  },
+  {
+   "endpoint": "GET views-manager-service.brevo.com/view/listing/visible",
+   "reason": "loaded automatically on every contacts/companies table page to render view tabs; listing views is covered by GET /view/listing"
+  },
+  {
+   "endpoint": "GET whatsapp-api.brevo.com/whatsapp-campaign/api/client/info",
+   "reason": "WhatsApp client bootstrap (feature toggles, privileges, token) loaded automatically on unrelated pages, not a user action"
+  },
+  {
+   "endpoint": "GET workflow-apis.brevo.com/v1/contact/{{contactId}}/workflows",
+   "reason": "loaded automatically on the contact detail page; only 404 responses observed, so no usable behavior to catalog"
+  },
+  {
+   "endpoint": "GET workflow-apis.brevo.com/v1/sidebar/contactCount",
+   "reason": "sidebar counter (automation contacts vs limit) used to render the menu, not a user action"
+  },
+  {
+   "endpoint": "GET workflow-apis.brevo.com/v1/sidebar/deferredCount",
+   "reason": "sidebar counter of deferred emails used to render the menu, not a user action"
+  },
+  {
+   "endpoint": "GET workflow-apis.brevo.com/v1/workflow/bannerDetails",
+   "reason": "banner data (profile completeness, sending status), not a user action"
+  },
+  {
+   "endpoint": "GET workflow-apis.brevo.com/v1/workflow/metaInfo",
+   "reason": "automation app bootstrap (privileges, feature flags) loaded automatically on page load, not a user action"
+  },
+  {
+   "endpoint": "GET workflow-apis.brevo.com/v1/workflow/{{workflowId}}",
+   "reason": "only error responses (202 with error body) observed and no FLOW line ties it to a user step; cannot claim working behavior"
+  }
+ ]
+}

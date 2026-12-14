@@ -1,0 +1,134 @@
+{
+  "area": "templates",
+  "flows": [
+    {
+      "action": "create template folder",
+      "status": "plan_gated",
+      "ui_path": "Templates > Create folder",
+      "notes": "Upgrade dialog; Upgrade not clicked"
+    },
+    {
+      "action": "create email template",
+      "status": "blocked",
+      "ui_path": "Templates > Create template > Email template > Add content > Create from scratch > HTML custom code; Save",
+      "notes": "POST unified-templates.brevo.com/email/templates blocked by the recorder; the UI shows a generic error"
+    },
+    {
+      "action": "create and activate email template",
+      "status": "failed",
+      "ui_path": "New template > Save > Save & activate",
+      "notes": "Client-side validation (required fields, no design), so no save was completed"
+    },
+    {
+      "action": "preview unsaved email template",
+      "status": "failed",
+      "ui_path": "New template > Preview & test",
+      "notes": "UI requires a design first"
+    },
+    {
+      "action": "browse template gallery (basic, ready-to-use, campaign emails)",
+      "status": "performed",
+      "ui_path": "New template > Add content",
+      "notes": ""
+    },
+    {
+      "action": "filter ready-to-use templates by category",
+      "status": "performed",
+      "ui_path": "Add content > Ready-to-use > Category > Welcome",
+      "notes": ""
+    },
+    {
+      "action": "preview ready-to-use template",
+      "status": "performed",
+      "ui_path": "Add content > Ready-to-use > eye icon",
+      "notes": ""
+    },
+    {
+      "action": "use ready-to-use template as starting design",
+      "status": "blocked",
+      "ui_path": "Add content > Ready-to-use > Use template",
+      "notes": "Same blocked create POST"
+    },
+    {
+      "action": "search past campaign emails to reuse as template",
+      "status": "performed",
+      "ui_path": "Add content > Campaign emails > search",
+      "notes": "Read only"
+    },
+    {
+      "action": "list email templates",
+      "status": "performed",
+      "ui_path": "Marketing > Templates",
+      "notes": ""
+    },
+    {
+      "action": "search email templates",
+      "status": "performed",
+      "ui_path": "Templates > Search for templates",
+      "notes": ""
+    },
+    {
+      "action": "filter email templates by status",
+      "status": "performed",
+      "ui_path": "Templates > All statuses > Active",
+      "notes": ""
+    },
+    {
+      "action": "preview email template",
+      "status": "performed",
+      "ui_path": "Templates > row menu > Preview",
+      "notes": "Stock template #5"
+    },
+    {
+      "action": "send test email of a template",
+      "status": "blocked",
+      "ui_path": "Preview > Send test email > Send Test",
+      "notes": "POST editor-api.brevo.com/editor-api/newsletters/5/sendtest; recipient was the account owner's address"
+    },
+    {
+      "action": "duplicate email template",
+      "status": "performed",
+      "ui_path": "Templates > row menu > Duplicate",
+      "notes": "Created copy #10"
+    },
+    {
+      "action": "open email template detail page",
+      "status": "performed",
+      "ui_path": "Templates > click template",
+      "notes": "Copy #10"
+    },
+    {
+      "action": "rename and save email template",
+      "status": "blocked",
+      "ui_path": "Template editor > pencil icon > Save",
+      "notes": "PUT unified-templates.brevo.com/email/templates/10"
+    },
+    {
+      "action": "activate email template",
+      "status": "performed",
+      "ui_path": "Templates > row menu > Activate",
+      "notes": "Copy #10; PATCH returned 204"
+    },
+    {
+      "action": "deactivate email template",
+      "status": "performed",
+      "ui_path": "Templates > row menu > Deactivate > Deactivate template",
+      "notes": "Copy #10; PATCH returned 204"
+    },
+    {
+      "action": "delete email template",
+      "status": "blocked",
+      "ui_path": "Templates > row menu > Delete > Delete template",
+      "notes": "DELETE email-template/api/templates?template_ids=10"
+    }
+  ],
+  "not_explored": [
+    "Drag and drop editor and Simple editor: template creation is blocked, so no design could be saved",
+    "Generate translation: seen in the row menu, left out to stay within budget",
+    "Share: seen in the row menu, not opened; it may share content outside the account",
+    "Bulk selection actions, pagination and Manage test list: not exercised",
+    "Export and archive: not seen in the row menu",
+    "WhatsApp and Push templates: outside the email templates area (Push also shows a paid-plan icon)",
+    "Transactional > Email > Templates menu entry: the area notes say it is shared, so it was not visited separately"
+  ]
+}

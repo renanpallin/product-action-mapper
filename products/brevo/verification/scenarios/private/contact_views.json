@@ -1,0 +1,12 @@
+{
+  "name": "private contact views lifecycle: create, list, rename, update layout and filter",
+  "steps": [
+    {"action": "contacts.create_contact_view", "params": {"name": "zz-catalog-test-${run}"}, "save": {"viewId": "$.data.id"}},
+    {"action": "contacts.list_contact_views", "params": {"objectType": "contact"}},
+    {"action": "contacts.rename_contact_view", "params": {"viewId": "${viewId}", "name": "zz-catalog-test-${run}-renamed"}},
+    {"action": "contacts.update_contact_view", "params": {"viewId": "${viewId}", "name": "zz-catalog-test-${run}-renamed", "config": {"field_order": [{"field": "sib_email"}, {"field": "sib_subscribed"}, {"field": "sib_blocklisted"}, {"field": "sib_last_changed"}, {"field": "sib_date_added"}]}, "query": {"fe_query": {"or": [{"and": [{"contact": {"field": "JOB_TITLE", "dataType": "text", "operator": "equals", "value": ["zz-catalog-test-${run}"]}, "isValidated": true}]}]}}}}
+  ],
+  "cleanup": [
+    {"action": "contacts.delete_contact_view", "params": {"viewId": "${viewId}"}}
+  ]
+}

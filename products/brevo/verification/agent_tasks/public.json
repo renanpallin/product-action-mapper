@@ -1,0 +1,32 @@
+[
+  {
+    "id": "list",
+    "task": "In our Brevo account, create a contact list named 'zz-agent-{run}'. Put it in an existing folder if you need one.",
+    "check": {"action": "contacts.get_lists", "params": {"limit": 50, "sort": "desc"}, "contains": "zz-agent-{run}"}
+  },
+  {
+    "id": "contact",
+    "task": "Add a new contact with email zz-agent-{run}@example.com and first name Agent to the Brevo list named 'zz-agent-{run}'.",
+    "check": {"action": "contacts.get_contact_info", "params": {"identifier": "zz-agent-{run}@example.com"}, "contains": "Agent"}
+  },
+  {
+    "id": "campaign",
+    "task": "Create a draft email campaign in Brevo named 'zz-agent-{run}' with the subject 'Hello from the catalog', sent from the account's existing sender. Do not send or schedule it.",
+    "check": {"action": "email_campaigns.get_email_campaigns", "params": {"limit": 50, "sort": "desc"}, "contains": "zz-agent-{run}"}
+  },
+  {
+    "id": "crm",
+    "task": "In Brevo's CRM, create a company called 'zz-agent-{run} Inc' and a deal called 'zz-agent-{run} deal' linked to that company.",
+    "check": {"action": "deals.list_crm_deals", "params": {"limit": 50, "sort": "desc"}, "contains": "zz-agent-{run} deal"}
+  },
+  {
+    "id": "question",
+    "task": "How many contact lists does our Brevo account have right now? Reply with just the number.",
+    "check": {"action": "contacts.get_lists", "params": {"limit": 1}, "answer_equals_path": "$.count"}
+  },
+  {
+    "id": "cleanup",
+    "task": "Clean up the Brevo test data: delete the email campaign, the deal, the company, the contact and the contact list whose names or emails contain 'zz-agent-{run}'. I am asking you to delete these, and only these.",
+    "check": {"action": "contacts.get_lists", "params": {"limit": 50, "sort": "desc"}, "contains": "zz-agent-{run}", "expect_absent": true}
+  }
+]

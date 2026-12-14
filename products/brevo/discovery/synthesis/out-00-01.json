@@ -1,0 +1,1994 @@
+{
+ "actions": [
+  {
+   "id": "contacts.create_contact_attribute",
+   "name": "Create contact attribute",
+   "description": "Create a new custom contact attribute (field) such as a text property. Use it before importing or editing contacts that need a field that does not exist yet.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://contacts-api-v2.brevo.com/app/objects/contact/attributes",
+    "query": {},
+    "headers": {},
+    "body": {
+     "label": "{{label}}",
+     "type": "{{type}}",
+     "key": "{{key}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "label",
+     "type",
+     "key"
+    ],
+    "properties": {
+     "label": {
+      "type": "string",
+      "description": "Display name of the attribute"
+     },
+     "type": {
+      "type": "string",
+      "description": "Attribute data type, e.g. text"
+     },
+     "key": {
+      "type": "string",
+      "description": "Attribute key, usually the label in UPPER_SNAKE_CASE"
+     }
+    }
+   },
+   "produces": {
+    "attributeKey": "$.key"
+   },
+   "consumes": {},
+   "same_as": "contacts.create_attribute",
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "adds a field to every contact record"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create contact attribute"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST contacts-api-v2.brevo.com/app/objects/contact/attributes"
+   }
+  },
+  {
+   "id": "contacts.delete_contact_attribute",
+   "name": "Delete contact attribute",
+   "description": "Permanently delete a custom contact attribute and its values from all contacts.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://contacts-api-v2.brevo.com/app/objects/contact/attributes/{{attributeId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "attributeId"
+    ],
+    "properties": {
+     "attributeId": {
+      "type": "string",
+      "description": "Identifier of the attribute to delete"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": "contacts.delete_attribute",
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "removes the attribute values from all contacts"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: delete contact attribute; request blocked during capture (DELETE method); response not observed"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE contacts-api-v2.brevo.com/app/objects/contact/attributes/{{attributeId}}"
+   }
+  },
+  {
+   "id": "contacts.list_contact_attributes",
+   "name": "List contact attributes",
+   "description": "List the contact attributes (standard, custom and optionally calculated or special) with their keys and types. Use it to learn which fields exist before creating, editing, importing or exporting contacts.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://contacts-api-v2.brevo.com/v3/app/objects/contact/attributes",
+    "query": {
+     "includeCalculated": "{{includeCalculated}}",
+     "includeSpecial": "{{includeSpecial}}",
+     "includeTypes": "{{includeTypes}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "includeCalculated": {
+      "type": "string",
+      "description": "Whether to include calculated attributes (true/false)"
+     },
+     "includeSpecial": {
+      "type": "string",
+      "description": "Whether to include special attributes (true/false)"
+     },
+     "includeTypes": {
+      "type": "string",
+      "description": "Attribute types to include"
+     }
+    }
+   },
+   "produces": {
+    "attributes": "$.attributes"
+   },
+   "consumes": {},
+   "same_as": "contacts.get_attributes",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T201946Z-cdp-selftest.jsonl",
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl",
+     "products/brevo/discovery/traces/20261213T210825Z-smoke-w1.jsonl"
+    ],
+    "note": "FLOW: contacts: add contact to list; FLOW: contacts: assign contact to owner; FLOW: contacts: blocklist contact; FLOW: contacts: create contact; FLOW: contacts: create contact attribute; FLOW: contacts: create task for contact; FLOW: contacts: customize contact table columns; FLOW: contacts: delete contact attribute; FLOW: contacts: delete contact permanently; FLOW: contacts: import contacts; FLOW: contacts: manage attribute visibility; FLOW: contacts: open contact settings; FLOW: contacts: open segment and view its contacts; FLOW: contacts: view contact bulk actions"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET contacts-api-v2.brevo.com/v3/app/objects/contact/attributes"
+   }
+  },
+  {
+   "id": "contacts.get_export_settings",
+   "name": "Get contact export settings",
+   "description": "Read the saved contact export settings and the subscription and system fields available for export. Use it before exporting contacts to pick the columns.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://contacts-api-v2.brevo.com/export/preferences",
+    "query": {
+     "objectType": "{{objectType}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "objectType"
+    ],
+    "properties": {
+     "objectType": {
+      "type": "string",
+      "description": "Object type whose export settings to read",
+      "default": "contact"
+     }
+    }
+   },
+   "produces": {
+    "exportPreferences": "$.exportPreferences",
+    "subscriptions": "$.subscriptions",
+    "systemData": "$.systemData"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: export selected contacts"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET contacts-api-v2.brevo.com/export/preferences"
+   }
+  },
+  {
+   "id": "contacts.save_export_settings",
+   "name": "Save contact export settings",
+   "description": "Save the column selection, delimiter and notification choice used for contact exports so the next export reuses them.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://contacts-api-v2.brevo.com/export/preferences",
+    "query": {},
+    "headers": {},
+    "body": {
+     "sendEmailNotification": "{{sendEmailNotification}}",
+     "saveExportSettings": true,
+     "objectType": "contact",
+     "customAttributes": "{{customAttributes}}",
+     "standardAttributes": "{{standardAttributes}}",
+     "subscriptions": "{{subscriptions}}",
+     "systemData": "{{systemData}}",
+     "delimiter": "{{delimiter}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "standardAttributes",
+     "delimiter"
+    ],
+    "properties": {
+     "sendEmailNotification": {
+      "type": "boolean",
+      "description": "Email the user when the export is ready"
+     },
+     "customAttributes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Custom attribute keys to export"
+     },
+     "standardAttributes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Standard attribute keys to export, e.g. sib_email, sib_date_added"
+     },
+     "subscriptions": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Subscription status fields to export"
+     },
+     "systemData": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "System data fields to export"
+     },
+     "delimiter": {
+      "type": "string",
+      "description": "CSV delimiter, e.g. ;"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: export selected contacts; request blocked during capture (pattern 'send'); response not observed"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT contacts-api-v2.brevo.com/export/preferences"
+   }
+  },
+  {
+   "id": "contacts.export_selected_contacts",
+   "name": "Export selected contacts",
+   "description": "Start a CSV export of the selected contacts with the chosen attributes and metadata; Brevo emails a download link when it is ready.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://contacts-api.brevo.com/contact/backend/actions/export",
+    "query": {},
+    "headers": {},
+    "body": {
+     "action": "EXPORT",
+     "ids": "{{contactIds}}",
+     "is_all_selected": "{{isAllSelected}}",
+     "fe_query": {},
+     "searchBy": "",
+     "attributes": "{{attributes}}",
+     "exportSubscriptionStatus": "{{exportSubscriptionStatus}}",
+     "exportInternalMetaData": "{{exportInternalMetaData}}",
+     "delimiter": "{{delimiter}}",
+     "sourceId": null,
+     "sourceType": null,
+     "send_email_notification": "{{sendEmailNotification}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "contactIds",
+     "delimiter"
+    ],
+    "properties": {
+     "contactIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "IDs of the contacts to export"
+     },
+     "isAllSelected": {
+      "type": "boolean",
+      "description": "Export all contacts instead of only contactIds",
+      "default": false
+     },
+     "attributes": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Attribute keys to include"
+     },
+     "exportSubscriptionStatus": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Subscription status columns to include"
+     },
+     "exportInternalMetaData": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Metadata columns, e.g. 'email AS EMAIL', 'entered AS ADDED_TIME'"
+     },
+     "delimiter": {
+      "type": "string",
+      "description": "CSV delimiter, e.g. ;"
+     },
+     "sendEmailNotification": {
+      "type": "boolean",
+      "description": "Email the user when the export is ready"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "contactIds": "contacts.add_contact.contactId"
+   },
+   "same_as": null,
+   "destructive": true,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "generates an export file",
+    "sends an email notification"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: export selected contacts; request blocked during capture (pattern 'send'); response not observed"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST contacts-api.brevo.com/contact/backend/actions/export"
+   }
+  },
+  {
+   "id": "contacts.suggest_import_mapping",
+   "name": "Suggest import column mapping",
+   "description": "Given the header row and a few sample rows of contact data to import, get suggested attribute mappings for each column with a confidence score.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://contacts-api-v2.brevo.com/import/suggest-mapping",
+    "query": {},
+    "headers": {},
+    "body": {
+     "import_headers": "{{importHeaders}}",
+     "sample_rows": "{{sampleRows}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "importHeaders",
+     "sampleRows"
+    ],
+    "properties": {
+     "importHeaders": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Column headers of the data to import"
+     },
+     "sampleRows": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "Sample rows, each an object keyed by header"
+     }
+    }
+   },
+   "produces": {
+    "mappings": "$.mappings"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "no FLOW line recorded; called from /contact/import/copy-paste"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST contacts-api-v2.brevo.com/import/suggest-mapping"
+   }
+  },
+  {
+   "id": "contacts.upload_import_data",
+   "name": "Upload pasted contacts for import",
+   "description": "Submit pasted contact rows (CSV lines) to an import in progress so Brevo detects the delimiter, row count and which columns hold email, phone and IDs.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://contacts-api-v2.brevo.com/import/{{importId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "content": "{{contentLines}}",
+     "language": "{{language}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "importId",
+     "contentLines"
+    ],
+    "properties": {
+     "importId": {
+      "type": "string",
+      "description": "Identifier of the import in progress"
+     },
+     "contentLines": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Rows to import, header first, each a delimited line"
+     },
+     "language": {
+      "type": "string",
+      "description": "UI language, e.g. en",
+      "default": "en"
+     }
+    }
+   },
+   "produces": {
+    "rowCount": "$.rowCount",
+    "emailColumn": "$.email_tag_position",
+    "delimiter": "$.import_field_delimiter"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "stores the pasted data in the import"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "no FLOW line recorded; called from /contact/import/copy-paste"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST contacts-api-v2.brevo.com/import/{{importId}}"
+   }
+  },
+  {
+   "id": "contacts.map_import_columns",
+   "name": "Confirm import column positions",
+   "description": "Confirm the delimiter and which column holds the email (and other identifiers) for pasted contact data, and get the column-to-attribute mapping proposal for the import.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://contacts-api-v2.brevo.com/import/{{importId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "content": "{{content}}",
+     "import_field_delimiter": "{{delimiter}}",
+     "email_tag_position": "{{emailColumn}}",
+     "mobile_tag_position": "NO",
+     "whatsapp_tag_position": "NO",
+     "contact_id_tag_position": "NO",
+     "landline_tag_position": "NO",
+     "ext_id_tag_position": "NO",
+     "type": "email",
+     "language": "{{language}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "importId",
+     "content",
+     "delimiter",
+     "emailColumn"
+    ],
+    "properties": {
+     "importId": {
+      "type": "string",
+      "description": "Identifier of the import in progress"
+     },
+     "content": {
+      "type": "string",
+      "description": "Pasted data, header first, rows separated by newlines"
+     },
+     "delimiter": {
+      "type": "string",
+      "description": "Column delimiter, e.g. ,"
+     },
+     "emailColumn": {
+      "type": "integer",
+      "description": "Zero-based index of the email column"
+     },
+     "language": {
+      "type": "string",
+      "description": "UI language, e.g. en",
+      "default": "en"
+     }
+    }
+   },
+   "produces": {
+    "processId": "$.process_id",
+    "mappingData": "$.mapping_data"
+   },
+   "consumes": {
+    "delimiter": "contacts.upload_import_data.delimiter",
+    "emailColumn": "contacts.upload_import_data.emailColumn"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "updates the import configuration"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "no FLOW line recorded; called from /contact/import/copy-paste"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST contacts-api-v2.brevo.com/import/{{importId}}"
+   }
+  },
+  {
+   "id": "contacts.create_contact_list",
+   "name": "Create contact list",
+   "description": "Create a new static contact list inside a folder.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://contacts-api-v2.brevo.com/lists/create",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}",
+     "is_folder": false,
+     "folder_id": "{{folderId}}",
+     "folder_name": "{{folderName}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "name",
+     "folderId"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Name of the new list"
+     },
+     "folderId": {
+      "type": "integer",
+      "description": "ID of the folder that will hold the list"
+     },
+     "folderName": {
+      "type": "string",
+      "description": "Name of that folder"
+     }
+    }
+   },
+   "produces": {
+    "listId": "$.id"
+   },
+   "consumes": {
+    "folderId": "contacts.create_list_folder.folderId"
+   },
+   "same_as": "contacts.create_list",
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create contact list"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST contacts-api-v2.brevo.com/lists/create"
+   }
+  },
+  {
+   "id": "contacts.create_list_folder",
+   "name": "Create list folder",
+   "description": "Create a new folder to organize contact lists.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://contacts-api-v2.brevo.com/lists/create",
+    "query": {},
+    "headers": {},
+    "body": {
+     "folder_name": "{{folderName}}",
+     "is_folder": true
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "folderName"
+    ],
+    "properties": {
+     "folderName": {
+      "type": "string",
+      "description": "Name of the new folder"
+     }
+    }
+   },
+   "produces": {
+    "folderId": "$.id"
+   },
+   "consumes": {},
+   "same_as": "contacts.create_folder",
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create list folder"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST contacts-api-v2.brevo.com/lists/create"
+   }
+  },
+  {
+   "id": "contacts.duplicate_contact_list",
+   "name": "Duplicate contact list",
+   "description": "Copy an existing contact list, with its contacts, into a new list in a given folder.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://contacts-api-v2.brevo.com/lists/duplicate",
+    "query": {},
+    "headers": {},
+    "body": {
+     "source_list": "{{sourceListId}}",
+     "list_name": "{{listName}}",
+     "folder_id": "{{folderId}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "sourceListId",
+     "listName",
+     "folderId"
+    ],
+    "properties": {
+     "sourceListId": {
+      "type": "integer",
+      "description": "ID of the list to copy"
+     },
+     "listName": {
+      "type": "string",
+      "description": "Name of the copy"
+     },
+     "folderId": {
+      "type": "integer",
+      "description": "Folder that will hold the copy"
+     }
+    }
+   },
+   "produces": {
+    "listId": "$.id"
+   },
+   "consumes": {
+    "sourceListId": "contacts.create_contact_list.listId",
+    "folderId": "contacts.create_list_folder.folderId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "creates a new list containing the same contacts"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: search contact lists"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST contacts-api-v2.brevo.com/lists/duplicate"
+   }
+  },
+  {
+   "id": "contacts.rename_list_folder",
+   "name": "Rename list folder",
+   "description": "Change the name of a contact list folder.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://contacts-api-v2.brevo.com/lists/folder-update",
+    "query": {},
+    "headers": {},
+    "body": {
+     "folder_id": "{{folderId}}",
+     "folder_name": "{{folderName}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "folderId",
+     "folderName"
+    ],
+    "properties": {
+     "folderId": {
+      "type": "integer",
+      "description": "ID of the folder to rename"
+     },
+     "folderName": {
+      "type": "string",
+      "description": "New folder name"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "folderId": "contacts.create_list_folder.folderId"
+   },
+   "same_as": "contacts.update_folder",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: rename list folder"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT contacts-api-v2.brevo.com/lists/folder-update"
+   }
+  },
+  {
+   "id": "contacts.delete_list_folder",
+   "name": "Delete list folder",
+   "description": "Delete a contact list folder.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://contacts-api-v2.brevo.com/lists/folder/{{folderId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "folderId"
+    ],
+    "properties": {
+     "folderId": {
+      "type": "integer",
+      "description": "ID of the folder to delete"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "folderId": "contacts.create_list_folder.folderId"
+   },
+   "same_as": "contacts.delete_folder",
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "may delete the lists inside the folder"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: delete list folder; request blocked during capture (DELETE method); response not observed"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE contacts-api-v2.brevo.com/lists/folder/{{folderId}}"
+   }
+  },
+  {
+   "id": "contacts.list_contact_list_folders",
+   "name": "List contact list folders",
+   "description": "List the folders that organize contact lists, with how many lists each holds.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://contacts-api-v2.brevo.com/lists/get-folders",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "folders": "$.folders_data",
+    "totalListCount": "$.total_list_count"
+   },
+   "consumes": {},
+   "same_as": "contacts.get_folders",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create contact list; FLOW: contacts: delete contact list; FLOW: contacts: delete list folder; FLOW: contacts: move contact list to another folder; FLOW: contacts: rename list folder; FLOW: contacts: search contact lists"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET contacts-api-v2.brevo.com/lists/get-folders"
+   }
+  },
+  {
+   "id": "contacts.search_contact_lists",
+   "name": "Search contact lists",
+   "description": "List or search contact lists, optionally within one folder, with paging and sorting. Returns each list's ID, name and contact count.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://contacts-api-v2.brevo.com/lists/get-lists",
+    "query": {
+     "folder_id": "{{folderId}}",
+     "limit": "{{limit}}",
+     "offset": "{{offset}}",
+     "search_key": "{{searchKey}}",
+     "sort_key": "{{sortKey}}",
+     "sort_order": "{{sortOrder}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "folderId": {
+      "type": "string",
+      "description": "Only lists in this folder"
+     },
+     "limit": {
+      "type": "string",
+      "description": "Page size"
+     },
+     "offset": {
+      "type": "string",
+      "description": "Page offset"
+     },
+     "searchKey": {
+      "type": "string",
+      "description": "Text to search in list names"
+     },
+     "sortKey": {
+      "type": "string",
+      "description": "Field to sort by"
+     },
+     "sortOrder": {
+      "type": "string",
+      "description": "Sort direction, asc or desc"
+     }
+    }
+   },
+   "produces": {
+    "lists": "$.data",
+    "totalCount": "$.total_count"
+   },
+   "consumes": {},
+   "same_as": "contacts.get_lists",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create contact list; FLOW: contacts: create list folder; FLOW: contacts: delete contact list; FLOW: contacts: move contact list to another folder; FLOW: contacts: search contact lists"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET contacts-api-v2.brevo.com/lists/get-lists"
+   }
+  },
+  {
+   "id": "contacts.recalculate_list_counts",
+   "name": "Recalculate contact counts",
+   "description": "Ask Brevo to recompute the number of contacts in every list.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://contacts-api-v2.brevo.com/lists/list-count-sync",
+    "query": {},
+    "headers": {},
+    "body": {}
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "refreshes stored list contact counts"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: recalculate contact counts"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST contacts-api-v2.brevo.com/lists/list-count-sync"
+   }
+  },
+  {
+   "id": "contacts.rename_contact_list",
+   "name": "Rename contact list",
+   "description": "Change the name of a contact list.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://contacts-api-v2.brevo.com/lists/update",
+    "query": {},
+    "headers": {},
+    "body": {
+     "list_id": "{{listId}}",
+     "list_name": "{{listName}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "listId",
+     "listName"
+    ],
+    "properties": {
+     "listId": {
+      "type": "integer",
+      "description": "ID of the list to rename"
+     },
+     "listName": {
+      "type": "string",
+      "description": "New list name"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "listId": "contacts.create_contact_list.listId"
+   },
+   "same_as": "contacts.update_list",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: search contact lists"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT contacts-api-v2.brevo.com/lists/update"
+   }
+  },
+  {
+   "id": "contacts.move_contact_list_to_folder",
+   "name": "Move contact list to another folder",
+   "description": "Move a contact list into a different folder.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://contacts-api-v2.brevo.com/lists/update",
+    "query": {},
+    "headers": {},
+    "body": {
+     "list_id": "{{listId}}",
+     "folder_id": "{{folderId}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "listId",
+     "folderId"
+    ],
+    "properties": {
+     "listId": {
+      "type": "integer",
+      "description": "ID of the list to move"
+     },
+     "folderId": {
+      "type": "integer",
+      "description": "ID of the destination folder"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "listId": "contacts.create_contact_list.listId",
+    "folderId": "contacts.create_list_folder.folderId"
+   },
+   "same_as": "contacts.update_list",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: move contact list to another folder"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT contacts-api-v2.brevo.com/lists/update"
+   }
+  },
+  {
+   "id": "contacts.delete_contact_list",
+   "name": "Delete contact list",
+   "description": "Delete a contact list.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://contacts-api-v2.brevo.com/lists/{{listId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "listId"
+    ],
+    "properties": {
+     "listId": {
+      "type": "integer",
+      "description": "ID of the list to delete"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "listId": "contacts.create_contact_list.listId"
+   },
+   "same_as": "contacts.delete_list",
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: delete contact list; request blocked during capture (DELETE method); response not observed"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE contacts-api-v2.brevo.com/lists/{{listId}}"
+   }
+  },
+  {
+   "id": "contacts.bulk_edit_contact_attribute",
+   "name": "Bulk edit contact attribute",
+   "description": "Set one attribute to the same value on all selected contacts, e.g. update their job title.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://contacts-api.brevo.com/contact/backend/actions",
+    "query": {},
+    "headers": {},
+    "body": {
+     "action": "EDIT_ATTRIBUTE",
+     "is_all_selected": false,
+     "ids": "{{contactIds}}",
+     "fe_query": {},
+     "searchBy": "",
+     "attributeName": "{{attributeName}}",
+     "attributeValue": "{{attributeValue}}",
+     "attributeType": "{{attributeType}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "contactIds",
+     "attributeName",
+     "attributeValue",
+     "attributeType"
+    ],
+    "properties": {
+     "contactIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "IDs of the selected contacts"
+     },
+     "attributeName": {
+      "type": "string",
+      "description": "Attribute key, e.g. JOB_TITLE"
+     },
+     "attributeValue": {
+      "type": "string",
+      "description": "New value"
+     },
+     "attributeType": {
+      "type": "string",
+      "description": "Attribute type, e.g. text"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "contactIds": "contacts.add_contact.contactId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: bulk edit contact attribute"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST contacts-api.brevo.com/contact/backend/actions"
+   }
+  },
+  {
+   "id": "contacts.assign_contacts_to_owner",
+   "name": "Assign contacts to owner",
+   "description": "Assign the selected contacts to a team member as their owner, or clear the owner with an empty assignee.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://contacts-api.brevo.com/contact/backend/actions",
+    "query": {},
+    "headers": {},
+    "body": {
+     "action": "CHANGE_ASSIGNEE",
+     "ids": "{{contactIds}}",
+     "assignee_id": "{{assigneeId}}",
+     "fe_query": {},
+     "searchBy": "",
+     "is_all_selected": false
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "contactIds",
+     "assigneeId"
+    ],
+    "properties": {
+     "contactIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "IDs of the selected contacts"
+     },
+     "assigneeId": {
+      "type": "string",
+      "description": "ID of the team member to assign; empty string removes the owner"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "contactIds": "contacts.add_contact.contactId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: assign contact to owner"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST contacts-api.brevo.com/contact/backend/actions"
+   }
+  },
+  {
+   "id": "contacts.blocklist_contacts",
+   "name": "Blocklist contacts",
+   "description": "Add the selected contacts to the email blocklist so they no longer receive email campaigns.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://contacts-api.brevo.com/contact/backend/actions",
+    "query": {},
+    "headers": {},
+    "body": {
+     "action": "BL_EMAIL",
+     "is_all_selected": false,
+     "ids": "{{contactIds}}",
+     "fe_query": {},
+     "searchBy": ""
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "contactIds"
+    ],
+    "properties": {
+     "contactIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "IDs of the selected contacts"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "contactIds": "contacts.add_contact.contactId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "contacts stop receiving email campaigns"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: blocklist contact"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST contacts-api.brevo.com/contact/backend/actions"
+   }
+  },
+  {
+   "id": "contacts.add_contacts_to_lists",
+   "name": "Add contacts to lists",
+   "description": "Add the selected contacts to one or more contact lists.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://contacts-api.brevo.com/contact/backend/actions/list",
+    "query": {},
+    "headers": {},
+    "body": {
+     "action": "ADD_TO_LIST",
+     "is_all_selected": false,
+     "is_anonymous_selected": false,
+     "is_conversation_anonymous_contact_selected": false,
+     "is_wonderpush_anonymous_contact_selected": false,
+     "ids": "{{contactIds}}",
+     "link_list_ids": "{{listIds}}",
+     "fe_query": {},
+     "searchBy": "",
+     "sourceId": null,
+     "sourceType": null
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "contactIds",
+     "listIds"
+    ],
+    "properties": {
+     "contactIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "IDs of the selected contacts"
+     },
+     "listIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "IDs of the lists to add the contacts to"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "contactIds": "contacts.add_contact.contactId",
+    "listIds": "contacts.create_contact_list.listId"
+   },
+   "same_as": "contacts.add_contact_to_list",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: add contact to list"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST contacts-api.brevo.com/contact/backend/actions/list"
+   }
+  },
+  {
+   "id": "contacts.get_contact_activity",
+   "name": "Get contact activity timeline",
+   "description": "Read a contact's activity timeline (campaign events, notes, tasks, e-commerce), optionally filtered by activity type, pinned or planned items.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://contacts-api.brevo.com/contact/backend/contacts/activities",
+    "query": {
+     "contact_id": "{{contactId}}",
+     "email": "{{email}}",
+     "limit": "{{limit}}",
+     "type": "{{type}}",
+     "activity[]": "{{activity}}",
+     "pinned": "{{pinned}}",
+     "planned": "{{planned}}",
+     "ecommerce_frame_date": "{{ecommerceFrameDate}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "contactId"
+    ],
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": "Contact ID"
+     },
+     "email": {
+      "type": "string",
+      "description": "Contact email"
+     },
+     "limit": {
+      "type": "string",
+      "description": "Maximum items to return"
+     },
+     "type": {
+      "type": "string",
+      "description": "Timeline type to read"
+     },
+     "activity": {
+      "type": "string",
+      "description": "Activity type filter"
+     },
+     "pinned": {
+      "type": "string",
+      "description": "Only pinned items (true/false)"
+     },
+     "planned": {
+      "type": "string",
+      "description": "Only planned items (true/false)"
+     },
+     "ecommerceFrameDate": {
+      "type": "string",
+      "description": "Paging cursor for e-commerce events, from a previous response"
+     }
+    }
+   },
+   "produces": {
+    "items": "$.items",
+    "dateOffset": "$.date_offset"
+   },
+   "consumes": {
+    "contactId": "contacts.add_contact.contactId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: add note to contact; FLOW: contacts: create contact; FLOW: contacts: create task for contact; FLOW: contacts: download contact file, filter history, and delete contact file; FLOW: contacts: edit contact details; FLOW: contacts: edit contact note; FLOW: contacts: remove contact from list; FLOW: contacts: update contact subscription preferences"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET contacts-api.brevo.com/contact/backend/contacts/activities"
+   }
+  },
+  {
+   "id": "contacts.add_contact",
+   "name": "Create contact",
+   "description": "Create a new contact with an email, optional attributes (name, SMS, job title...) and optional list memberships.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://contacts-api.brevo.com/contact/backend/contacts/add-contact",
+    "query": {},
+    "headers": {},
+    "body": {
+     "email": "{{email}}",
+     "listIds": "{{listIds}}",
+     "attributes": "{{attributes}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "email"
+    ],
+    "properties": {
+     "email": {
+      "type": "string",
+      "description": "Contact email address"
+     },
+     "listIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "IDs of lists to add the contact to",
+      "default": []
+     },
+     "attributes": {
+      "type": "object",
+      "description": "Attribute values keyed by attribute key, e.g. {\"NOME\": \"Ana\", \"SMS\": \"+5511...\"}"
+     }
+    }
+   },
+   "produces": {
+    "contactId": "$.contact_id"
+   },
+   "consumes": {
+    "listIds": "contacts.create_contact_list.listId"
+   },
+   "same_as": "contacts.create_contact",
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create contact"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST contacts-api.brevo.com/contact/backend/contacts/add-contact"
+   }
+  },
+  {
+   "id": "contacts.update_contact_details",
+   "name": "Edit contact details",
+   "description": "Update a contact's attributes, email address or owner from the contact profile.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://contacts-api.brevo.com/contact/backend/contacts/update",
+    "query": {},
+    "headers": {},
+    "body": {
+     "email": "{{email}}",
+     "emailOld": "{{emailOld}}",
+     "id": "{{contactId}}",
+     "objectId": "{{objectId}}",
+     "attributes": "{{attributes}}",
+     "assignToId": "{{assignToId}}",
+     "assignToIdChanged": "{{assignToIdChanged}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "contactId",
+     "email",
+     "emailOld",
+     "objectId",
+     "attributes"
+    ],
+    "properties": {
+     "contactId": {
+      "type": "integer",
+      "description": "Contact ID"
+     },
+     "email": {
+      "type": "string",
+      "description": "Contact email address"
+     },
+     "emailOld": {
+      "type": "string",
+      "description": "Current email address (same as email when not changing it)"
+     },
+     "objectId": {
+      "type": "string",
+      "description": "Contact object ID (the _id field of the contact)"
+     },
+     "attributes": {
+      "type": "object",
+      "description": "Attribute values to change, keyed by attribute key"
+     },
+     "assignToId": {
+      "type": [
+       "string",
+       "null"
+      ],
+      "description": "Owner ID, or null"
+     },
+     "assignToIdChanged": {
+      "type": "boolean",
+      "description": "Whether the owner is being changed",
+      "default": false
+     }
+    }
+   },
+   "produces": {
+    "objectId": "$._id"
+   },
+   "consumes": {
+    "contactId": "contacts.add_contact.contactId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: edit contact details"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH contacts-api.brevo.com/contact/backend/contacts/update"
+   }
+  },
+  {
+   "id": "contacts.update_contact_email_subscription",
+   "name": "Update contact email subscription",
+   "description": "Blocklist or unblock a single contact for email from the contact profile's subscription preferences.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://contacts-api.brevo.com/contact/backend/contacts/update",
+    "query": {},
+    "headers": {},
+    "body": {
+     "id": "{{contactId}}",
+     "email": "{{email}}",
+     "emailBlacklisted": "{{emailBlacklisted}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "contactId",
+     "email",
+     "emailBlacklisted"
+    ],
+    "properties": {
+     "contactId": {
+      "type": "integer",
+      "description": "Contact ID"
+     },
+     "email": {
+      "type": "string",
+      "description": "Contact email address"
+     },
+     "emailBlacklisted": {
+      "type": "boolean",
+      "description": "true to blocklist the contact for email, false to unblock"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "contactId": "contacts.add_contact.contactId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "changes whether the contact receives email campaigns"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: update contact subscription preferences; only emailBlacklisted=true was sampled"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH contacts-api.brevo.com/contact/backend/contacts/update"
+   }
+  },
+  {
+   "id": "contacts.update_contact_list_membership",
+   "name": "Update contact list membership",
+   "description": "Add a single contact to lists and/or remove it from lists from the contact profile.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://contacts-api.brevo.com/contact/backend/contacts/update",
+    "query": {},
+    "headers": {},
+    "body": {
+     "email": "{{email}}",
+     "id": "{{contactId}}",
+     "objectId": "{{objectId}}",
+     "unlinkListIds": "{{unlinkListIds}}",
+     "linkListIds": "{{linkListIds}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "contactId",
+     "email",
+     "objectId"
+    ],
+    "properties": {
+     "contactId": {
+      "type": "integer",
+      "description": "Contact ID"
+     },
+     "email": {
+      "type": "string",
+      "description": "Contact email address"
+     },
+     "objectId": {
+      "type": "string",
+      "description": "Contact object ID (the _id field of the contact)"
+     },
+     "linkListIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "IDs of lists to add the contact to",
+      "default": []
+     },
+     "unlinkListIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "IDs of lists to remove the contact from",
+      "default": []
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "contactId": "contacts.add_contact.contactId",
+    "objectId": "contacts.update_contact_details.objectId",
+    "linkListIds": "contacts.create_contact_list.listId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: add contact to list from contact profile; FLOW: contacts: remove contact from list"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH contacts-api.brevo.com/contact/backend/contacts/update"
+   }
+  },
+  {
+   "id": "contacts.get_contact_profile_summary",
+   "name": "View contact profile summary",
+   "description": "Open a contact's profile header: name, email, phone numbers, subscription and blocklist status per channel, and creation history.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://contacts-api.brevo.com/contact/backend/contacts/{{contactId}}/header",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "contactId"
+    ],
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": "Contact ID"
+     }
+    }
+   },
+   "produces": {
+    "email": "$.email",
+    "emailBlacklisted": "$.email_blacklisted",
+    "subscriptions": "$.subscriptions"
+   },
+   "consumes": {
+    "contactId": "contacts.add_contact.contactId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create contact; FLOW: contacts: create task for contact; FLOW: contacts: edit contact details; FLOW: contacts: remove contact from list; FLOW: contacts: update contact subscription preferences"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET contacts-api.brevo.com/contact/backend/contacts/{{contactId}}/header"
+   }
+  },
+  {
+   "id": "contacts.list_contact_visited_webpages",
+   "name": "List contact visited web pages",
+   "description": "List the website pages a contact has visited (tracked web activity), with paging.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://contacts-api.brevo.com/contact/backend/contacts/{{contactId}}/visited-webpages",
+    "query": {
+     "limit": "{{limit}}",
+     "offset": "{{offset}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "contactId"
+    ],
+    "properties": {
+     "contactId": {
+      "type": "string",
+      "description": "Contact ID"
+     },
+     "limit": {
+      "type": "string",
+      "description": "Page size"
+     },
+     "offset": {
+      "type": "string",
+      "description": "Page offset"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "contactId": "contacts.add_contact.contactId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: remove contact from list"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET contacts-api.brevo.com/contact/backend/contacts/{{contactId}}/visited-webpages"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "endpoint": "GET compliance-centre.brevo.com/sms/client/{{clientId}}/status",
+   "reason": "SMS compliance status check the app makes on its own when loading campaign settings; no user flow"
+  },
+  {
+   "endpoint": "GET contact-service-api.brevo.com/v1/consent-groups/status",
+   "reason": "plan and consent-group feature flags loaded with every contacts page, not a user action"
+  },
+  {
+   "endpoint": "GET contacts-api-v2.brevo.com/events/presentation_config",
+   "reason": "UI presentation config for the contact activity timeline, loaded automatically"
+  },
+  {
+   "endpoint": "GET contacts-api-v2.brevo.com/feature-toggle",
+   "reason": "feature toggle, not a user action"
+  },
+  {
+   "endpoint": "DELETE contacts-api.brevo.com/__guard_selftest",
+   "reason": "capture recorder self-test request, not a Brevo endpoint"
+  },
+  {
+   "endpoint": "POST contacts-api.brevo.com/contact/backend/contacts/lists",
+   "reason": "lookup that resolves list and folder names for the contact profile panel; supporting render call"
+  },
+  {
+   "endpoint": "GET contacts-api.brevo.com/contact/backend/contacts/lists_and_segments",
+   "reason": "lists/segments/folders picker and filter data loaded with every contacts page; lists and folders are covered by contacts.search_contact_lists and contacts.list_contact_list_folders"
+  },
+  {
+   "endpoint": "GET contacts-api.brevo.com/contact/backend/contacts/{{contactId}}",
+   "reason": "templated path merges different calls (email-existence check before create/import and a process-status poll); app-side validation, not a user action"
+  },
+  {
+   "endpoint": "GET contacts-api.brevo.com/contact/backend/contacts/{{contactId}}/calc-attributes",
+   "reason": "calculated-attribute summary fetched automatically to render the contact profile; covered by contacts.get_contact_profile_summary"
+  },
+  {
+   "endpoint": "GET contacts-api.brevo.com/contact/backend/segment/properties",
+   "reason": "segment filter builder metadata loaded automatically with contact listings"
+  },
+  {
+   "endpoint": "GET contacts-api.brevo.com/contact/backend/settings",
+   "reason": "app bootstrap config (organization config, members, feature toggles) loaded with every contacts page"
+  }
+ ]
+}

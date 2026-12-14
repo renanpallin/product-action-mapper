@@ -1,0 +1,24 @@
+{
+  "name": "private segments lifecycle: segment folders, create, rename, conditions, duplicate, move, counts",
+  "steps": [
+    {"action": "contacts.create_segment_folder", "params": {"name": "zz-catalog-test-${run}"}, "save": {"folderId": "$.data.id"}},
+    {"action": "contacts.create_segment_folder", "params": {"name": "zz-catalog-test-${run}-dest"}, "save": {"destFolderId": "$.data.id"}},
+    {"action": "contacts.rename_segment_folder", "params": {"folderId": "${folderId}", "name": "zz-catalog-test-${run}-renamed"}},
+    {"action": "contacts.list_segment_folders"},
+    {"action": "contacts.create_segment", "params": {"name": "zz-catalog-test-${run}", "category_id": "${folderId}", "fe_query": {"or": [{"and": [{"contact": {"field": "JOB_TITLE", "dataType": "text", "operator": "equals", "value": ["zz-catalog-test-${run}"]}, "isValidated": true}]}]}}, "save": {"segmentId": "$.data.id"}},
+    {"action": "contacts.rename_segment", "params": {"segmentId": "${segmentId}", "name": "zz-catalog-test-${run}-renamed"}},
+    {"action": "contacts.update_segment_conditions", "params": {"segmentId": "${segmentId}", "fe_query": {"or": [{"and": [{"contact": {"field": "JOB_TITLE", "dataType": "text", "operator": "equals", "value": ["zz-catalog-test-${run}", "zz-catalog-test-${run}-b"]}, "isValidated": true}]}]}}},
+    {"action": "contacts.duplicate_segment", "params": {"segmentId": "${segmentId}", "name": "zz-catalog-test-${run}-copy", "category_id": "${folderId}"}, "save": {"copyId": "$.data.id"}},
+    {"action": "contacts.move_segment_to_folder", "params": {"segmentId": "${copyId}", "category_id": "${destFolderId}"}},
+    {"action": "contacts.list_segments", "params": {"category": "${destFolderId}", "page": 1, "limit": 20, "sort_key": "updated", "sort_order": "desc"}},
+    {"action": "contacts.refresh_segment_count", "params": {"ids": ["${segmentId}", "${copyId}"]}},
+    {"action": "contacts.get_segment_counts", "params": {"ids": ["${segmentId}", "${copyId}"]}},
+    {"action": "contacts.check_segment_automation_dependencies", "params": {"entity_id": "${copyId}", "limit": 10}}
+  ],
+  "cleanup": [
+    {"action": "contacts.delete_segment", "params": {"segmentId": "${copyId}"}},
+    {"action": "contacts.delete_segment", "params": {"segmentId": "${segmentId}"}},
+    {"action": "contacts.delete_segment_folder", "params": {"folderId": "${destFolderId}"}},
+    {"action": "contacts.delete_segment_folder", "params": {"folderId": "${folderId}"}}
+  ]
+}

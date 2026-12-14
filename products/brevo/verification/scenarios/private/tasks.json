@@ -1,0 +1,23 @@
+{
+  "name": "private2 tasks lifecycle: create task, read, edit and link to deal and company, timelines, mark done (internal CRM API)",
+  "steps": [
+    {"action": "crm.list_account_users", "save": {"ownerId": "$[0]._id"}},
+    {"action": "tasks.list_task_types", "save": {"taskTypeId": "$[0].id"}},
+    {"action": "deals.list_pipelines", "save": {"pipelineId": "$.pipelines[0].id", "stageId": "$.pipelines[0].stages[0].id"}},
+    {"action": "deals.create_deal", "params": {"dealName": "zz-catalog-test-${run}-task-deal", "dealOwner": "${ownerId}", "pipelineId": "${pipelineId}", "stageId": "${stageId}", "amount": 100, "linkedContactsIds": []}, "save": {"dealId": "$.id"}},
+    {"action": "companies.add_company", "params": {"name": "zz-catalog-test-${run}-task-co", "ownerId": "${ownerId}"}, "save": {"companyId": "$.id"}},
+    {"action": "tasks.create_task", "params": {"name": "zz-catalog-test-${run}", "taskTypeId": "${taskTypeId}", "date": "2027-01-15T22:00:00.000Z", "duration": 0, "assignToId": "${ownerId}", "notes": "<p></p>\n", "priority_level": "none", "done": false}, "save": {"taskId": "$.id"}},
+    {"action": "tasks.get_task", "params": {"taskId": "${taskId}"}},
+    {"action": "tasks.edit_task", "params": {"taskId": "${taskId}", "name": "zz-catalog-test-${run}-renamed", "taskTypeId": "${taskTypeId}", "date": "2027-01-16T22:00:00.000Z", "duration": 0, "assignToId": "${ownerId}", "notes": "<p>zz-catalog-test-${run}</p>", "priority_level": "none", "done": false, "contactsIds": [], "dealsIds": ["${dealId}"], "companiesIds": ["${companyId}"]}},
+    {"action": "tasks.list_tasks", "params": {"search": "zz-catalog-test-${run}-renamed", "includes": "dealsIds"}},
+    {"action": "deals.get_deal_timeline", "params": {"dealId": "${dealId}", "limit": "20", "planned": "1", "type": "tasks"}},
+    {"action": "companies.get_company_timeline", "params": {"companyId": "${companyId}", "limit": "20", "planned": "1", "type": "tasks"}},
+    {"action": "tasks.mark_task_done", "params": {"taskId": "${taskId}"}},
+    {"action": "tasks.get_task", "params": {"taskId": "${taskId}"}}
+  ],
+  "cleanup": [
+    {"action": "tasks.delete_tasks", "params": {"taskIds": ["${taskId}"]}},
+    {"action": "deals.delete_deals", "params": {"pipelineId": "${pipelineId}", "dealIds": ["${dealId}"]}},
+    {"action": "companies.delete_company", "params": {"companyId": "${companyId}"}}
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "name": "private2 media library lifecycle: create folders, list, rename folder, import image from URL, rename and move file",
+  "steps": [
+    {"action": "content.create_media_folder", "params": {"name": "zz-catalog-test-${run}"}, "save": {"folderId": "$.id"}},
+    {"action": "content.create_media_folder", "params": {"name": "zz-catalog-test-${run}-dest"}, "save": {"destFolderId": "$.id"}},
+    {"action": "content.list_library_files", "params": {"folderPath": "/", "sortField": "created", "orderDir": "desc", "offset": "0", "limit": "100", "exclude": "files"}},
+    {"action": "content.rename_media_folder", "params": {"folderId": "${folderId}", "newName": "zz-catalog-test-${run}-renamed"}},
+    {"action": "content.import_media_from_url", "params": {"url": "https://dummyimage.com/300x200/2a7/fff.png&text=zz-catalog-test-${run}", "folderId": "${folderId}"}, "save": {"fileId": "$.id"}},
+    {"action": "content.rename_media_file", "params": {"fileId": "${fileId}", "newName": "zz-catalog-test-${run}-image"}},
+    {"action": "content.move_media_file_to_folder", "params": {"fileId": "${fileId}", "folderId": "${destFolderId}", "name": "zz-catalog-test-${run}-image"}},
+    {"action": "content.list_library_files", "params": {"folderPath": "/zz-catalog-test-${run}-dest", "sortField": "created", "orderDir": "desc", "offset": "0", "limit": "20", "exclude": "folders"}}
+  ],
+  "cleanup": [
+    {"action": "content.delete_media_item", "params": {"fileId": "${fileId}"}},
+    {"action": "content.delete_media_item", "params": {"fileId": "${destFolderId}"}},
+    {"action": "content.delete_media_item", "params": {"fileId": "${folderId}"}}
+  ]
+}

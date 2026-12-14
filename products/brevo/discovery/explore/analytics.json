@@ -1,0 +1,26 @@
+{
+  "area": "analytics",
+  "flows": [
+    {
+      "action": "view Analytics Studio dashboards",
+      "status": "plan_gated",
+      "ui_path": "Analytics (https://app.brevo.com/analytics)",
+      "notes": "Only an upgrade page is shown; Analytics Studio is listed as available in Professional and Enterprise."
+    },
+    {
+      "action": "view conversion metrics list",
+      "status": "plan_gated",
+      "ui_path": "Conversions (https://app.brevo.com/conversions/listing)",
+      "notes": "A loading table with disabled Settings and Create Metric buttons appears first, then an upgrade page. Console errors were logged during the load."
+    }
+  ],
+  "not_explored": [
+    "Create, edit, duplicate, export and delete dashboards: plan gated, no controls shown",
+    "Ask the analytics AI assistant for insights or custom dashboards: plan gated, only described on the upgrade page",
+    "Create, edit and delete conversion metrics: the Create Metric button was disabled and then replaced by the upgrade page",
+    "Conversion settings: the Settings button was disabled",
+    "Upgrade, Select Professional and Talk to sales buttons: not clicked because of the safety rules",
+    "'Learn more about conversion metrics' help link: external documentation, not a business action",
+    "Other report links in the menu (CRM reports, marketing-reports statistics): outside this area"
+  ]
+}

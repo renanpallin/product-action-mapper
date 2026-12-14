@@ -1,0 +1,668 @@
+{
+ "actions": [
+  {
+   "id": "meetings.get_booking_settings",
+   "name": "View meetings booking page settings",
+   "description": "Returns the signed-in user's Meetings booking profile: booking page slug, title and description, connected calendars and payment options. Use it to inspect how the booking page is configured.",
+   "domain": "meetings",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://meetings-api.brevo.com/users/expert/",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "bookingSlug": "$.slug",
+    "expertId": "$.id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; called when the user opened /meetings/settings and /meetings/offer/all (2 x 200)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET meetings-api.brevo.com/users/expert/"
+   }
+  },
+  {
+   "id": "contacts.get_list_details",
+   "name": "View contact list details",
+   "description": "Returns the details of one contact list (name, parent folder, contact count, creation date, origin) as shown on its settings page. Use it before editing or deleting a list.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://my.brevo.com/list/listdetails",
+    "query": {},
+    "headers": {
+     "Content-Type": "application/x-www-form-urlencoded"
+    },
+    "body": "list_id={{listId}}"
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "listId"
+    ],
+    "properties": {
+     "listId": {
+      "type": "integer",
+      "description": "Id of the contact list"
+     }
+    }
+   },
+   "produces": {
+    "listName": "$.result[0].name",
+    "folderId": "$.result[0].list_parent",
+    "contactCount": "$.result[0].count",
+    "listId": "$.result[0].id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: delete contact list. Called with form body list_id=5 on /lists/settings/id/5 (1 x 200). Read-only lookup sent as POST; documented contacts.get_list uses GET, so same_as is not set."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST my.brevo.com/list/listdetails"
+   }
+  },
+  {
+   "id": "contacts.update_list_settings",
+   "name": "Save contact list settings",
+   "description": "Saves a contact list's settings form: list name, parent folder, description and the notification sender/reply-to and header/footer. Use it to rename a list, move it to another folder or change its description.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://my.brevo.com/lists/processrequest",
+    "query": {},
+    "headers": {},
+    "body": {
+     "webaction": "LISTNOTIFY",
+     "list_id": "{{listId}}",
+     "listName": "{{listName}}",
+     "numberOfChilds": "",
+     "fromName": "{{fromName}}",
+     "fromEmail": "{{fromEmail}}",
+     "replyTo": "{{replyTo}}",
+     "header": "{{header}}",
+     "footer": "{{footer}}",
+     "description": "{{description}}",
+     "list_parent": "{{folderId}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "listId",
+     "listName",
+     "folderId"
+    ],
+    "properties": {
+     "listId": {
+      "type": "string",
+      "description": "Id of the contact list to update"
+     },
+     "listName": {
+      "type": "string",
+      "description": "New name of the list"
+     },
+     "folderId": {
+      "type": "string",
+      "description": "Id of the folder the list belongs to"
+     },
+     "description": {
+      "type": "string",
+      "description": "Free-text description of the list"
+     },
+     "fromName": {
+      "type": "string",
+      "description": "Sender name used for list notifications"
+     },
+     "fromEmail": {
+      "type": "string",
+      "description": "Sender email used for list notifications (empty in the sample)"
+     },
+     "replyTo": {
+      "type": "string",
+      "description": "Reply-to address used for list notifications"
+     },
+     "header": {
+      "type": "string",
+      "description": "Notification header text (empty in the sample)"
+     },
+     "footer": {
+      "type": "string",
+      "description": "Notification footer text (empty in the sample)"
+     }
+    }
+   },
+   "produces": {
+    "listName": "$.result.name",
+    "folderId": "$.result.list_parent"
+   },
+   "consumes": {
+    "listId": "contacts.get_list_details.listId",
+    "folderId": "contacts.get_list_details.folderId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "Renames or moves the contact list"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: delete contact list. Single sample on /lists/settings/id/5 sent webaction=LISTNOTIFY with listName 'zz-catalog-test-list-renamed', description and list_parent=7 (1 x 200). The app also sends a CSRF 'token' form field, omitted here; the session broker must supply it. Documented contacts.update_list uses PUT, so same_as is not set."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST my.brevo.com/lists/processrequest"
+   }
+  },
+  {
+   "id": "account.get_compliance_validation_status",
+   "name": "View account compliance validation status",
+   "description": "Returns the account's compliance and validation state: whether the profile and phone are validated and the history of validation decisions. Use it to check why sending may be restricted.",
+   "domain": "account",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://onboarding-backend-api.brevo.com/compliance/validation-info",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "validationStatus": "$.data[0].status"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; called when the user opened /compliance (1 x 200)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET onboarding-backend-api.brevo.com/compliance/validation-info"
+   }
+  },
+  {
+   "id": "account.get_profile_information",
+   "name": "View account profile information",
+   "description": "Returns the account owner's profile: name, email, company name and website, postal address and VAT settings, as shown on the profile page.",
+   "domain": "account",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://onboarding-backend-api.brevo.com/profile/information",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "accountId": "$.accountId",
+    "email": "$.email"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; called when the user opened /profile/information (1 x 200)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET onboarding-backend-api.brevo.com/profile/information"
+   }
+  },
+  {
+   "id": "billing.get_current_subscription",
+   "name": "View current subscription plan",
+   "description": "Returns the account's current plans per vertical (marketing, transactional, ...), with period, status, renewal and expiry dates and add-ons such as users, contacts and email credits.",
+   "domain": "billing",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://pricing-backend.brevo.com/public/pricing/api/package",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "marketingPlanName": "$.marketing.name",
+    "marketingRenewalDate": "$.marketing.renewal_date"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; called when the user opened /billing/account/plans/upgrade and /user/member (2 x 200)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET pricing-backend.brevo.com/public/pricing/api/package"
+   }
+  },
+  {
+   "id": "billing.list_available_plans",
+   "name": "List available subscription plans",
+   "description": "Returns the plan catalog for a vertical and pricing version, including user-seat prices and yearly discounts, as shown on the plan upgrade page. Use it to compare plans before upgrading.",
+   "domain": "billing",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://pricing-backend.brevo.com/public/pricing/api/plans",
+    "query": {
+     "vertical": "{{vertical}}",
+     "pricing_version": "{{pricing_version}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "vertical"
+    ],
+    "properties": {
+     "vertical": {
+      "type": "string",
+      "description": "Plan vertical, e.g. marketing"
+     },
+     "pricing_version": {
+      "type": "string",
+      "description": "Pricing version of the account (see account pricing information)"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; called when the user opened /billing/account/plans/upgrade (1 x 200). Query values were not captured, only the keys."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET pricing-backend.brevo.com/public/pricing/api/plans"
+   }
+  },
+  {
+   "id": "billing.compare_plan_prices",
+   "name": "Compare plan prices for a billing term",
+   "description": "Returns the price, contact limit and email-credit limit of each plan tier (free, starter, business, pro, enterprise) for a billing term, together with the account's current plan.",
+   "domain": "billing",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://pricing-backend.brevo.com/public/pricing/api/user-plans",
+    "query": {
+     "vertical": "{{vertical}}",
+     "term": "{{term}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "vertical",
+     "term"
+    ],
+    "properties": {
+     "vertical": {
+      "type": "string",
+      "description": "Plan vertical, e.g. marketing"
+     },
+     "term": {
+      "type": "string",
+      "description": "Billing term, e.g. monthly or yearly"
+     }
+    }
+   },
+   "produces": {
+    "currentPlanCategory": "$.current_plan.category"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; called when the user opened /billing/account/plans/upgrade (1 x 200). Query values were not captured, only the keys."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET pricing-backend.brevo.com/public/pricing/api/user-plans"
+   }
+  },
+  {
+   "id": "senders.list_senders",
+   "name": "List senders",
+   "description": "Returns a page of the account's email senders with name, email, verification status, sender domain, dedicated IPs and DMARC compliance. Use it to find a sender id.",
+   "domain": "senders",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://sdm-backend.brevo.com/api/sender/list",
+    "query": {
+     "page": "{{page}}",
+     "limit": "{{limit}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "page": {
+      "type": "integer",
+      "description": "Page number"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Senders per page"
+     }
+    }
+   },
+   "produces": {
+    "senderIds": "$.senders[*].sender_id",
+    "totalPages": "$.total_pages"
+   },
+   "consumes": {},
+   "same_as": "senders.get_senders",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; called when the user opened /senders/list (1 x 200)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET sdm-backend.brevo.com/api/sender/list"
+   }
+  },
+  {
+   "id": "contacts.create_segment",
+   "name": "Save contact filter as segment",
+   "description": "Creates a contact segment from a filter query (for example contacts whose job title equals a value) in a segment folder. Use it to save a contact filter for reuse in campaigns.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://segments-api.brevo.com/segment",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}",
+     "fe_query": "{{fe_query}}",
+     "category_id": "{{category_id}}",
+     "source": "listing"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "name",
+     "fe_query",
+     "category_id"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Segment name"
+     },
+     "fe_query": {
+      "type": "object",
+      "description": "Filter tree: {or: [{and: [{contact: {field, dataType, operator, value: [..]}, isValidated: true}]}]}"
+     },
+     "category_id": {
+      "type": "string",
+      "description": "Id of the segment folder (category) to save into"
+     }
+    }
+   },
+   "produces": {
+    "segmentId": "$.data.id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: save contact filter as segment. One sample on /contact/list with name 'zz-catalog-test-segment', a JOB_TITLE equals filter and a category_id (1 x 201)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST segments-api.brevo.com/segment"
+   }
+  },
+  {
+   "id": "contacts.list_contact_owners",
+   "name": "List contact owners",
+   "description": "Returns the users who can own contacts (id, display name, status), as offered in the contact owner filter. Use it to find an owner id before filtering or assigning contacts.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://segments-api.brevo.com/segment/all-contact-owners",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "ownerIds": "$.data[*].id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T201946Z-cdp-selftest.jsonl",
+     "products/brevo/discovery/traces/20261213T210825Z-smoke-w1.jsonl"
+    ],
+    "note": "No FLOW line; called on /contact/list (2 x 200)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET segments-api.brevo.com/segment/all-contact-owners"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "endpoint": "GET meetings-api.brevo.com/plan/",
+   "reason": "Meetings plan/feature entitlement check loaded automatically on meetings pages, not a user action"
+  },
+  {
+   "endpoint": "POST my.brevo.com/import/{{importId}}",
+   "reason": "import-process status poll fired automatically on the list settings page (no body), not a user action"
+  },
+  {
+   "endpoint": "GET my.brevo.com/public/language2/lang_en.properties",
+   "reason": "static UI translation file, not a user action"
+  },
+  {
+   "endpoint": "GET notifications-banner-api.brevo.com/banner-info",
+   "reason": "notification banner fetch on every page (always 204), not a user action"
+  },
+  {
+   "endpoint": "GET notifications-banner-api.brevo.com/banner-info/applications-banner",
+   "reason": "applications banner fetch on every page (always 204), not a user action"
+  },
+  {
+   "endpoint": "GET onboarding-api-v2.brevo.com/dashboard-contacts",
+   "reason": "homepage dashboard widget counters loaded automatically, no flow, not a deliberate user action"
+  },
+  {
+   "endpoint": "GET onboarding-api-v2.brevo.com/{{itemId}}",
+   "reason": "onboarding/user bootstrap data loaded automatically by the shell (templated item id), not a user action"
+  },
+  {
+   "endpoint": "GET onboarding-backend-api.brevo.com/events/dates",
+   "reason": "homepage calendar widget data polled automatically (45 calls, empty responses), not a user action"
+  },
+  {
+   "endpoint": "GET onboarding-backend-api.brevo.com/events/list",
+   "reason": "homepage/events widget feed loaded automatically, response empty, not a user action"
+  },
+  {
+   "endpoint": "GET onboarding-backend-api.brevo.com/homepage/user/widget/list",
+   "reason": "homepage widget layout data, not a user action"
+  },
+  {
+   "endpoint": "GET onboarding-backend-api.brevo.com/homepage/widget/list",
+   "reason": "homepage widget catalog for rendering the dashboard, not a user action"
+  },
+  {
+   "endpoint": "GET onboarding-backend-api.brevo.com/phone/call-enabled",
+   "reason": "phone-call feature toggle, not a user action"
+  },
+  {
+   "endpoint": "GET onboarding-backend-api.brevo.com/scores-days",
+   "reason": "dashboard score widget data loaded automatically, empty response, no flow"
+  },
+  {
+   "endpoint": "GET onboarding-backend-api.brevo.com/scores-history",
+   "reason": "dashboard score history widget data loaded automatically, empty response, no flow"
+  },
+  {
+   "endpoint": "GET onboarding-backend-api.brevo.com/settings/ai/agents",
+   "reason": "AI agents config loaded on many pages by the app shell, not a user action"
+  },
+  {
+   "endpoint": "GET onboarding-backend-api.brevo.com/sms/countries",
+   "reason": "reference country list for a phone-number dropdown, not a user action"
+  },
+  {
+   "endpoint": "GET ph.brevo.com/array/{{arrayId}}/config",
+   "reason": "product analytics (PostHog) tracking configuration, not a user action"
+  },
+  {
+   "endpoint": "GET phone-management-api.brevo.com/auth",
+   "reason": "phone app bootstrap/auth context loaded automatically, not a user action"
+  },
+  {
+   "endpoint": "GET phone-management-api.brevo.com/plan",
+   "reason": "phone plan feature entitlement check, not a user action"
+  },
+  {
+   "endpoint": "GET plugin.brevo.com/integrations/api/user_connections",
+   "reason": "background integration-connection check on the billing page, empty response, not a user action"
+  },
+  {
+   "endpoint": "GET pricing-backend.brevo.com/public/pricing/api/account/information",
+   "reason": "pricing bootstrap (feature toggles, pricing experiment) loaded automatically on the billing page, not a user action"
+  },
+  {
+   "endpoint": "GET pricing-backend.brevo.com/public/pricing/api/addons/user-seat-marketing/quantity-limits",
+   "reason": "user-seat quantity limits used to render the seat picker, not a user action"
+  },
+  {
+   "endpoint": "GET pricing-backend.brevo.com/public/pricing/api/{{apiId}}",
+   "reason": "ambiguous templated pricing path (one 400, one empty 200); intent cannot be determined from the evidence"
+  },
+  {
+   "endpoint": "GET segments-api.brevo.com/segment/all-contact-<pii>s",
+   "reason": "path segment is redacted (<pii>) so the URL cannot be reconstructed; data populates a filter dropdown"
+  }
+ ]
+}

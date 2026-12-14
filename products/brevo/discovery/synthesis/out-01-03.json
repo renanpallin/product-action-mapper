@@ -1,0 +1,145 @@
+{
+  "actions": [],
+  "rejected": [
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/1770.0130ef8c61f76c21894b.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/1995.ec5d3ef2528f3cff630c.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/2081.09a4d901548a399d03ea.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/2313.d3908b88f0dfcad8d68c.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/2586.dd4a53fbce41e52753bd.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/285.38e4cb99d2d917157253.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/3210.407fc46bbf21d63ff24a.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/3985.aa451cebad842e733aaa.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/4140.e84b822005eb3a22e8bc.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/444.c96ef8b9e555697bec68.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/4701.1f4c97e3f01fe660973a.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/4746.0056125170f93ee5b9b3.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/4800.b4289a3afcd773eff762.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/486.56b80457194d444e7a12.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/496.6eb35684fcd94e3812f5.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/5672.f3f848cd7ece3bd16e4c.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/5775.9d6a1db7ba0e917b8eea.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/6052.6cb97eb08db6800cee4a.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/6197.3324119c1cdd91720277.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/6336.017025c7d669abbbf92b.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/6420.b55eb6fb8abceabe81f0.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/6686.1e83426c021666d7f0d6.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/6909.27a6c30a223d52c23263.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/6966.47520832e15b569da19c.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/7477.24a640d616c0ad175f96.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/7531.1b4a1116022f0b0d16a1.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/7573.beec443b89a319341269.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/804.db89c6c396edad787df8.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/8305.10e479cdfee4d1f53173.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/8308.eac41c5a9e1006172bf0.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/8436.3920b175f2613468781a.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/8689.471319a114c68db101cc.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/8697.b1a7000e5c2d053734e0.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/883.438bcf911bb0ca1aec61.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/9285.c3d4baec95c10785f4f9.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically by the app; not a business action"
+    }
+  ]
+}

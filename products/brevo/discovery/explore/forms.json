@@ -1,0 +1,109 @@
+{
+  "area": "forms",
+  "flows": [
+    {
+      "action": "list sign-up forms",
+      "status": "performed",
+      "ui_path": "Marketing > Forms > Sign-up",
+      "notes": "Empty state, no sign-up forms in the account"
+    },
+    {
+      "action": "create sign-up form",
+      "status": "blocked",
+      "ui_path": "Forms > Sign-up > Create sign-up form > Full page/embedded > Create form",
+      "notes": "POST forms-api/forms (type subscription) stopped by the recorder"
+    },
+    {
+      "action": "list unsubscribe forms",
+      "status": "performed",
+      "ui_path": "Forms > Unsubscribe",
+      "notes": "Empty state"
+    },
+    {
+      "action": "create unsubscribe form",
+      "status": "blocked",
+      "ui_path": "Forms > Unsubscribe > Create unsubscribe form > Setup > Next",
+      "notes": "POST forms-api/forms (type unsubscription) stopped"
+    },
+    {
+      "action": "list profile update forms",
+      "status": "performed",
+      "ui_path": "Forms > Profile update",
+      "notes": ""
+    },
+    {
+      "action": "search profile update forms by name",
+      "status": "performed",
+      "ui_path": "Forms > Profile update > Search by name",
+      "notes": "GET forms with a query parameter"
+    },
+    {
+      "action": "duplicate profile update form",
+      "status": "performed",
+      "ui_path": "Forms > Profile update > row menu > Duplicate > Duplicate form",
+      "notes": "Copied the default form. The copy was then renamed"
+    },
+    {
+      "action": "open profile update form in editor",
+      "status": "performed",
+      "ui_path": "Forms > Profile update > click form",
+      "notes": ""
+    },
+    {
+      "action": "rename profile update form",
+      "status": "performed",
+      "ui_path": "Editor > Setup > Next",
+      "notes": "Renamed to zz-catalog-test-update"
+    },
+    {
+      "action": "save profile update form design",
+      "status": "performed",
+      "ui_path": "Editor > Design > Next",
+      "notes": ""
+    },
+    {
+      "action": "update profile update form confirmation settings",
+      "status": "performed",
+      "ui_path": "Editor > Settings > Next",
+      "notes": "Saved with the existing values"
+    },
+    {
+      "action": "update profile update form messages",
+      "status": "performed",
+      "ui_path": "Editor > Messages > Next",
+      "notes": "Saved with the existing values"
+    },
+    {
+      "action": "finish profile update form",
+      "status": "performed",
+      "ui_path": "Editor > Share > Done",
+      "notes": "Returns to the list; no write request seen on Done"
+    },
+    {
+      "action": "delete profile update form",
+      "status": "blocked",
+      "ui_path": "Forms > Profile update > row menu > Delete > Delete form",
+      "notes": "DELETE forms-api/forms/{id} stopped. zz-catalog-test-update remains"
+    },
+    {
+      "action": "create pop-up sign-up form",
+      "status": "plan_gated",
+      "ui_path": "Forms > Sign-up > Create sign-up form > Pop-up",
+      "notes": "Upgrade dialog shown; closed with Cancel"
+    },
+    {
+      "action": "block sign-ups from free or disposable email addresses",
+      "status": "plan_gated",
+      "ui_path": "Editor > Settings > Block sign-ups",
+      "notes": "Shown as a Standard plan feature; not clicked"
+    }
+  ],
+  "not_explored": [
+    "Create profile update form from scratch: not tried; duplicate gave a form to work with",
+    "Edit, share or embed, and statistics for sign-up and unsubscribe forms: none exist because creation is blocked",
+    "Double and simple confirmation email options and advanced settings: not changed",
+    "Design blocks and fields (title, text, image, attribute, multi-list): not added",
+    "Pagination: only one page of results",
+    "Export and archive: no such option seen for forms"
+  ]
+}

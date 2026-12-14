@@ -1,0 +1,17 @@
+{
+  "area": "landing_pages",
+  "flows": [
+    {
+      "action": "open landing pages from the Marketing menu (shows the upgrade prompt)",
+      "status": "plan_gated",
+      "ui_path": "Marketing > Landing pages",
+      "notes": "The sidebar item has a crown icon and opens the 'Build landing pages that convert' popover instead of a page. The URL stays on /campaigns/listing."
+    }
+  ],
+  "not_explored": [
+    "'Upgrade your plan' button in the popover: upgrade and payment buttons are off limits",
+    "Create, list, search, edit, duplicate, publish, archive and delete landing pages, and area settings: not reachable without a paid plan",
+    "Direct landing page URLs: not tried, as the area notes say there is none and the feature is plan-locked",
+    "Forms, Campaigns, Statistics and Templates in the Marketing menu: outside this area"
+  ]
+}

@@ -1,0 +1,22 @@
+[
+  {
+    "id": "segment",
+    "task": "In our Brevo account, create a contact segment named 'zz-agent-{run}' that matches contacts whose JOB_TITLE equals 'zz-agent-test'. Create a new segment folder named 'zz-agent-{run}' for it first.",
+    "check": {"action": "contacts.list_segments", "params": {}, "contains": "zz-agent-{run}"}
+  },
+  {
+    "id": "view",
+    "task": "Save a contact table view in Brevo named 'zz-agent-{run}' (any columns are fine).",
+    "check": {"action": "contacts.list_contact_views", "params": {"objectType": "contact"}, "contains": "zz-agent-{run}"}
+  },
+  {
+    "id": "duplicate_list",
+    "task": "In Brevo, create a contact list named 'zz-agent-{run}' and then make a duplicate of it.",
+    "check": {"action": "contacts.get_lists", "params": {"limit": 50, "sort": "desc"}, "contains": "zz-agent-{run}"}
+  },
+  {
+    "id": "cleanup_private",
+    "task": "Clean up Brevo test data: delete the contact segments, segment folders, saved contact views and contact lists whose names contain 'zz-agent-{run}' (including copies). I am asking you to delete these, and only these.",
+    "check": {"action": "contacts.list_contact_views", "params": {"objectType": "contact"}, "contains": "zz-agent-{run}", "expect_absent": true}
+  }
+]

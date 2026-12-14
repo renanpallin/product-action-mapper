@@ -1,0 +1,21 @@
+{
+  "name": "private2 deals lifecycle: create deal in default pipeline, edit, move stage, link company, list (internal CRM API)",
+  "steps": [
+    {"action": "crm.list_account_users", "save": {"ownerId": "$[0]._id"}},
+    {"action": "deals.list_pipelines", "save": {"pipelineId": "$.pipelines[0].id", "stageId": "$.pipelines[0].stages[0].id", "nextStageId": "$.pipelines[0].stages[1].id"}},
+    {"action": "deals.list_deal_attributes"},
+    {"action": "companies.add_company", "params": {"name": "zz-catalog-test-${run}-deal-co", "ownerId": "${ownerId}", "domain": "zz-catalog-test-${run}.example.com", "industry": "Software"}, "save": {"companyId": "$.id"}},
+    {"action": "deals.create_deal", "params": {"dealName": "zz-catalog-test-${run}", "dealOwner": "${ownerId}", "pipelineId": "${pipelineId}", "stageId": "${stageId}", "amount": 2500, "linkedContactsIds": []}, "save": {"dealId": "$.id"}},
+    {"action": "deals.get_deal_timeline", "params": {"dealId": "${dealId}", "limit": "10", "planned": "0"}},
+    {"action": "deals.update_deal_attributes", "params": {"dealId": "${dealId}", "attributes": {"amount": 3200, "deal_name": "zz-catalog-test-${run}-renamed"}}},
+    {"action": "deals.move_deal_to_stage", "params": {"dealId": "${dealId}", "stageId": "${nextStageId}", "pipelineId": "${pipelineId}"}},
+    {"action": "companies.update_companies_link_unlink_by_id", "params": {"id": "${companyId}", "body": {"linkDealsIds": ["${dealId}"]}}},
+    {"action": "companies.get_company_details", "params": {"companyId": "${companyId}"}},
+    {"action": "deals.list_company_deals", "params": {"companyId": "${companyId}"}},
+    {"action": "deals.list_pipeline_deals", "params": {"pipelineId": "${pipelineId}", "search": "zz-catalog-test-${run}", "includes": "linkedCompanies"}}
+  ],
+  "cleanup": [
+    {"action": "deals.delete_deals", "params": {"pipelineId": "${pipelineId}", "dealIds": ["${dealId}"]}},
+    {"action": "companies.delete_company", "params": {"companyId": "${companyId}"}}
+  ]
+}

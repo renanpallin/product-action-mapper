@@ -1,0 +1,15 @@
+{
+  "name": "private SMS campaign draft lifecycle: create, read, rename, edit message (internal SMS campaign API; nothing is sent or scheduled)",
+  "steps": [
+    {"action": "sms_campaigns.create_sms_campaign_draft", "params": {"name": "zz-catalog-test-${run}"}, "save": {"campaignId": "$.campaign_id"}},
+    {"action": "sms_campaigns.get_sms_campaign_draft", "params": {"campaignId": "${campaignId}"}},
+    {"action": "sms_campaigns.rename_sms_campaign", "params": {"campaignId": "${campaignId}", "campaignName": "zz-catalog-test-${run}-renamed"}},
+    {"action": "sms_campaigns.edit_sms_message_content", "params": {"campaignId": "${campaignId}", "message": "zz-catalog-test-${run} draft message"}},
+    {"action": "sms_campaigns.get_sms_campaign_draft", "params": {"campaignId": "${campaignId}"}},
+    {"action": "sms_campaigns.list_verified_sms_sender_ids", "params": {"pageNumber": "1", "pagingLimit": "15"}},
+    {"action": "sms_campaigns.list_sms_campaigns_page"}
+  ],
+  "cleanup": [
+    {"action": "sms_campaigns.delete_sms_campaigns", "params": {"campaignIds": ["${campaignId}"]}}
+  ]
+}

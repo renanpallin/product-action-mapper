@@ -1,0 +1,22 @@
+{
+  "name": "contacts lifecycle: folder, list, contact, membership",
+  "steps": [
+    {"action": "contacts.create_folder", "params": {"body": {"name": "zz-catalog-test-${run}"}}, "save": {"folderId": "$.id"}},
+    {"action": "contacts.get_folder", "params": {"folderId": "${folderId}"}},
+    {"action": "contacts.update_folder", "params": {"folderId": "${folderId}", "body": {"name": "zz-catalog-test-${run}-renamed"}}},
+    {"action": "contacts.create_list", "params": {"body": {"name": "zz-catalog-test-${run}", "folderId": "${folderId}"}}, "save": {"listId": "$.id"}},
+    {"action": "contacts.get_list", "params": {"listId": "${listId}"}},
+    {"action": "contacts.update_list", "params": {"listId": "${listId}", "body": {"name": "zz-catalog-test-${run}-renamed"}}},
+    {"action": "contacts.create_contact", "params": {"body": {"email": "zz-catalog-test-${run}@example.com", "attributes": {"FIRSTNAME": "Catalog"}}}, "save": {"contactId": "$.id"}},
+    {"action": "contacts.get_contact_info", "params": {"identifier": "zz-catalog-test-${run}@example.com"}},
+    {"action": "contacts.update_contact", "params": {"identifier": "zz-catalog-test-${run}@example.com", "body": {"attributes": {"FIRSTNAME": "Catalog2"}}}},
+    {"action": "contacts.add_contact_to_list", "params": {"listId": "${listId}", "body": {"emails": ["zz-catalog-test-${run}@example.com"]}}},
+    {"action": "contacts.get_contacts_from_list", "params": {"listId": "${listId}"}},
+    {"action": "contacts.remove_contact_from_list", "params": {"listId": "${listId}", "body": {"emails": ["zz-catalog-test-${run}@example.com"]}}}
+  ],
+  "cleanup": [
+    {"action": "contacts.delete_contact", "params": {"identifier": "${contactId}"}},
+    {"action": "contacts.delete_list", "params": {"listId": "${listId}"}},
+    {"action": "contacts.delete_folder", "params": {"folderId": "${folderId}"}}
+  ]
+}

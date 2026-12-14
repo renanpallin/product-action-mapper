@@ -1,0 +1,19 @@
+{
+  "name": "private2 contact profile edits: subscription, details, list membership link/unlink, bulk blocklist",
+  "steps": [
+    {"action": "contacts.create_list_folder", "params": {"folderName": "zz-catalog-test-${run}"}, "save": {"folderId": "$.id"}},
+    {"action": "contacts.create_contact_list", "params": {"name": "zz-catalog-test-${run}", "folderId": "${folderId}", "folderName": "zz-catalog-test-${run}"}, "save": {"listId": "$.id"}},
+    {"action": "contacts.add_contact", "params": {"email": "zz-catalog-test-${run}-profile@example.com", "listIds": [], "attributes": {"NOME": "zz-catalog-test-${run}"}}, "save": {"contactId": "$.contact_id"}},
+    {"action": "contacts.update_contact_email_subscription", "params": {"contactId": "${contactId}", "email": "zz-catalog-test-${run}-profile@example.com", "emailBlacklisted": true}, "save": {"objectId": "$._id"}},
+    {"action": "contacts.update_contact_details", "params": {"contactId": "${contactId}", "email": "zz-catalog-test-${run}-profile@example.com", "emailOld": "zz-catalog-test-${run}-profile@example.com", "objectId": "${objectId}", "attributes": {"SOBRENOME": "zz-catalog-test-${run}"}, "assignToId": null, "assignToIdChanged": false}},
+    {"action": "contacts.update_contact_list_membership", "params": {"contactId": "${contactId}", "email": "zz-catalog-test-${run}-profile@example.com", "objectId": "${objectId}", "linkListIds": ["${listId}"], "unlinkListIds": []}},
+    {"action": "contacts.get_contact_profile_summary", "params": {"contactId": "${contactId}"}},
+    {"action": "contacts.update_contact_list_membership", "params": {"contactId": "${contactId}", "email": "zz-catalog-test-${run}-profile@example.com", "objectId": "${objectId}", "linkListIds": [], "unlinkListIds": ["${listId}"]}},
+    {"action": "contacts.blocklist_contacts", "params": {"contactIds": ["${contactId}"]}}
+  ],
+  "cleanup": [
+    {"action": "contacts.delete_contact", "params": {"identifier": "${contactId}"}},
+    {"action": "contacts.delete_contact_list", "params": {"listId": "${listId}"}},
+    {"action": "contacts.delete_list_folder", "params": {"folderId": "${folderId}"}}
+  ]
+}

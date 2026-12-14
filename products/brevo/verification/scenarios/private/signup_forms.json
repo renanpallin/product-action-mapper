@@ -1,0 +1,19 @@
+{
+  "name": "private sign-up form lifecycle: create, read, rename, update messages, settings and design, duplicate (internal forms API)",
+  "steps": [
+    {"action": "forms.create_signup_form", "params": {"name": "zz-catalog-test-${run}", "enableGDPR": false}, "save": {"formId": "$.id"}},
+    {"action": "forms.get_form_details", "params": {"formId": "${formId}"}, "save": {"setupId": "$.setup.id", "formType": "$.setup.type", "design": "$.design.json"}},
+    {"action": "forms.rename_form", "params": {"setupId": "${setupId}", "name": "zz-catalog-test-${run}-renamed", "formType": "${formType}"}},
+    {"action": "forms.update_form_messages", "params": {"formId": "${formId}", "successMessage": "zz-catalog-test-${run}: thanks for subscribing.", "invalidUserInformation": "The information provided is invalid. Please review the field format and try again.", "errorMessage": "We could not save your subscription. Please try again.", "emptyField": "This field cannot be left blank."}},
+    {"action": "forms.update_form_settings", "params": {"formId": "${formId}", "confirmationEnabled": false, "confirmationPageTemplate": "", "confirmationRedirectUrl": "", "confirmationPageType": "template", "confirmationType": "none", "spamCheckEnabled": false, "preventFreeEmails": false, "autoHide": false, "followupEmailEnabled": false}},
+    {"action": "forms.update_form_design", "params": {"formId": "${formId}", "data": "${design}"}},
+    {"action": "forms.get_form_details", "params": {"formId": "${formId}"}},
+    {"action": "forms.duplicate_form", "params": {"formId": "${formId}"}, "save": {"copyFormId": "$.id"}},
+    {"action": "forms.rename_form", "params": {"setupId": "${copyFormId}", "name": "zz-catalog-test-${run}-copy", "formType": "${formType}"}},
+    {"action": "forms.list_subscription_forms", "params": {"limit": 10, "offset": 0}}
+  ],
+  "cleanup": [
+    {"action": "forms.delete_form", "params": {"formId": "${copyFormId}"}},
+    {"action": "forms.delete_form", "params": {"formId": "${formId}"}}
+  ]
+}

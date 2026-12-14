@@ -1,0 +1,960 @@
+{
+ "actions": [
+  {
+   "id": "contacts.refresh_segment_count",
+   "name": "Refresh segment contact count",
+   "description": "Recalculates how many contacts currently match one or more segments. Use before reading segment sizes that may be stale.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://segments-api.brevo.com/segment/contact/count-refresh",
+    "query": {},
+    "headers": {},
+    "body": {
+     "ids": "{{ids}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "ids"
+    ],
+    "properties": {
+     "ids": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Ids of the segments whose counts should be recalculated."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "ids": "contacts.list_segments.segmentId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "segment contact counts are recomputed"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: refresh, move and delete segment"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST segments-api.brevo.com/segment/contact/count-refresh"
+   }
+  },
+  {
+   "id": "contacts.get_segment_counts",
+   "name": "Get refreshed segment counts",
+   "description": "Returns the latest contact count metadata for the given segments, typically after requesting a refresh.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://segments-api.brevo.com/segment/contact/get-refreshed-count",
+    "query": {},
+    "headers": {},
+    "body": {
+     "ids": "{{ids}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "ids"
+    ],
+    "properties": {
+     "ids": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Ids of the segments to read counts for."
+     }
+    }
+   },
+   "produces": {
+    "counts": "$.data"
+   },
+   "consumes": {
+    "ids": "contacts.list_segments.segmentId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: refresh, move and delete segment"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST segments-api.brevo.com/segment/contact/get-refreshed-count"
+   }
+  },
+  {
+   "id": "contacts.duplicate_segment",
+   "name": "Duplicate segment",
+   "description": "Creates a copy of an existing segment, with its conditions, under a new name and folder.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://segments-api.brevo.com/segment/duplicate/{{segmentId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}",
+     "category_id": "{{category_id}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "segmentId",
+     "name",
+     "category_id"
+    ],
+    "properties": {
+     "segmentId": {
+      "type": "integer",
+      "description": "Id of the segment to copy."
+     },
+     "name": {
+      "type": "string",
+      "description": "Name of the new segment."
+     },
+     "category_id": {
+      "type": "string",
+      "description": "Id of the segment folder to put the copy in."
+     }
+    }
+   },
+   "produces": {
+    "segmentId": "$.data.id"
+   },
+   "consumes": {
+    "segmentId": "contacts.list_segments.segmentId",
+    "category_id": "contacts.list_segment_folders.folderId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "new segment created"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line preceded this call; observed once (201) from the /contact/segment page."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST segments-api.brevo.com/segment/duplicate/{{duplicateId}}"
+   }
+  },
+  {
+   "id": "contacts.create_segment_folder",
+   "name": "Create segment folder",
+   "description": "Creates a folder for organizing segments.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://segments-api.brevo.com/segment/folder",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Name of the new folder."
+     }
+    }
+   },
+   "produces": {
+    "folderId": "$.data.id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "new segment folder created"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create segment folder and move segment"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST segments-api.brevo.com/segment/folder"
+   }
+  },
+  {
+   "id": "contacts.list_segment_folders",
+   "name": "List segment folders",
+   "description": "Lists the folders segments are organized into, with their ids and which one is the default.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://segments-api.brevo.com/segment/folder/listing",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "folderId": "$.data[*].id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create segment folder and move segment; contacts: rename and delete segment folder"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET segments-api.brevo.com/segment/folder/listing"
+   }
+  },
+  {
+   "id": "contacts.delete_segment_folder",
+   "name": "Delete segment folder",
+   "description": "Deletes a segment folder.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://segments-api.brevo.com/segment/folder/{{folderId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "folderId"
+    ],
+    "properties": {
+     "folderId": {
+      "type": "string",
+      "description": "Id of the segment folder (from list_segment_folders or create_segment_folder)."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "folderId": "contacts.list_segment_folders.folderId"
+   },
+   "same_as": null,
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "segment folder deleted"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: rename and delete segment folder. Request blocked during capture; response not observed."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE segments-api.brevo.com/segment/folder/{{folderId}}"
+   }
+  },
+  {
+   "id": "contacts.rename_segment_folder",
+   "name": "Rename segment folder",
+   "description": "Changes the name of a segment folder.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://segments-api.brevo.com/segment/folder/{{folderId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "folderId",
+     "name"
+    ],
+    "properties": {
+     "folderId": {
+      "type": "string",
+      "description": "Id of the segment folder (from list_segment_folders or create_segment_folder)."
+     },
+     "name": {
+      "type": "string",
+      "description": "New folder name."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "folderId": "contacts.list_segment_folders.folderId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: rename and delete segment folder"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT segments-api.brevo.com/segment/folder/{{folderId}}"
+   }
+  },
+  {
+   "id": "contacts.set_location_detection",
+   "name": "Turn last detected location on or off",
+   "description": "Enables or disables the contact setting that records each contact's last detected location.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://segments-api.brevo.com/segment/geo-location-sync",
+    "query": {},
+    "headers": {},
+    "body": {
+     "enabled": "{{enabled}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "enabled"
+    ],
+    "properties": {
+     "enabled": {
+      "type": "boolean",
+      "description": "true to record last detected location, false to stop."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "account-wide contact location tracking setting changes"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: toggle last detected location setting"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT segments-api.brevo.com/segment/geo-location-sync"
+   }
+  },
+  {
+   "id": "contacts.list_segments",
+   "name": "List segments",
+   "description": "Lists contact segments with their folder, last update and contact counts, optionally filtered by folder, paginated and sorted.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://segments-api.brevo.com/segment/listing",
+    "query": {
+     "category": "{{category}}",
+     "limit": "{{limit}}",
+     "page": "{{page}}",
+     "sort_key": "{{sort_key}}",
+     "sort_order": "{{sort_order}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "category": {
+      "type": "string",
+      "description": "Segment folder id to filter by."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number, starting at 1."
+     },
+     "sort_key": {
+      "type": "string",
+      "description": "Field to sort by (e.g. updated_at)."
+     },
+     "sort_order": {
+      "type": "string",
+      "description": "Sort direction (asc or desc)."
+     }
+    }
+   },
+   "produces": {
+    "segmentId": "$.data[*].id"
+   },
+   "consumes": {
+    "category": "contacts.list_segment_folders.folderId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create segment folder and move segment; contacts: rename and delete segment folder. Query keys observed, values not recorded in the batch."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET segments-api.brevo.com/segment/listing"
+   }
+  },
+  {
+   "id": "contacts.search_contacts",
+   "name": "Search and filter contacts",
+   "description": "Returns a page of contacts matching a filter expression and/or a free-text search (e.g. an email), with total counts. Use to find contacts or preview who matches segment conditions.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://segments-api.brevo.com/segment/query",
+    "query": {},
+    "headers": {},
+    "body": {
+     "fe_query": "{{fe_query}}",
+     "page": "{{page}}",
+     "limit": "{{limit}}",
+     "force_refresh": true,
+     "searchBy": "{{searchBy}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "fe_query",
+     "page",
+     "limit"
+    ],
+    "properties": {
+     "fe_query": {
+      "type": "object",
+      "description": "Segment filter expression: {\"or\": [{\"and\": [{\"contact\": {\"field\", \"dataType\", \"operator\", \"value\": [...]}, \"isValidated\": true}]}]}. Use {} for no filter."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number, starting at 1."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Contacts per page (20 observed)."
+     },
+     "searchBy": {
+      "type": "string",
+      "description": "Free-text search, such as an email address."
+     }
+    }
+   },
+   "produces": {
+    "contactId": "$.data[*].id",
+    "totalCount": "$.metadata.total_count"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T201946Z-cdp-selftest.jsonl",
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl",
+     "products/brevo/discovery/traces/20261213T210825Z-smoke-w1.jsonl"
+    ],
+    "note": "FLOW: contacts: search contacts; contacts: filter contacts by attribute; contacts: load a list to view its contacts; contacts: open segment and view its contacts"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST segments-api.brevo.com/segment/query"
+   }
+  },
+  {
+   "id": "contacts.delete_segment",
+   "name": "Delete segment",
+   "description": "Permanently deletes a contact segment (the contacts themselves are kept).",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://segments-api.brevo.com/segment/{{segmentId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "segmentId"
+    ],
+    "properties": {
+     "segmentId": {
+      "type": "integer",
+      "description": "Numeric id of the segment (from list_segments)."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "segmentId": "contacts.list_segments.segmentId"
+   },
+   "same_as": null,
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "segment deleted"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: refresh, move and delete segment. Request blocked during capture; response not observed."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE segments-api.brevo.com/segment/{{segmentId}}"
+   }
+  },
+  {
+   "id": "contacts.rename_segment",
+   "name": "Rename segment",
+   "description": "Changes the name of a contact segment.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://segments-api.brevo.com/segment/{{segmentId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}",
+     "source": "segments"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "segmentId",
+     "name"
+    ],
+    "properties": {
+     "segmentId": {
+      "type": "integer",
+      "description": "Numeric id of the segment (from list_segments)."
+     },
+     "name": {
+      "type": "string",
+      "description": "New segment name."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "segmentId": "contacts.list_segments.segmentId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "Sample body {name, source: 'segments'} sent from /contact/segment. FLOW: contacts: create segment folder and move segment"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT segments-api.brevo.com/segment/{{segmentId}}"
+   }
+  },
+  {
+   "id": "contacts.move_segment_to_folder",
+   "name": "Move segment to folder",
+   "description": "Moves a contact segment into another segment folder.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://segments-api.brevo.com/segment/{{segmentId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "category_id": "{{category_id}}",
+     "source": "segments"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "segmentId",
+     "category_id"
+    ],
+    "properties": {
+     "segmentId": {
+      "type": "integer",
+      "description": "Numeric id of the segment (from list_segments)."
+     },
+     "category_id": {
+      "type": "string",
+      "description": "Id of the destination segment folder."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "segmentId": "contacts.list_segments.segmentId",
+    "category_id": "contacts.create_segment_folder.folderId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create segment folder and move segment"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT segments-api.brevo.com/segment/{{segmentId}}"
+   }
+  },
+  {
+   "id": "contacts.update_segment_conditions",
+   "name": "Edit segment conditions",
+   "description": "Replaces the filter conditions that define which contacts belong to a segment.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://segments-api.brevo.com/segment/{{segmentId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "fe_query": "{{fe_query}}",
+     "source": "listing",
+     "object_used": null
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "segmentId",
+     "fe_query"
+    ],
+    "properties": {
+     "segmentId": {
+      "type": "integer",
+      "description": "Numeric id of the segment (from list_segments)."
+     },
+     "fe_query": {
+      "type": "object",
+      "description": "Segment filter expression: {\"or\": [{\"and\": [{\"contact\": {\"field\", \"dataType\", \"operator\", \"value\": [...]}, \"isValidated\": true}]}]}. Use {} for no filter."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "segmentId": "contacts.list_segments.segmentId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "segment membership is recalculated"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: edit segment conditions (sent from /contact/segment/id/1)"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT segments-api.brevo.com/segment/{{segmentId}}"
+   }
+  },
+  {
+   "id": "transactional_sms.get_realtime_sms_totals",
+   "name": "Get real-time transactional SMS totals",
+   "description": "Shows totals of transactional SMS sent, delivered, accepted, bounced, rejected and skipped over the recent real-time window.",
+   "domain": "transactional_sms",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://transactional-app-backend-sms.brevo.com/api/sms/realtime/totals",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; observed once (200) when the /transactional/sms/real-time dashboard was opened."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET transactional-app-backend-sms.brevo.com/api/sms/realtime/totals"
+   }
+  },
+  {
+   "id": "transactional_sms.get_realtime_sms_stats",
+   "name": "Get per-second transactional SMS activity",
+   "description": "Returns per-second buckets of transactional SMS sent, delivered, accepted, bounced, rejected and skipped for the real-time dashboard window.",
+   "domain": "transactional_sms",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://transactional-app-backend-sms.brevo.com/api/sms/realtime/stats/seconds",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; observed once (200) when the /transactional/sms/real-time dashboard was opened."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET transactional-app-backend-sms.brevo.com/api/sms/realtime/stats/seconds"
+   }
+  },
+  {
+   "id": "transactional_email.get_smtp_credentials",
+   "name": "Get SMTP relay credentials",
+   "description": "Shows the SMTP server, port and login to use for sending transactional email through Brevo's relay.",
+   "domain": "transactional_email",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://transactional-app-backend.brevo.com/api/email/realtime/smtp/credentials",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "smtpServer": "$.smtp_server",
+    "port": "$.port",
+    "login": "$.login"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; observed once (200) on the /transactional/email/real-time page."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET transactional-app-backend.brevo.com/api/email/realtime/smtp/credentials"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "endpoint": "POST segments-api.brevo.com/segment/count",
+   "reason": "automatic total count rendered next to the contact table; the same totals come back in contacts.search_contacts metadata"
+  },
+  {
+   "endpoint": "POST segments-api.brevo.com/segment/paginated_count",
+   "reason": "automatic pagination count fired alongside every contact table load; duplicates contacts.search_contacts metadata"
+  },
+  {
+   "endpoint": "GET segments-api.brevo.com/segment/events/status",
+   "reason": "filter-builder metadata loaded automatically with the contact table, not a user action"
+  },
+  {
+   "endpoint": "GET segments-api.brevo.com/segment/events/unified",
+   "reason": "filter-builder event catalog loaded automatically with the contact table, not a user action"
+  },
+  {
+   "endpoint": "GET segments-api.brevo.com/segment/lists",
+   "reason": "lists-by-folder data loaded automatically to populate the contact filter picker; documented contacts.get_lists covers listing lists"
+  },
+  {
+   "endpoint": "GET segments-api.brevo.com/segment/unified_object/paths/contact/associations",
+   "reason": "object association metadata loaded automatically for the filter builder, not a user action"
+  },
+  {
+   "endpoint": "GET sidebar-backend.brevo.com/sidebar/api/header/info",
+   "reason": "app header/session bootstrap data fetched on every page"
+  },
+  {
+   "endpoint": "GET sidebar-backend.brevo.com/sidebar/api/metaInfo",
+   "reason": "sidebar badge count (backlogCount), not a user action"
+  },
+  {
+   "endpoint": "GET sidebar-backend.brevo.com/sidebar/api/v2/brevo/config/listing",
+   "reason": "sidebar feature configuration/toggles fetched on every page"
+  },
+  {
+   "endpoint": "GET sidebar-backend.brevo.com/sidebar/api/v2/credit",
+   "reason": "plan credit widget in the sidebar fetched on every page"
+  },
+  {
+   "endpoint": "GET sidebar-backend.brevo.com/sidebar/api/v4/brevo/listing",
+   "reason": "sidebar navigation menu data"
+  },
+  {
+   "endpoint": "GET sidebar-backend.brevo.com/sidebar/api/v4/settings/listing",
+   "reason": "settings navigation menu data"
+  },
+  {
+   "endpoint": "GET static.brevo.com/js/countries-production.json",
+   "reason": "static country reference file for form dropdowns, not a user action"
+  },
+  {
+   "endpoint": "GET static.brevo.com/js/countries.json",
+   "reason": "static country reference file for form dropdowns, not a user action"
+  },
+  {
+   "endpoint": "GET tag-engine.brevo.com/tags",
+   "reason": "tag filter options loaded automatically with the campaign listing; no flow shows a deliberate user action"
+  },
+  {
+   "endpoint": "GET transactional-app-backend-sms.brevo.com/api/sms/realtime/activity",
+   "reason": "only a 500 error was observed; no successful response to base an action on"
+  },
+  {
+   "endpoint": "GET transactional-app-backend-sms.brevo.com/api/sms/realtime/stats/minutes",
+   "reason": "only a 500 error was observed; no successful response to base an action on"
+  },
+  {
+   "endpoint": "GET transactional-app-backend-sms.brevo.com/api/sms/realtime/wizard/status",
+   "reason": "onboarding wizard state check made by the app on its own"
+  },
+  {
+   "endpoint": "GET transactional-app-backend.brevo.com/api/email/realtime/wizard/status",
+   "reason": "onboarding wizard state check made by the app on its own"
+  },
+  {
+   "endpoint": "GET transactional-app-backend.brevo.com/api/email/user/info",
+   "reason": "app bootstrap data (account, config, privileges) fetched on page load"
+  }
+ ]
+}

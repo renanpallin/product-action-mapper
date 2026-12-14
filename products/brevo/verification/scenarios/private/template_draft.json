@@ -1,0 +1,13 @@
+{
+  "name": "private email template draft: create in the web app's template service, read, rename (nothing is sent)",
+  "steps": [
+    {"action": "senders.list_senders", "save": {"senderId": "$.senders[0].sender_id", "senderEmail": "$.senders[0].from_email", "senderName": "$.senders[0].from_name"}},
+    {"action": "templates.create_email_template_draft", "params": {"name": "zz-catalog-test-${run}", "subject": "zz-catalog-test-${run} subject", "senderId": "${senderId}", "fromEmail": "${senderEmail}", "fromName": "${senderName}", "replyTo": "zz-catalog-test-${run}@example.com"}, "save": {"templateId": "$.id", "templateDocumentId": "$._id", "templateVersion": "$.version"}},
+    {"action": "templates.get_email_template_details", "params": {"templateId": "${templateId}"}},
+    {"action": "templates.update_email_template_settings", "params": {"templateId": "${templateId}", "templateIdString": "${templateId}", "templateDocumentId": "${templateDocumentId}", "name": "zz-catalog-test-${run}-renamed", "subject": "zz-catalog-test-${run} subject", "version": "${templateVersion}", "senderId": "${senderId}", "fromEmail": "${senderEmail}", "fromName": "${senderName}", "replyTo": "zz-catalog-test-${run}@example.com"}},
+    {"action": "templates.get_email_template_details", "params": {"templateId": "${templateId}"}}
+  ],
+  "cleanup": [
+    {"action": "templates.delete_email_templates", "params": {"templateIds": "${templateId}"}}
+  ]
+}

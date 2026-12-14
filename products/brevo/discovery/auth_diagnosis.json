@@ -1,0 +1,86 @@
+{
+  "product": "brevo",
+  "steps": [
+    {
+      "step": "A  fetch inside app page",
+      "result": 200,
+      "note": ""
+    },
+    {
+      "step": "B  playwright request (same context)",
+      "result": 200,
+      "note": ""
+    },
+    {
+      "step": "C  CDP-attached client, request",
+      "result": 200,
+      "note": ""
+    },
+    {
+      "step": "   re-check original (after C)",
+      "result": 200,
+      "note": ""
+    },
+    {
+      "step": "D  exported state, fresh context",
+      "result": 200,
+      "note": ""
+    },
+    {
+      "step": "   re-check original (after D)",
+      "result": 200,
+      "note": ""
+    },
+    {
+      "step": "E  plain HTTP, browser user agent",
+      "result": 200,
+      "note": ""
+    },
+    {
+      "step": "   re-check original (after E)",
+      "result": 200,
+      "note": ""
+    },
+    {
+      "step": "F  auth cookies rotated within ~45s",
+      "result": [
+        "_twsid@.brevo.com"
+      ],
+      "note": ""
+    },
+    {
+      "step": "   re-check original (after F)",
+      "result": 200,
+      "note": ""
+    },
+    {
+      "step": "G  reopened profile (headed), request",
+      "result": 200,
+      "note": ""
+    },
+    {
+      "step": "   reopened profile (headed), fetch",
+      "result": 200,
+      "note": ""
+    },
+    {
+      "step": "H  reopened profile (headless), request",
+      "result": 403,
+      "note": ""
+    },
+    {
+      "step": "I  plain HTTP, default python UA",
+      "result": 403,
+      "note": ""
+    }
+  ],
+  "auth_cookies": [
+    "ABTastySession@.brevo.com",
+    "_twsid@.brevo.com",
+    "auth@.brevo.com",
+    "did@.brevo.com",
+    "loggedin@.brevo.com",
+    "ttcsid@.brevo.com",
+    "ttcsid_D5THK1RC77U7EB9GSES0@.brevo.com"
+  ]
+}

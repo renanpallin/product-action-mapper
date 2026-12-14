@@ -1,0 +1,22 @@
+{
+  "name": "private lists lifecycle: list folders, create, rename, move, duplicate (internal lists API)",
+  "steps": [
+    {"action": "contacts.create_list_folder", "params": {"folderName": "zz-catalog-test-${run}"}, "save": {"folderId": "$.id"}},
+    {"action": "contacts.create_list_folder", "params": {"folderName": "zz-catalog-test-${run}-dest"}, "save": {"destFolderId": "$.id"}},
+    {"action": "contacts.check_list_folder_automation_dependencies", "params": {"entity_id": "${folderId}", "limit": 1}},
+    {"action": "contacts.create_contact_list", "params": {"name": "zz-catalog-test-${run}", "folderId": "${folderId}", "folderName": "zz-catalog-test-${run}"}, "save": {"listId": "$.id"}},
+    {"action": "contacts.rename_contact_list", "params": {"listId": "${listId}", "listName": "zz-catalog-test-${run}-renamed"}},
+    {"action": "contacts.check_list_automation_dependencies", "params": {"entity_id": "${listId}", "limit": 10}},
+    {"action": "contacts.move_contact_list_to_folder", "params": {"listId": "${listId}", "folderId": "${destFolderId}"}},
+    {"action": "contacts.duplicate_contact_list", "params": {"sourceListId": "${listId}", "listName": "zz-catalog-test-${run}-copy", "folderId": "${folderId}"}, "save": {"copyListId": "$.id"}},
+    {"action": "contacts.rename_list_folder", "params": {"folderId": "${folderId}", "folderName": "zz-catalog-test-${run}-renamed"}},
+    {"action": "contacts.search_contact_lists", "params": {"searchKey": "zz-catalog-test-${run}", "limit": "20", "offset": "1", "sortKey": "entered", "sortOrder": "desc"}},
+    {"action": "contacts.recalculate_list_counts"}
+  ],
+  "cleanup": [
+    {"action": "contacts.delete_contact_list", "params": {"listId": "${copyListId}"}},
+    {"action": "contacts.delete_contact_list", "params": {"listId": "${listId}"}},
+    {"action": "contacts.delete_list_folder", "params": {"folderId": "${destFolderId}"}},
+    {"action": "contacts.delete_list_folder", "params": {"folderId": "${folderId}"}}
+  ]
+}

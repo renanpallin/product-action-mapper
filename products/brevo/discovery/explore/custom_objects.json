@@ -1,0 +1,30 @@
+{
+  "area": "custom_objects",
+  "flows": [
+    {
+      "action": "view custom objects page",
+      "status": "plan_gated",
+      "ui_path": "CRM > Custom objects",
+      "notes": "/objects redirects to /objects/upgrade. Professional plan includes 1 custom object, Enterprise unlimited."
+    },
+    {
+      "action": "open custom objects settings",
+      "status": "performed",
+      "ui_path": "CRM > Custom objects > Settings (/objects/settings)",
+      "notes": "Page loads with an upgrade banner. The object table stayed as loading placeholders, so no objects were listed."
+    },
+    {
+      "action": "create custom object",
+      "status": "plan_gated",
+      "ui_path": "Settings > Data Management > Custom objects > Create custom objects",
+      "notes": "Button only opens an upgrade popover. No form and no save request."
+    }
+  ],
+  "not_explored": [
+    "list, search, open, edit, duplicate, export and delete custom objects or records: plan gated, and nothing could be created",
+    "Upgrade buttons: forbidden by the safety rules",
+    "Explore use cases link: points back to the upgrade page",
+    "Learn more about objects link: external help article",
+    "Data feeds settings: a separate area"
+  ]
+}

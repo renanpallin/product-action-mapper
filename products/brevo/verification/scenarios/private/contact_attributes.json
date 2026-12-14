@@ -1,0 +1,10 @@
+{
+  "name": "private contact attribute lifecycle: create text attribute, list, delete",
+  "steps": [
+    {"action": "contacts.create_contact_attribute", "params": {"label": "zz_catalog_test_${run}_attr", "type": "text", "key": "ZZ_CATALOG_TEST_${run}_ATTR"}, "save": {"attributeKey": "$.key"}},
+    {"action": "contacts.list_contact_attributes"}
+  ],
+  "cleanup": [
+    {"action": "contacts.delete_contact_attribute", "params": {"attributeId": "${attributeKey}"}}
+  ]
+}

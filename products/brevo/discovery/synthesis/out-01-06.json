@@ -1,0 +1,1278 @@
+{
+  "actions": [
+    {
+      "id": "sms_campaigns.get_sms_campaign_draft",
+      "name": "Get SMS campaign details",
+      "description": "Returns one SMS campaign's full setup: name, message text, compliance (STOP keyword) settings, recipient lists, exclusions, recipient count, status and schedule. Use it to review or edit an SMS campaign.",
+      "domain": "sms_campaigns",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://unified-campaign-creation.brevo.com/marketing-sms/get-campaign/{{campaignId}}",
+        "query": {},
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "campaignId"
+        ],
+        "properties": {
+          "campaignId": {
+            "type": "integer",
+            "description": "SMS campaign id (the campaignId output of sms_campaigns.list_sms_campaigns_page)."
+          }
+        }
+      },
+      "produces": {
+        "campaignId": "$.campaign_id",
+        "campaignName": "$.campaign_name",
+        "message": "$.message",
+        "status": "$.status",
+        "recipientCount": "$.recipient_count"
+      },
+      "consumes": {
+        "campaignId": "sms_campaigns.list_sms_campaigns_page.campaignId"
+      },
+      "same_as": "sms_campaigns.get_sms_campaign",
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210846Z-parallel-w1.jsonl",
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+        ],
+        "note": "FLOW: campaigns: create SMS campaign; home: create a draft email campaign from the home shortcut. Called from /sms-campaign/edit/{id}; 200 both times."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET unified-campaign-creation.brevo.com/marketing-sms/get-campaign/{{getcampaignId}}"
+      }
+    },
+    {
+      "id": "sms_campaigns.edit_sms_message_content",
+      "name": "Edit SMS campaign message",
+      "description": "Saves the message text and content options of an SMS campaign (media, unicode, compliance STOP footer, link shortening). Use it while designing an SMS campaign before sending or scheduling it.",
+      "domain": "sms_campaigns",
+      "auth": "session",
+      "request": {
+        "method": "PATCH",
+        "url": "https://unified-campaign-creation.brevo.com/marketing-sms/update-campaign",
+        "query": {},
+        "headers": {},
+        "body": {
+          "campaign_id": "{{campaignId}}",
+          "message": "{{message}}",
+          "editor_content": "{{message}}",
+          "media_url": "",
+          "media_file": "",
+          "media_file_size": "",
+          "encryption": false,
+          "unicode_sms": "{{unicodeSms}}",
+          "compliance": {
+            "compliance_toggle": "{{complianceToggle}}",
+            "org": "{{complianceOrg}}",
+            "stop_keyword": "{{stopKeyword}}"
+          },
+          "activate_short_url": "{{activateShortUrl}}",
+          "v2_template": true,
+          "links": {}
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "campaignId",
+          "message"
+        ],
+        "properties": {
+          "campaignId": {
+            "type": "integer",
+            "description": "SMS campaign id."
+          },
+          "message": {
+            "type": "string",
+            "description": "SMS message text."
+          },
+          "unicodeSms": {
+            "type": "boolean",
+            "default": false,
+            "description": "Send as unicode SMS (false observed)."
+          },
+          "complianceToggle": {
+            "type": "boolean",
+            "default": false,
+            "description": "Append the organisation name and STOP opt-out keyword (false observed)."
+          },
+          "complianceOrg": {
+            "type": "string",
+            "default": "",
+            "description": "Organisation name for the compliance footer (empty observed)."
+          },
+          "stopKeyword": {
+            "type": "string",
+            "default": "",
+            "description": "Opt-out keyword for the compliance footer (empty observed)."
+          },
+          "activateShortUrl": {
+            "type": "boolean",
+            "default": false,
+            "description": "Shorten links in the message (false observed)."
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {
+        "campaignId": "sms_campaigns.get_sms_campaign_draft.campaignId"
+      },
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+        ],
+        "note": "FLOW: campaigns: edit SMS message content and sender. Called from /sms-campaign/design/{id}; 204. Same endpoint as the rename action, distinguished by body (message fields here)."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "PATCH unified-campaign-creation.brevo.com/marketing-sms/update-campaign"
+      }
+    },
+    {
+      "id": "sms_campaigns.rename_sms_campaign",
+      "name": "Rename SMS campaign",
+      "description": "Changes the internal name of an SMS campaign. Use it to keep campaign listings organised.",
+      "domain": "sms_campaigns",
+      "auth": "session",
+      "request": {
+        "method": "PATCH",
+        "url": "https://unified-campaign-creation.brevo.com/marketing-sms/update-campaign",
+        "query": {},
+        "headers": {},
+        "body": {
+          "campaign_id": "{{campaignId}}",
+          "campaign_name": "{{campaignName}}"
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "campaignId",
+          "campaignName"
+        ],
+        "properties": {
+          "campaignId": {
+            "type": "integer",
+            "description": "SMS campaign id."
+          },
+          "campaignName": {
+            "type": "string",
+            "description": "New campaign name."
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {
+        "campaignId": "sms_campaigns.list_sms_campaigns_page.campaignId"
+      },
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+        ],
+        "note": "FLOW: campaigns: rename SMS campaign. Called from /sms-campaign/edit/{id}; 204. Body carried only campaign_id and campaign_name."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "PATCH unified-campaign-creation.brevo.com/marketing-sms/update-campaign"
+      }
+    },
+    {
+      "id": "sms_campaigns.delete_sms_campaigns",
+      "name": "Delete SMS campaigns",
+      "description": "Deletes one or more SMS campaigns by id from the SMS campaign list. Use it to remove drafts or old campaigns; this cannot be undone.",
+      "domain": "sms_campaigns",
+      "auth": "session",
+      "request": {
+        "method": "DELETE",
+        "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/campaigns",
+        "query": {},
+        "headers": {},
+        "body": {
+          "ids": "{{campaignIds}}"
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "campaignIds"
+        ],
+        "properties": {
+          "campaignIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Ids of the SMS campaigns to delete."
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {},
+      "same_as": null,
+      "destructive": true,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [
+        "permanently removes the SMS campaigns"
+      ],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+        ],
+        "note": "FLOW: campaigns: delete SMS campaign. Called from /campaigns/listing/sms with body {ids: [id]}. Request blocked during capture; response not observed."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "DELETE unified-campaign-creation.brevo.com/sms-campaigns/api/campaigns"
+      }
+    },
+    {
+      "id": "sms_campaigns.list_sms_campaigns_page",
+      "name": "List SMS campaigns",
+      "description": "Lists SMS campaigns with status, last modified date, report summary and preview, one page at a time. Use it to find an SMS campaign to open, rename or delete.",
+      "domain": "sms_campaigns",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://unified-campaign-creation.brevo.com/sms-campaigns/api/campaigns",
+        "query": {
+          "pageNumber": "1",
+          "pagingLimit": "25"
+        },
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [],
+        "properties": {}
+      },
+      "produces": {
+        "campaigns": "$.campaigns",
+        "campaignId": "$.campaigns[*].id",
+        "totalRecords": "$.totalRecords"
+      },
+      "consumes": {},
+      "same_as": "sms_campaigns.get_sms_campaigns",
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+        ],
+        "note": "FLOW: campaigns: rename SMS campaign. Called from /campaigns/listing/sms with pageNumber=1, pagingLimit=25; 200."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET unified-campaign-creation.brevo.com/sms-campaigns/api/campaigns"
+      }
+    },
+    {
+      "id": "companies.get_company_with_associations",
+      "name": "Get company details",
+      "description": "Returns one company record with its attributes (name, domain, industry, owner) and the object types it can be associated with. Use it to view a company's profile and links to contacts and deals.",
+      "domain": "companies",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://unified-objects.brevo.com/app/objects/company/ext_id/{{companyId}}",
+        "query": {
+          "include_association_attributes": "all"
+        },
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "companyId"
+        ],
+        "properties": {
+          "companyId": {
+            "type": "string",
+            "description": "Company id as shown in the company page URL (24-char hex string)."
+          }
+        }
+      },
+      "produces": {
+        "companyName": "$.attributes.name",
+        "companyDomain": "$.attributes.domain",
+        "associations": "$.associations"
+      },
+      "consumes": {},
+      "same_as": "companies.get_company_by_id",
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+        ],
+        "note": "FLOW: companies: view company history and associations. Called from /companies/detail/{id} with include_association_attributes=all; 200."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET unified-objects.brevo.com/app/objects/company/ext_id/{{extidId}}"
+      }
+    },
+    {
+      "id": "templates.create_email_template_draft",
+      "name": "Create email template",
+      "description": "Creates a new email template with a name, sender and optional subject, before its content is designed. Use it to start a reusable template for campaigns or transactional emails.",
+      "domain": "templates",
+      "auth": "session",
+      "request": {
+        "method": "POST",
+        "url": "https://unified-templates.brevo.com/email/templates",
+        "query": {},
+        "headers": {},
+        "body": {
+          "id": null,
+          "type": "template",
+          "attachment_url": "",
+          "from_email": "{{fromEmail}}",
+          "from_name": "{{fromName}}",
+          "name": "{{name}}",
+          "preview": "",
+          "profile_update_form": "",
+          "reply_to": "{{replyTo}}",
+          "sender_id": "{{senderId}}",
+          "subject": "{{subject}}",
+          "content": "",
+          "tag": "",
+          "to_field": "",
+          "is_active": false,
+          "tracking": {
+            "google_analytics_active": false,
+            "utm_campaign": "",
+            "utm_id_active": false,
+            "utm_settings": [
+              {
+                "name": "utm_source",
+                "value": "brevo",
+                "enabled": true
+              },
+              {
+                "name": "utm_medium",
+                "value": "email",
+                "enabled": true
+              },
+              {
+                "name": "utm_campaign",
+                "value": "[TEMPLATE_NAME]",
+                "enabled": true
+              }
+            ]
+          }
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "name",
+          "senderId",
+          "fromEmail",
+          "fromName",
+          "replyTo"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Template name ('New template' is the app's default)."
+          },
+          "subject": {
+            "type": "string",
+            "default": "",
+            "description": "Email subject line (may be empty)."
+          },
+          "senderId": {
+            "type": "integer",
+            "description": "Id of the verified sender to use (1 observed)."
+          },
+          "fromEmail": {
+            "type": "string",
+            "description": "Sender email address shown in the From field."
+          },
+          "fromName": {
+            "type": "string",
+            "description": "Sender name shown in the From field."
+          },
+          "replyTo": {
+            "type": "string",
+            "description": "Reply-to email address."
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {},
+      "same_as": null,
+      "destructive": true,
+      "idempotent": false,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl",
+          "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+        ],
+        "note": "FLOW: templates: create email template; templates: use a ready-to-use template as the starting design; transactional: create email template. Called from /templates/email/create. Blocked by the recorder's 'send' pattern (body contains sender fields). Request blocked during capture; response not observed."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "POST unified-templates.brevo.com/email/templates"
+      }
+    },
+    {
+      "id": "templates.get_email_template_details",
+      "name": "Get email template",
+      "description": "Returns one email template with its name, subject, sender, tag, HTML content, plain text and version. Use it to open a template for review or editing.",
+      "domain": "templates",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://unified-templates.brevo.com/email/templates/{{templateId}}",
+        "query": {},
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "templateId"
+        ],
+        "properties": {
+          "templateId": {
+            "type": "integer",
+            "description": "Email template id."
+          }
+        }
+      },
+      "produces": {
+        "templateId": "$.id",
+        "templateDocumentId": "$._id",
+        "name": "$.name",
+        "subject": "$.subject",
+        "version": "$.version",
+        "content": "$.content"
+      },
+      "consumes": {},
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl",
+          "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+        ],
+        "note": "FLOW: templates: open email template detail page; transactional: open email template to edit. Called from /templates/email/edit/{id}; 200."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET unified-templates.brevo.com/email/templates/{{templateId}}"
+      }
+    },
+    {
+      "id": "templates.update_email_template_settings",
+      "name": "Update email template",
+      "description": "Saves an email template's name, subject, tag and sender settings. Use it to rename a template or change its subject or sender; the app also saves through it before sending a test email.",
+      "domain": "templates",
+      "auth": "session",
+      "request": {
+        "method": "PUT",
+        "url": "https://unified-templates.brevo.com/email/templates/{{templateId}}",
+        "query": {},
+        "headers": {},
+        "body": {
+          "_id": "{{templateDocumentId}}",
+          "id": "{{templateId}}",
+          "type": "template",
+          "attachment_url": "",
+          "has_attachment": false,
+          "from_email": "{{fromEmail}}",
+          "from_name": "{{fromName}}",
+          "name": "{{name}}",
+          "preview": "",
+          "preheader": "",
+          "profile_update_form": "",
+          "reply_to": "{{replyTo}}",
+          "sender_id": "{{senderId}}",
+          "subject": "{{subject}}",
+          "thumblink": "",
+          "tag": "{{tag}}",
+          "to_field": "",
+          "version": "{{version}}",
+          "is_active": false,
+          "form_name": "",
+          "is_new_page": false,
+          "unsubscriber_id": "",
+          "editor_type": "{{editorType}}",
+          "tracking": {
+            "google_analytics_active": false,
+            "utm_campaign": "",
+            "utm_id_active": false,
+            "utm_settings": [
+              {
+                "name": "utm_source",
+                "value": "brevo",
+                "enabled": true
+              },
+              {
+                "name": "utm_medium",
+                "value": "email",
+                "enabled": true
+              },
+              {
+                "name": "utm_campaign",
+                "value": "[TEMPLATE_NAME]",
+                "enabled": true
+              },
+              {
+                "name": "utm_id",
+                "value": "[TEMPLATE_ID]",
+                "enabled": false
+              }
+            ]
+          },
+          "templateId": "{{templateIdString}}"
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "templateId",
+          "templateIdString",
+          "templateDocumentId",
+          "name",
+          "subject",
+          "version",
+          "senderId",
+          "fromEmail",
+          "fromName",
+          "replyTo"
+        ],
+        "properties": {
+          "templateId": {
+            "type": "integer",
+            "description": "Email template id."
+          },
+          "templateIdString": {
+            "type": "string",
+            "description": "Same template id as a string (the app sends both forms)."
+          },
+          "templateDocumentId": {
+            "type": "string",
+            "description": "Internal document id of the template (the _id returned by templates.get_email_template_details)."
+          },
+          "name": {
+            "type": "string",
+            "description": "Template name."
+          },
+          "subject": {
+            "type": "string",
+            "description": "Email subject line."
+          },
+          "tag": {
+            "type": "string",
+            "default": "",
+            "description": "Template tag, e.g. 'optin'."
+          },
+          "version": {
+            "type": "integer",
+            "description": "Template version as returned by the get action (2 observed)."
+          },
+          "editorType": {
+            "type": "integer",
+            "default": 4,
+            "description": "Editor type id (4 observed)."
+          },
+          "senderId": {
+            "type": "integer",
+            "description": "Id of the verified sender to use (1 observed)."
+          },
+          "fromEmail": {
+            "type": "string",
+            "description": "Sender email address shown in the From field."
+          },
+          "fromName": {
+            "type": "string",
+            "description": "Sender name shown in the From field."
+          },
+          "replyTo": {
+            "type": "string",
+            "description": "Reply-to email address."
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {
+        "templateId": "templates.get_email_template_details.templateId",
+        "templateDocumentId": "templates.get_email_template_details.templateDocumentId",
+        "version": "templates.get_email_template_details.version"
+      },
+      "same_as": null,
+      "destructive": true,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl",
+          "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+        ],
+        "note": "FLOW: templates: rename email template and save changes; transactional: rename and edit email template; transactional: send test email of template. Called from /templates/email/edit/{id}. Blocked by the recorder's 'send' pattern. Request blocked during capture; response not observed."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "PUT unified-templates.brevo.com/email/templates/{{templateId}}"
+      }
+    },
+    {
+      "id": "webhooks.list_webhook_event_categories",
+      "name": "List webhook event categories",
+      "description": "Lists the event categories (marketing email, transactional email, and others) with the events each one offers for webhooks. Use it to pick valid event_category and events values before creating or editing an outbound webhook.",
+      "domain": "webhooks",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://webhooks-backend.brevo.com/eventCategories",
+        "query": {},
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [],
+        "properties": {}
+      },
+      "produces": {
+        "eventCategories": "$[*].category",
+        "categories": "$"
+      },
+      "consumes": {},
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl",
+          "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+        ],
+        "note": "FLOW: integrations: create outbound webhook; transactional: create outbound webhook. Called from /webhooks/outbound/create; 200."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET webhooks-backend.brevo.com/eventCategories"
+      }
+    },
+    {
+      "id": "webhooks.list_inbound_webhooks",
+      "name": "List inbound webhooks",
+      "description": "Lists the inbound webhooks configured on the account (endpoints that receive replies or parsed inbound email). Use it to review inbound integrations.",
+      "domain": "webhooks",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://webhooks-backend.brevo.com/webhooks/inbound",
+        "query": {
+          "limit": "20",
+          "offset": "0"
+        },
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [],
+        "properties": {}
+      },
+      "produces": {
+        "inboundWebhooks": "$"
+      },
+      "consumes": {},
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+        ],
+        "note": "FLOW: integrations: list inbound webhooks. Called from /app-store/webhooks with limit=20, offset=0; 200 with an empty list (no inbound webhooks on the test account)."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET webhooks-backend.brevo.com/webhooks/inbound"
+      }
+    },
+    {
+      "id": "webhooks.list_outbound_webhooks",
+      "name": "List outbound webhooks",
+      "description": "Lists outbound webhooks with their URL, status, event category and delivery success and failure counts. Use it to find a webhook to inspect, edit, enable, disable or delete.",
+      "domain": "webhooks",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://webhooks-backend.brevo.com/webhooks/outbound",
+        "query": {
+          "limit": "40",
+          "offset": "0"
+        },
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [],
+        "properties": {}
+      },
+      "produces": {
+        "webhooks": "$",
+        "webhookId": "$[*].webhook_id"
+      },
+      "consumes": {},
+      "same_as": "webhooks.get_webhooks",
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl",
+          "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+        ],
+        "note": "FLOW: integrations: list webhooks; integrations: list inbound webhooks; transactional: open transactional email settings (also refetched after activate/deactivate/update). Called from /app-store/webhooks with limit=40, offset=0; 200."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET webhooks-backend.brevo.com/webhooks/outbound"
+      }
+    },
+    {
+      "id": "webhooks.create_outbound_webhook",
+      "name": "Create outbound webhook",
+      "description": "Creates an outbound webhook that posts marketing or transactional email events (delivered, opened, clicked, bounced and so on) to your URL. Use it to connect Brevo events to an external system.",
+      "domain": "webhooks",
+      "auth": "session",
+      "request": {
+        "method": "POST",
+        "url": "https://webhooks-backend.brevo.com/webhooks/outbound",
+        "query": {},
+        "headers": {},
+        "body": {
+          "name": "{{name}}",
+          "url": "{{url}}",
+          "event_category": "{{eventCategory}}",
+          "events": "{{events}}",
+          "batched": "{{batched}}",
+          "auth": {
+            "type": "no_auth"
+          },
+          "headers": []
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "name",
+          "url",
+          "eventCategory",
+          "events"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Display name of the webhook."
+          },
+          "url": {
+            "type": "string",
+            "description": "HTTPS endpoint that will receive the event notifications."
+          },
+          "eventCategory": {
+            "type": "string",
+            "enum": [
+              "marketing email",
+              "transactional email"
+            ],
+            "description": "Event category the webhook listens to (values observed: 'marketing email', 'transactional email')."
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Event names to subscribe to, valid for the chosen category, e.g. delivered, opened, click, hardBounce, softBounce, unsubscribed, spam (see webhooks.list_webhook_event_categories)."
+          },
+          "batched": {
+            "type": "boolean",
+            "default": false,
+            "description": "Send events in batches instead of one call per event (false observed)."
+          }
+        }
+      },
+      "produces": {
+        "webhookId": "$.webhook_id"
+      },
+      "consumes": {
+        "eventCategory": "webhooks.list_webhook_event_categories.eventCategories"
+      },
+      "same_as": "webhooks.create_webhook",
+      "destructive": false,
+      "idempotent": false,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl",
+          "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+        ],
+        "note": "No FLOW line was recorded immediately before this call. Called from /webhooks/outbound/create (the page of flows 'integrations: create outbound webhook' and 'transactional: create outbound webhook'); 201 returning webhook_id. Only auth type no_auth observed."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "POST webhooks-backend.brevo.com/webhooks/outbound"
+      }
+    },
+    {
+      "id": "webhooks.delete_outbound_webhook",
+      "name": "Delete outbound webhook",
+      "description": "Permanently deletes an outbound webhook so it stops receiving events. Use it to remove an integration you no longer need.",
+      "domain": "webhooks",
+      "auth": "session",
+      "request": {
+        "method": "DELETE",
+        "url": "https://webhooks-backend.brevo.com/webhooks/outbound/{{webhookId}}",
+        "query": {},
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "webhookId"
+        ],
+        "properties": {
+          "webhookId": {
+            "type": "string",
+            "description": "Outbound webhook id."
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {
+        "webhookId": "webhooks.list_outbound_webhooks.webhookId"
+      },
+      "same_as": "webhooks.delete_webhook",
+      "destructive": true,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [
+        "webhook stops receiving events"
+      ],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl",
+          "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+        ],
+        "note": "FLOW: integrations: delete webhook; transactional: delete outbound webhook. Called from /app-store/webhooks and /webhooks/outbound/update/{id}. Request blocked during capture; response not observed."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "DELETE webhooks-backend.brevo.com/webhooks/outbound/{{outboundId}}"
+      }
+    },
+    {
+      "id": "webhooks.get_outbound_webhook",
+      "name": "Get outbound webhook",
+      "description": "Returns one outbound webhook's settings (URL, event category, events, batching, auth, alerting) and its delivery counts. Use it to inspect a webhook before editing it.",
+      "domain": "webhooks",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://webhooks-backend.brevo.com/webhooks/outbound/{{webhookId}}",
+        "query": {},
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "webhookId"
+        ],
+        "properties": {
+          "webhookId": {
+            "type": "string",
+            "description": "Outbound webhook id."
+          }
+        }
+      },
+      "produces": {
+        "name": "$.name",
+        "url": "$.url",
+        "eventCategory": "$.event_category",
+        "events": "$.events",
+        "status": "$.status",
+        "counts": "$.counts"
+      },
+      "consumes": {
+        "webhookId": "webhooks.list_outbound_webhooks.webhookId"
+      },
+      "same_as": "webhooks.get_webhook",
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl",
+          "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+        ],
+        "note": "FLOW: integrations: view webhook details; transactional: open and edit outbound webhook; transactional: delete outbound webhook. Called from /webhooks/outbound/update/{id}; 200."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET webhooks-backend.brevo.com/webhooks/outbound/{{outboundId}}"
+      }
+    },
+    {
+      "id": "webhooks.update_outbound_webhook",
+      "name": "Update outbound webhook",
+      "description": "Saves an outbound webhook's name, URL, events, batching and failure/retry alert settings. Use it to change where events go or to turn on failure alerts.",
+      "domain": "webhooks",
+      "auth": "session",
+      "request": {
+        "method": "PUT",
+        "url": "https://webhooks-backend.brevo.com/webhooks/outbound/{{webhookId}}",
+        "query": {},
+        "headers": {},
+        "body": {
+          "name": "{{name}}",
+          "url": "{{url}}",
+          "event_category": "{{eventCategory}}",
+          "events": "{{events}}",
+          "batched": "{{batched}}",
+          "auth": {
+            "type": "no_auth"
+          },
+          "headers": [],
+          "alerting": {
+            "retry": {
+              "threshold": "{{retryAlertThreshold}}",
+              "enabled": "{{retryAlertEnabled}}"
+            },
+            "failed": {
+              "threshold": "{{failedAlertThreshold}}",
+              "enabled": "{{failedAlertEnabled}}"
+            }
+          }
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "webhookId",
+          "name",
+          "url",
+          "eventCategory",
+          "events"
+        ],
+        "properties": {
+          "webhookId": {
+            "type": "string",
+            "description": "Outbound webhook id."
+          },
+          "name": {
+            "type": "string",
+            "description": "Display name of the webhook."
+          },
+          "url": {
+            "type": "string",
+            "description": "HTTPS endpoint that will receive the event notifications."
+          },
+          "eventCategory": {
+            "type": "string",
+            "enum": [
+              "marketing email",
+              "transactional email"
+            ],
+            "description": "Event category the webhook listens to (values observed: 'marketing email', 'transactional email')."
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Event names to subscribe to, valid for the chosen category, e.g. delivered, opened, click, hardBounce, softBounce, unsubscribed, spam (see webhooks.list_webhook_event_categories)."
+          },
+          "batched": {
+            "type": "boolean",
+            "default": false,
+            "description": "Send events in batches (false observed)."
+          },
+          "retryAlertEnabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "Alert when retries exceed the threshold."
+          },
+          "retryAlertThreshold": {
+            "type": "integer",
+            "default": 50,
+            "description": "Retry alert threshold (50 observed)."
+          },
+          "failedAlertEnabled": {
+            "type": "boolean",
+            "default": false,
+            "description": "Alert when failures exceed the threshold (true when enabling failure alerts)."
+          },
+          "failedAlertThreshold": {
+            "type": "integer",
+            "default": 50,
+            "description": "Failure alert threshold (50 observed)."
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {
+        "webhookId": "webhooks.list_outbound_webhooks.webhookId"
+      },
+      "same_as": "webhooks.update_webhook",
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl",
+          "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+        ],
+        "note": "FLOW: integrations: update webhook settings (enable failure alerts); transactional: open and edit outbound webhook. Called from /webhooks/outbound/update/{id}; 204. Full object is sent (PUT)."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "PUT webhooks-backend.brevo.com/webhooks/outbound/{{outboundId}}"
+      }
+    },
+    {
+      "id": "webhooks.activate_outbound_webhook",
+      "name": "Activate outbound webhook",
+      "description": "Turns a disabled outbound webhook back on so it resumes receiving events.",
+      "domain": "webhooks",
+      "auth": "session",
+      "request": {
+        "method": "PUT",
+        "url": "https://webhooks-backend.brevo.com/webhooks/outbound/{{webhookId}}/status",
+        "query": {},
+        "headers": {},
+        "body": {
+          "status": "enable"
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "webhookId"
+        ],
+        "properties": {
+          "webhookId": {
+            "type": "string",
+            "description": "Outbound webhook id."
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {
+        "webhookId": "webhooks.list_outbound_webhooks.webhookId"
+      },
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+        ],
+        "note": "FLOW: integrations: activate webhook. Called from /app-store/webhooks with body {status: enable}; 204."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "PUT webhooks-backend.brevo.com/webhooks/outbound/{{outboundId}}/status"
+      }
+    },
+    {
+      "id": "webhooks.deactivate_outbound_webhook",
+      "name": "Deactivate outbound webhook",
+      "description": "Disables an outbound webhook without deleting it, so it stops receiving events until reactivated.",
+      "domain": "webhooks",
+      "auth": "session",
+      "request": {
+        "method": "PUT",
+        "url": "https://webhooks-backend.brevo.com/webhooks/outbound/{{webhookId}}/status",
+        "query": {},
+        "headers": {},
+        "body": {
+          "status": "disable"
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "webhookId"
+        ],
+        "properties": {
+          "webhookId": {
+            "type": "string",
+            "description": "Outbound webhook id."
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {
+        "webhookId": "webhooks.list_outbound_webhooks.webhookId"
+      },
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [
+        "webhook stops receiving events"
+      ],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl",
+          "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+        ],
+        "note": "FLOW: integrations: deactivate webhook; transactional: deactivate outbound webhook. Called from /app-store/webhooks with body {status: disable}; 204."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "PUT webhooks-backend.brevo.com/webhooks/outbound/{{outboundId}}/status"
+      }
+    },
+    {
+      "id": "automation.list_automation_workflows",
+      "name": "List automation workflows",
+      "description": "Lists automation workflows with name, status (active/paused), editor type and counts of contacts started, in progress, completed and stopped. Use it to review automations or find one to open.",
+      "domain": "automation",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://workflow-apis.brevo.com/v1/workflow/listing",
+        "query": {},
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [],
+        "properties": {}
+      },
+      "produces": {
+        "workflows": "$.workflows",
+        "workflowId": "$.workflows[*].id",
+        "totalCount": "$.total_fetched_workflows_count"
+      },
+      "consumes": {},
+      "same_as": "automation.list_workflows",
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210846Z-parallel-w1.jsonl"
+        ],
+        "note": "FLOW: home: start a new automation from the home shortcut. Called from /automation/automations with no query; 200."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET workflow-apis.brevo.com/v1/workflow/listing"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "endpoint": "GET unified-campaign-creation.brevo.com/marketing-sms/shortener-domains",
+      "reason": "reference list of public URL-shortener domains auto-loaded by the SMS editor for link validation, not a user action"
+    },
+    {
+      "endpoint": "GET unified-campaign-creation.brevo.com/marketing-sms/sub-domain",
+      "reason": "account short-link subdomain auto-loaded when the SMS editor opens; page configuration, not a user action"
+    },
+    {
+      "endpoint": "GET unified-campaign-creation.brevo.com/sms-campaigns/api/account-details",
+      "reason": "profile-complete and SMS-disabled flags loaded to gate the SMS listing UI, app bootstrap"
+    },
+    {
+      "endpoint": "GET webhooks-backend.brevo.com/userInfo",
+      "reason": "account, plan and locale bootstrap fetched on every webhooks page, not a user action"
+    },
+    {
+      "endpoint": "GET workflow-apis.brevo.com/v1//camp/{{campId}}",
+      "reason": "background automation lookup fired during campaign creation; never returned a response (status None) and no user intent behind it"
+    },
+    {
+      "endpoint": "GET workflow-apis.brevo.com/v1/workflow/categories",
+      "reason": "automation category metadata auto-loaded on home and campaign listing pages, not a user action"
+    },
+    {
+      "endpoint": "GET workflow-apis.brevo.com/v1/workflow/getCategoryData",
+      "reason": "workflow editor trigger/action palette metadata auto-loaded on home and campaign listing, not a user action"
+    },
+    {
+      "endpoint": "GET workflow-apis.brevo.com/v1/workflow/option-info",
+      "reason": "feature toggle flags for the automation editor"
+    },
+    {
+      "endpoint": "GET workflow-apis.brevo.com/v1/workflow/premade/check-creatable",
+      "reason": "eligibility flags for premade automation templates auto-loaded on home and campaign listing, not a user action"
+    }
+  ]
+}

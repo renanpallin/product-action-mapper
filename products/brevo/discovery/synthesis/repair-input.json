@@ -1,0 +1,334 @@
+[
+ {
+  "action": {
+   "id": "companies.search_companies",
+   "name": "Search companies by name or domain",
+   "description": "Finds companies whose name or domain matches; the app also uses the domain form with deduplication=true to warn about duplicates before creating a company.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/attribute/companies",
+    "query": {
+     "name": "{{name}}",
+     "domain": "{{domain}}",
+     "deduplication": "{{deduplication}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Company name to search for."
+     },
+     "domain": {
+      "type": "string",
+      "description": "Company domain to search for."
+     },
+     "deduplication": {
+      "type": "string",
+      "description": "Set to 'true' (with domain) to run a duplicate check."
+     }
+    }
+   },
+   "produces": {
+    "companyIds": "$[*].id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "replayed_failed",
+    "by": "replay",
+    "at": "2026-12-13T21:37:55.299632Z",
+    "evidence": [],
+    "note": "read-only sweep: client_error: HTTP 400: {'message': 'get attribute name and ID: query parameters are missing'}"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/attribute/companies"
+   }
+  },
+  "replay_error": "read-only sweep: client_error: HTTP 400: {'message': 'get attribute name and ID: query parameters are missing'}",
+  "endpoint": {
+   "method": "GET",
+   "host": "crm-backend-api.brevo.com",
+   "path": "/crm/backend/attribute/companies",
+   "path_params": [],
+   "count": 8,
+   "statuses": {
+    "200": 8
+   },
+   "query_keys": [
+    "deduplication",
+    "domain",
+    "name"
+   ],
+   "query_samples": [
+    {
+     "name": "Examplezz-catalog-test-acme"
+    },
+    {
+     "domain": "zz-catalog-test.example.com",
+     "deduplication": "true"
+    },
+    {
+     "name": "zz-catalog-test-acme"
+    }
+   ],
+   "body_samples": [],
+   "response_shapes": [
+    [],
+    [
+     {
+      "id": "str",
+      "hasPermission": "bool",
+      "attributes": {
+       "created_at": "str",
+       "domain": "str",
+       "name": "str"
+      }
+     }
+    ]
+   ],
+   "pages": [
+    "/companies",
+    "/companies/detail/6b1f0983da8f2661c6a4e24b"
+   ],
+   "flows": [
+    "companies: create company",
+    "companies: delete company",
+    "companies: edit company name and fields",
+    "companies: open company detail page"
+   ],
+   "blocked": null,
+   "evidence": [
+    "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+   ]
+  }
+ },
+ {
+  "action": {
+   "id": "meetings.get_booking_settings",
+   "name": "View meetings booking page settings",
+   "description": "Returns the signed-in user's Meetings booking profile: booking page slug, title and description, connected calendars and payment options. Use it to inspect how the booking page is configured.",
+   "domain": "meetings",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://meetings-api.brevo.com/users/expert/",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "bookingSlug": "$.slug",
+    "expertId": "$.id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "replayed_failed",
+    "by": "replay",
+    "at": "2026-12-13T21:38:26.699222Z",
+    "evidence": [],
+    "note": "read-only sweep: client_error: HTTP 401: None"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET meetings-api.brevo.com/users/expert/"
+   }
+  },
+  "replay_error": "read-only sweep: client_error: HTTP 401: None",
+  "endpoint": {
+   "method": "GET",
+   "host": "meetings-api.brevo.com",
+   "path": "/users/expert/",
+   "path_params": [],
+   "count": 13,
+   "statuses": {
+    "200": 13
+   },
+   "query_keys": [],
+   "query_samples": [],
+   "body_samples": [],
+   "response_shapes": [
+    {
+     "id": "int",
+     "sib_account_id": "str",
+     "sib_organization_id": "str",
+     "sib_int_organization_id": "int",
+     "active": "int",
+     "hash": "str",
+     "email_step": "int",
+     "created": "str",
+     "google_enabled": "int",
+     "microsoft_enabled": "int",
+     "advance": "int",
+     "slug": "str",
+     "is_booking_page_disabled": "int",
+     "page_title": "str",
+     "page_description": "str",
+     "use_billing": "int",
+     "currency_code": "NoneType",
+     "own_payments": "int",
+     "advance_from": "int",
+     "client_dashboard_color": "str",
+     "remove_brevo_brand": "int",
+     "tax_type_id": "NoneType",
+     "tax_type_description": "NoneType",
+     "has_priced_services": "int",
+     "teams": [
+      {
+       "hash": "str"
+      }
+     ]
+    },
+    {
+     "id": "int",
+     "sib_account_id": "str",
+     "sib_organization_id": "str",
+     "sib_int_organization_id": "int",
+     "hash": "str",
+     "active": "int",
+     "email_step": "int",
+     "google_enabled": "int",
+     "microsoft_enabled": "int",
+     "created": "str",
+     "advance": "int",
+     "slug": "str",
+     "is_booking_page_disabled": "int",
+     "page_title": "str",
+     "page_description": "str",
+     "use_billing": "int",
+     "currency_code": "NoneType",
+     "own_payments": "int",
+     "client_dashboard_color": "str",
+     "remove_brevo_brand": "int",
+     "advance_from": "int",
+     "stripe_payments": "int",
+     "simultanous_meetings_limit": "int",
+     "tax_type_id": "NoneType",
+     "tax_type_description": "NoneType"
+    }
+   ],
+   "pages": [
+    "/meetings/availability",
+    "/meetings/offer/all",
+    "/meetings/offer/personal/186651",
+    "/meetings/offer/personal/186651/edit",
+    "/meetings/offer/personal/new",
+    "/meetings/offer/round_robin/new",
+    "/meetings/onboarding",
+    "/meetings/settings"
+   ],
+   "flows": [
+    "companies: delete custom company attribute",
+    "meetings: create meeting type",
+    "meetings: create meeting type with description, reminders and a booking question",
+    "meetings: edit meeting type (description, hide from booking page, extra reminder, record call)",
+    "meetings: set default availability (finish onboarding)",
+    "meetings: start booking page setup from settings",
+    "meetings: view public booking page and book a meeting as a guest"
+   ],
+   "blocked": null,
+   "evidence": [
+    "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl",
+    "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+   ]
+  }
+ },
+ {
+  "action": {
+   "id": "meetings.get_default_availability",
+   "name": "Get default meeting availability",
+   "description": "Shows the weekly default availability (time ranges per day) used for booking meetings.",
+   "domain": "meetings",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://meetings-api.brevo.com/availability/default_schedule/",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "schedule": "$"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "replayed_failed",
+    "by": "replay",
+    "at": "2026-12-13T21:38:27.645540Z",
+    "evidence": [],
+    "note": "read-only sweep: client_error: HTTP 401: None"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET meetings-api.brevo.com/availability/default_schedule/"
+   }
+  },
+  "replay_error": "read-only sweep: client_error: HTTP 401: None",
+  "endpoint": {
+   "method": "GET",
+   "host": "meetings-api.brevo.com",
+   "path": "/availability/default_schedule/",
+   "path_params": [],
+   "count": 3,
+   "statuses": {
+    "200": 3
+   },
+   "query_keys": [],
+   "query_samples": [],
+   "body_samples": [],
+   "response_shapes": [
+    [
+     [
+      {
+       "from": "str",
+       "to": "str"
+      }
+     ]
+    ]
+   ],
+   "pages": [
+    "/meetings/offer/personal/186651",
+    "/meetings/offer/personal/new"
+   ],
+   "flows": [
+    "meetings: start Meetings onboarding",
+    "meetings: start booking page setup from settings"
+   ],
+   "blocked": null,
+   "evidence": [
+    "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+   ]
+  }
+ }
+]

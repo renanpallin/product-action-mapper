@@ -1,0 +1,153 @@
+{
+  "area": "campaigns",
+  "flows": [
+    {
+      "action": "create campaign folder",
+      "status": "plan_gated",
+      "ui_path": "Campaigns > Create folder",
+      "notes": "Upgrade dialog"
+    },
+    {
+      "action": "create email campaign",
+      "status": "performed",
+      "ui_path": "Campaigns > Create campaign > Email",
+      "notes": "Campaign #4, zz-catalog-test-email"
+    },
+    {
+      "action": "add subject line to email campaign",
+      "status": "performed",
+      "ui_path": "Email campaign > Add subject > Save",
+      "notes": ""
+    },
+    {
+      "action": "set email campaign recipients",
+      "status": "failed",
+      "ui_path": "Email campaign > Add recipients",
+      "notes": "The selected list has 0 contacts, so Save stayed disabled"
+    },
+    {
+      "action": "design email campaign content",
+      "status": "performed",
+      "ui_path": "Email campaign > Start designing > Basic templates > Use template > Save & quit",
+      "notes": "Saved with the default template"
+    },
+    {
+      "action": "send test email of campaign",
+      "status": "blocked",
+      "ui_path": "Editor > Preview & test > Send test email > Send Test",
+      "notes": "Recipient was the account owner's own address, the only one in the test list"
+    },
+    {
+      "action": "schedule email campaign",
+      "status": "failed",
+      "ui_path": "Email campaign > Schedule",
+      "notes": "UI asks to complete all required steps; recipients are missing"
+    },
+    {
+      "action": "add individual contact as email campaign recipient",
+      "status": "failed",
+      "ui_path": "Add recipients > Individual contacts > Add contact",
+      "notes": "No contact could be selected"
+    },
+    {
+      "action": "search and filter email campaigns",
+      "status": "performed",
+      "ui_path": "Campaigns > Email > search box, status filter",
+      "notes": "Searched by name and filtered by Draft"
+    },
+    {
+      "action": "rename email campaign",
+      "status": "failed",
+      "ui_path": "Email campaign > pencil icon",
+      "notes": "Name did not change, probably because my automation did not click the confirm checkmark; SMS rename worked"
+    },
+    {
+      "action": "duplicate email campaign",
+      "status": "blocked",
+      "ui_path": "Campaigns > row menu > Duplicate > Duplicate campaign",
+      "notes": "Generic 'could not process' error"
+    },
+    {
+      "action": "share email campaign template",
+      "status": "performed",
+      "ui_path": "Campaigns > row menu > Share template",
+      "notes": "Share link dialog opened; link not copied or shared"
+    },
+    {
+      "action": "create SMS campaign",
+      "status": "performed",
+      "ui_path": "Campaigns > Create campaign > SMS",
+      "notes": "Campaign #11. Sending is disabled until SMS is set up"
+    },
+    {
+      "action": "edit SMS message content",
+      "status": "performed",
+      "ui_path": "SMS campaign > Message content > Create > Save",
+      "notes": "Sender ID and recipients not set"
+    },
+    {
+      "action": "rename SMS campaign",
+      "status": "performed",
+      "ui_path": "SMS campaign > pencil icon > checkmark",
+      "notes": ""
+    },
+    {
+      "action": "delete SMS campaign",
+      "status": "blocked",
+      "ui_path": "Campaigns > SMS > row menu > Delete > Delete campaign",
+      "notes": ""
+    },
+    {
+      "action": "create WhatsApp campaign",
+      "status": "plan_gated",
+      "ui_path": "Create campaign > WhatsApp",
+      "notes": "Upgrade popover"
+    },
+    {
+      "action": "create push campaign",
+      "status": "plan_gated",
+      "ui_path": "Create campaign > Push",
+      "notes": "Marked with the paid-plan crown; not clicked"
+    },
+    {
+      "action": "create pop-up campaign",
+      "status": "plan_gated",
+      "ui_path": "Create campaign > Pop-up",
+      "notes": "Marked with the paid-plan crown; not clicked"
+    },
+    {
+      "action": "generate email campaign with AI",
+      "status": "performed",
+      "ui_path": "Campaigns > Generate campaign with AI",
+      "notes": "Prompt sent and the assistant replied with a follow-up question; no campaign was generated"
+    },
+    {
+      "action": "view campaign statistics",
+      "status": "performed",
+      "ui_path": "Marketing > Statistics",
+      "notes": "All values are zero"
+    },
+    {
+      "action": "export campaign statistics",
+      "status": "performed",
+      "ui_path": "Statistics > Export (.csv file)",
+      "notes": "Clicked; no dialog or confirmation appeared, so the export is unverified"
+    },
+    {
+      "action": "delete email campaign",
+      "status": "blocked",
+      "ui_path": "Campaigns > select row > Delete > Delete campaign",
+      "notes": ""
+    }
+  ],
+  "not_explored": [
+    "Send or schedule SMS and send test SMS: buttons disabled, SMS setup required",
+    "Set up SMS: account configuration, not attempted",
+    "Tags, add to folder, tag filter, add languages: marked as paid-plan features",
+    "A/B test campaign: not opened, to save budget",
+    "Resend campaign row action: not opened on a draft",
+    "Automated campaigns and automations: belong to the Automations area",
+    "Explore data, Analyze campaign with AI and Aura settings: not opened, to save budget",
+    "Archive and per-campaign report: no sent campaign exists, and no archive action appeared in the draft row menu"
+  ]
+}

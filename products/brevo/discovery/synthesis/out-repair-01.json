@@ -1,0 +1,296 @@
+{
+ "actions": [
+  {
+   "id": "contacts.list_segments",
+   "name": "List segments",
+   "description": "Lists contact segments with their folder, last update and contact counts, optionally filtered by folder and sorted. Returns the first page of 20, as the web app requests.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://segments-api.brevo.com/segment/listing",
+    "query": {
+     "category": "{{category}}",
+     "limit": "20",
+     "page": "1",
+     "sort_key": "{{sort_key}}",
+     "sort_order": "{{sort_order}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "category": {
+      "type": "string",
+      "description": "Segment folder id to filter by (the folderId output of contacts.list_segment_folders)."
+     },
+     "sort_key": {
+      "type": "string",
+      "description": "Field to sort by (the web app sends 'updated')."
+     },
+     "sort_order": {
+      "type": "string",
+      "description": "Sort direction: asc or desc (the web app sends 'desc')."
+     }
+    }
+   },
+   "produces": {
+    "segmentId": "$.data[*].id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "by": null,
+    "at": null,
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create segment folder and move segment; FLOW: contacts: rename and delete segment folder. page=1 and limit=20 are fixed to the values the web app sent; the API rejects the listing without limit."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET segments-api.brevo.com/segment/listing"
+   }
+  },
+  {
+   "id": "domains.list_sender_domains",
+   "name": "List sender domains",
+   "description": "Lists the sender domains registered on the account (first page of 10, as the web app requests). Use it to check which domains can send email.",
+   "domain": "domains",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://ip-management-api.brevo.com/api/domain/list",
+    "query": {
+     "limit": "10",
+     "page": "1"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "domains": "$.domains",
+    "count": "$.count"
+   },
+   "consumes": {},
+   "same_as": "domains.get_domains",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "by": null,
+    "at": null,
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T201946Z-cdp-selftest.jsonl",
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl",
+     "products/brevo/discovery/traces/20261213T210825Z-smoke-w1.jsonl"
+    ],
+    "note": "page=1 and limit=10 are fixed to the values the web app sent; the API rejects the listing without a page."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET ip-management-api.brevo.com/api/domain/list"
+   }
+  },
+  {
+   "id": "email_campaigns.list_email_campaigns",
+   "name": "List email campaigns",
+   "description": "Lists the account's email campaigns (first page of 25, as the web app requests), optionally filtered by status (for example sent). Use it to browse campaigns or find a campaign to open.",
+   "domain": "email_campaigns",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns",
+    "query": {
+     "pageNumber": "1",
+     "pagingLimit": "25",
+     "showTotal": "true",
+     "status": "{{status}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "Optional status filter, e.g. 'sent'. Omit for all campaigns."
+     }
+    }
+   },
+   "produces": {
+    "campaigns": "$.campaigns",
+    "totalRecords": "$.total_records"
+   },
+   "consumes": {},
+   "same_as": "email_campaigns.get_email_campaigns",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "by": null,
+    "at": null,
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "pageNumber=1 and pagingLimit=25 are fixed to the values the web app sent; the API rejects the listing without pageNumber."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET email-campaigns-backend.brevo.com/email-campaign/api/campaigns"
+   }
+  },
+  {
+   "id": "meetings.get_booking_settings",
+   "name": "View meetings booking page settings",
+   "description": "Returns the signed-in user's Meetings booking profile: booking page slug, title and description, connected calendars and payment options. Use it to inspect how the booking page is configured.",
+   "domain": "meetings",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://meetings-api.brevo.com/users/expert/",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "bookingSlug": "$.slug",
+    "expertId": "$.id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "by": null,
+    "at": null,
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "Missing auth: the web app's captured calls returned 200, but a replay with the broker's session cookies gets HTTP 401 with no body, and the capture kept no auth headers, so the credential meetings-api expects is not in the evidence; this action needs that auth mechanism identified before it can run."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET meetings-api.brevo.com/users/expert/"
+   }
+  },
+  {
+   "id": "senders.list_senders",
+   "name": "List senders",
+   "description": "Returns the first page (10) of the account's email senders with name, email, verification status, sender domain, dedicated IPs and DMARC compliance. Use it to find a sender id.",
+   "domain": "senders",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://sdm-backend.brevo.com/api/sender/list",
+    "query": {
+     "page": "1",
+     "limit": "10"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "senderIds": "$.senders[*].sender_id",
+    "totalPages": "$.total_pages"
+   },
+   "consumes": {},
+   "same_as": "senders.get_senders",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "by": null,
+    "at": null,
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "page=1 and limit=10 are fixed to the values the web app sent; the API rejects the listing without a page."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET sdm-backend.brevo.com/api/sender/list"
+   }
+  },
+  {
+   "id": "templates.list_email_templates",
+   "name": "List email templates",
+   "description": "Lists the account's marketing email templates (first page of 25, as the web app requests). Use it to browse templates or find one to reuse in a campaign.",
+   "domain": "templates",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates",
+    "query": {
+     "page_number": "1",
+     "paging_limit": "25"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "templates": "$.templates",
+    "totalRecords": "$.total_records"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "by": null,
+    "at": null,
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "page_number=1 and paging_limit=25 are fixed to the values the web app sent; the API rejects the listing without them."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET email-campaigns-backend.brevo.com/email-template/api/templates"
+   }
+  }
+ ],
+ "rejected": []
+}

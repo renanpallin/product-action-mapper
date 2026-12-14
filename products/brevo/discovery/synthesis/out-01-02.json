@@ -1,0 +1,1152 @@
+{
+  "actions": [
+    {
+      "id": "templates.browse_template_gallery",
+      "name": "Browse ready-to-use template gallery",
+      "description": "Lists Brevo's ready-to-use email designs from the template gallery, optionally filtered by category (for example Welcome). Use it to pick a starting design for a new email template or campaign.",
+      "domain": "templates",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://editor-api.brevo.com/editor-api/gallery-templates",
+        "query": {
+          "page": "{{page}}",
+          "perPageRecords": "{{perPageRecords}}",
+          "excludeCategory": "Layout",
+          "includeCategory": "{{includeCategory}}"
+        },
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "page",
+          "perPageRecords"
+        ],
+        "properties": {
+          "page": {
+            "type": "integer",
+            "default": 1,
+            "description": "Page number, starting at 1"
+          },
+          "perPageRecords": {
+            "type": "integer",
+            "default": 12,
+            "description": "Templates per page"
+          },
+          "includeCategory": {
+            "type": "string",
+            "description": "Only return templates of this gallery category, e.g. Welcome; omit for all"
+          }
+        }
+      },
+      "produces": {
+        "templateIds": "$.templates[*].id",
+        "totalPages": "$.total_pages",
+        "totalRecords": "$.total_records"
+      },
+      "consumes": {},
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl"
+        ],
+        "note": "FLOW: templates: browse template gallery (ready-to-use, basic, campaign emails); templates: filter ready-to-use templates by category. page=1, perPageRecords=12 and excludeCategory=Layout were in every sample."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET editor-api.brevo.com/editor-api/gallery-templates"
+      }
+    },
+    {
+      "id": "templates.list_layout_templates",
+      "name": "List layout templates",
+      "description": "Lists the basic layout designs (empty structural templates) offered when starting an email design. Use it to choose a layout before editing content.",
+      "domain": "templates",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://editor-api.brevo.com/editor-api/layout-templates",
+        "query": {
+          "page": "{{page}}",
+          "perPageRecords": "{{perPageRecords}}"
+        },
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "page",
+          "perPageRecords"
+        ],
+        "properties": {
+          "page": {
+            "type": "integer",
+            "default": 1,
+            "description": "Page number, starting at 1"
+          },
+          "perPageRecords": {
+            "type": "integer",
+            "default": 5,
+            "description": "Layouts per page"
+          }
+        }
+      },
+      "produces": {
+        "layoutIds": "$.templates[*].id",
+        "totalRecords": "$.total_records"
+      },
+      "consumes": {},
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl",
+          "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl"
+        ],
+        "note": "FLOW: templates: browse template gallery (ready-to-use, basic, campaign emails); campaigns: design email campaign content. page=1, perPageRecords=5 in every sample."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET editor-api.brevo.com/editor-api/layout-templates"
+      }
+    },
+    {
+      "id": "templates.get_gallery_template_design",
+      "name": "Get gallery template design",
+      "description": "Returns the full drag-and-drop design of a ready-to-use or layout template, including name, category and content blocks. Use it when loading a gallery design into an email.",
+      "domain": "templates",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://editor-api.brevo.com/editor-api/templates/{{templateId}}",
+        "query": {},
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "templateId"
+        ],
+        "properties": {
+          "templateId": {
+            "type": "string",
+            "description": "Gallery or layout template ID (string), as returned by the gallery listing"
+          }
+        }
+      },
+      "produces": {
+        "name": "$.name",
+        "category": "$.category",
+        "content": "$.content"
+      },
+      "consumes": {
+        "templateId": "templates.browse_template_gallery.templateIds"
+      },
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+        ],
+        "note": "FLOW: campaigns: design email campaign content. Called once from /editor/newsletters/4."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET editor-api.brevo.com/editor-api/templates/{{templateId}}"
+      }
+    },
+    {
+      "id": "email_editor.get_email_design",
+      "name": "Open email design",
+      "description": "Loads the drag-and-drop design of an email campaign (or email template) into the editor, with its name and campaign type. Use it to read the current design before changing it.",
+      "domain": "email_editor",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://editor-api.brevo.com/editor-api/newsletters/{{newsletterId}}",
+        "query": {
+          "editorType": "6"
+        },
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "newsletterId"
+        ],
+        "properties": {
+          "newsletterId": {
+            "type": "integer",
+            "description": "ID of the email campaign or template whose design to open"
+          }
+        }
+      },
+      "produces": {
+        "name": "$.name",
+        "content": "$.content",
+        "campaignType": "$.campaignType"
+      },
+      "consumes": {
+        "newsletterId": "email_campaigns.create_email_campaign_draft.campaignId"
+      },
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+        ],
+        "note": "FLOW: campaigns: design email campaign content. editorType=6 in the only sample; content was null for the freshly created campaign."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET editor-api.brevo.com/editor-api/newsletters/{{newsletterId}}"
+      }
+    },
+    {
+      "id": "email_editor.save_email_design",
+      "name": "Save email design",
+      "description": "Saves the drag-and-drop design (content blocks, styles) of an email campaign or template and returns the rendered HTML. Use it after editing the email content.",
+      "domain": "email_editor",
+      "auth": "session",
+      "request": {
+        "method": "PUT",
+        "url": "https://editor-api.brevo.com/editor-api/newsletters/{{newsletterId}}",
+        "query": {
+          "source": "reactDnD"
+        },
+        "headers": {},
+        "body": {
+          "content": "{{content}}"
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "newsletterId",
+          "content"
+        ],
+        "properties": {
+          "newsletterId": {
+            "type": "integer",
+            "description": "ID of the email campaign or template to save"
+          },
+          "content": {
+            "type": "object",
+            "description": "Full editor design document (author, body.content rows/columns/blocks, styles, fonts, subject...) as produced by the drag-and-drop editor"
+          }
+        }
+      },
+      "produces": {
+        "html": "$.html"
+      },
+      "consumes": {
+        "newsletterId": "email_campaigns.create_email_campaign_draft.campaignId",
+        "content": "email_editor.get_email_design.content"
+      },
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+        ],
+        "note": "FLOW: campaigns: send test email of campaign (the design is saved before the test send). One sample, body truncated in capture; only the top-level 'content' key is known."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "PUT editor-api.brevo.com/editor-api/newsletters/{{newsletterId}}"
+      }
+    },
+    {
+      "id": "email_editor.preview_email",
+      "name": "Preview email",
+      "description": "Renders the HTML preview of an email campaign or template with its subject, sender and preview text. Use it to check how the email looks before sending or testing.",
+      "domain": "email_editor",
+      "auth": "session",
+      "request": {
+        "method": "POST",
+        "url": "https://editor-api.brevo.com/editor-api/newsletters/{{newsletterId}}/preview",
+        "query": {},
+        "headers": {},
+        "body": {
+          "abVersion": null,
+          "language": null
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "newsletterId"
+        ],
+        "properties": {
+          "newsletterId": {
+            "type": "integer",
+            "description": "ID of the email campaign or template to preview"
+          }
+        }
+      },
+      "produces": {
+        "html": "$.html",
+        "subject": "$.subject",
+        "fromEmail": "$.fromEmail",
+        "fromName": "$.fromName",
+        "previewText": "$.previewText"
+      },
+      "consumes": {
+        "newsletterId": "email_campaigns.create_email_campaign_draft.campaignId"
+      },
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl",
+          "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl"
+        ],
+        "note": "FLOW: templates: preview email template; campaigns: send test email of campaign; templates: send test email of a template. abVersion was null in all samples, language null when present."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "POST editor-api.brevo.com/editor-api/newsletters/{{newsletterId}}/preview"
+      }
+    },
+    {
+      "id": "email_editor.send_test_email",
+      "name": "Send test email",
+      "description": "Sends a test version of an email campaign or template to the given addresses. Use it to check the email in a real inbox before sending it to contacts.",
+      "domain": "email_editor",
+      "auth": "session",
+      "request": {
+        "method": "POST",
+        "url": "https://editor-api.brevo.com/editor-api/newsletters/{{newsletterId}}/sendtest",
+        "query": {},
+        "headers": {},
+        "body": {
+          "emails": "{{emails}}"
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "newsletterId",
+          "emails"
+        ],
+        "properties": {
+          "newsletterId": {
+            "type": "integer",
+            "description": "ID of the email campaign or template to test"
+          },
+          "emails": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "format": "email"
+            },
+            "description": "Addresses that receive the test email"
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {
+        "newsletterId": "email_campaigns.create_email_campaign_draft.campaignId"
+      },
+      "same_as": null,
+      "destructive": true,
+      "idempotent": false,
+      "plan_gated": false,
+      "side_effects": [
+        "sends an email to the given test addresses"
+      ],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl",
+          "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl"
+        ],
+        "note": "FLOW: none recorded on this endpoint; seen from /editor/newsletters/4 and /templates/listing next to 'campaigns: send test email of campaign' and 'templates: send test email of a template'. Blocked by pattern 'send'. request blocked during capture; response not observed."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "POST editor-api.brevo.com/editor-api/newsletters/{{newsletterId}}/sendtest"
+      }
+    },
+    {
+      "id": "email_campaigns.get_email_campaign_setup",
+      "name": "Get email campaign setup",
+      "description": "Returns an email campaign's setup: name, status, type, tracking options, sender and total recipient count. Use it to review a campaign before editing or scheduling it.",
+      "domain": "email_campaigns",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/campaign/{{campaignId}}",
+        "query": {},
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "campaignId"
+        ],
+        "properties": {
+          "campaignId": {
+            "type": "integer",
+            "description": "ID of the email campaign"
+          }
+        }
+      },
+      "produces": {
+        "campaignName": "$.campaign.camp_name",
+        "status": "$.campaign.status",
+        "senderEmail": "$.sender_info.from_email",
+        "totalContactCount": "$.total_contact_count"
+      },
+      "consumes": {
+        "campaignId": "email_campaigns.create_email_campaign_draft.campaignId"
+      },
+      "same_as": "email_campaigns.get_email_campaign",
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+        ],
+        "note": "FLOW: campaigns: create email campaign; campaigns: save email design. Called from /marketing-campaign/edit/4."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET email-campaigns-backend.brevo.com/email-campaign/api/campaign/{{campaignId}}"
+      }
+    },
+    {
+      "id": "email_campaigns.delete_email_campaigns",
+      "name": "Delete email campaigns",
+      "description": "Deletes one or more email campaigns by ID. Use it to remove drafts or campaigns that are no longer needed; this cannot be undone.",
+      "domain": "email_campaigns",
+      "auth": "session",
+      "request": {
+        "method": "DELETE",
+        "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns",
+        "query": {},
+        "headers": {},
+        "body": {
+          "ids": "{{campaignIds}}"
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "campaignIds"
+        ],
+        "properties": {
+          "campaignIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "IDs of the email campaigns to delete"
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {
+        "campaignIds": "email_campaigns.create_email_campaign_draft.campaignId"
+      },
+      "same_as": null,
+      "destructive": true,
+      "idempotent": false,
+      "plan_gated": false,
+      "side_effects": [
+        "permanently deletes the campaigns"
+      ],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+        ],
+        "note": "FLOW: campaigns: delete email campaign. Blocked as a DELETE. request blocked during capture; response not observed."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "DELETE email-campaigns-backend.brevo.com/email-campaign/api/campaigns"
+      }
+    },
+    {
+      "id": "email_campaigns.get_campaign_share_link",
+      "name": "Get campaign share link",
+      "description": "Generates a public share link for an email campaign's design so others can preview or import it as a template. Use it to share a campaign design outside the account.",
+      "domain": "email_campaigns",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/generate-share-link/{{campaignId}}",
+        "query": {},
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "campaignId"
+        ],
+        "properties": {
+          "campaignId": {
+            "type": "integer",
+            "description": "ID of the email campaign"
+          }
+        }
+      },
+      "produces": {
+        "link": "$.link",
+        "name": "$.name",
+        "image": "$.image"
+      },
+      "consumes": {
+        "campaignId": "email_campaigns.create_email_campaign_draft.campaignId"
+      },
+      "same_as": "email_campaigns.get_shared_template_url",
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+        ],
+        "note": "FLOW: none recorded on this endpoint; called once from /campaigns/listing, where the explorer ran 'campaigns: share email campaign template'. The path id is assumed to be the campaign id."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET email-campaigns-backend.brevo.com/email-campaign/api/generate-share-link/{{generatesharelinkId}}"
+      }
+    },
+    {
+      "id": "email_campaigns.create_email_campaign_draft",
+      "name": "Create email campaign",
+      "description": "Creates a new regular email campaign draft with a name, optional folder and tags, and returns its ID. Use it as the first step before setting subject, recipients and design.",
+      "domain": "email_campaigns",
+      "auth": "session",
+      "request": {
+        "method": "POST",
+        "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/regular/setup",
+        "query": {},
+        "headers": {},
+        "body": {
+          "camp_name": "{{name}}",
+          "folder_path": "{{folderPath}}",
+          "tag_ids": "{{tagIds}}"
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "name"
+        ],
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Campaign name"
+          },
+          "folderPath": {
+            "type": "string",
+            "default": "",
+            "description": "Folder to file the campaign in; empty for none"
+          },
+          "tagIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "default": [],
+            "description": "IDs of tags to attach"
+          }
+        }
+      },
+      "produces": {
+        "campaignId": "$.id"
+      },
+      "consumes": {},
+      "same_as": null,
+      "destructive": false,
+      "idempotent": false,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+        ],
+        "note": "FLOW: campaigns: create email campaign. Returned 201 with the new id."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "POST email-campaigns-backend.brevo.com/email-campaign/api/regular/setup"
+      }
+    },
+    {
+      "id": "email_campaigns.duplicate_email_campaign",
+      "name": "Duplicate email campaign",
+      "description": "Creates a copy of an email campaign, choosing which parts to copy (sender, recipients, subject, design, additional settings). Use it to reuse an existing campaign as a starting point.",
+      "domain": "email_campaigns",
+      "auth": "session",
+      "request": {
+        "method": "PUT",
+        "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{{campaignId}}/duplicate",
+        "query": {},
+        "headers": {},
+        "body": {
+          "sender": true,
+          "recipients": true,
+          "subject": true,
+          "design": true,
+          "additionalSettings": true,
+          "splitRules": false
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "campaignId"
+        ],
+        "properties": {
+          "campaignId": {
+            "type": "integer",
+            "description": "ID of the email campaign"
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {
+        "campaignId": "email_campaigns.create_email_campaign_draft.campaignId"
+      },
+      "same_as": null,
+      "destructive": true,
+      "idempotent": false,
+      "plan_gated": false,
+      "side_effects": [
+        "creates a new campaign"
+      ],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+        ],
+        "note": "FLOW: campaigns: duplicate email campaign. Copy flags were identical in every sample and kept literal. Blocked by pattern 'send' (matched the 'sender' key). request blocked during capture; response not observed."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "PUT email-campaigns-backend.brevo.com/email-campaign/api/{{apiId}}/duplicate"
+      }
+    },
+    {
+      "id": "email_campaigns.count_campaign_recipients",
+      "name": "Count campaign recipients",
+      "description": "Starts counting the contacts an email campaign would reach for a given selection of included and excluded lists, segments and contacts. Use it while choosing recipients to check the audience size.",
+      "domain": "email_campaigns",
+      "auth": "session",
+      "request": {
+        "method": "POST",
+        "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{{campaignId}}/recipient-count",
+        "query": {},
+        "headers": {},
+        "body": {
+          "included_segment_ids": "{{includedSegmentIds}}",
+          "included_list_ids": "{{includedListIds}}",
+          "excluded_list_ids": "{{excludedListIds}}",
+          "excluded_segment_ids": "{{excludedSegmentIds}}",
+          "included_contacts": [],
+          "excluded_contacts": [],
+          "apply_unengage_filter": false,
+          "filter_fe_query": {}
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "campaignId",
+          "includedListIds"
+        ],
+        "properties": {
+          "campaignId": {
+            "type": "integer",
+            "description": "ID of the email campaign"
+          },
+          "includedListIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "Contact lists to send to"
+          },
+          "includedSegmentIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "default": [],
+            "description": "Segments to send to"
+          },
+          "excludedListIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "default": [],
+            "description": "Contact lists to exclude"
+          },
+          "excludedSegmentIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "default": [],
+            "description": "Segments to exclude"
+          }
+        }
+      },
+      "produces": {
+        "stillToProcess": "$.still_to_process"
+      },
+      "consumes": {
+        "campaignId": "email_campaigns.create_email_campaign_draft.campaignId",
+        "includedListIds": "contacts.create_contact_list.listId"
+      },
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+        ],
+        "note": "FLOW: campaigns: set email campaign recipients. One sample; the response only had still_to_process, so the count looks asynchronous."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "POST email-campaigns-backend.brevo.com/email-campaign/api/{{apiId}}/recipient-count"
+      }
+    },
+    {
+      "id": "email_campaigns.set_campaign_subject",
+      "name": "Set email campaign subject",
+      "description": "Sets the subject line of an email campaign. Use it in the campaign setup after creating the draft.",
+      "domain": "email_campaigns",
+      "auth": "session",
+      "request": {
+        "method": "POST",
+        "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/{{campaignId}}/save-subject",
+        "query": {},
+        "headers": {},
+        "body": {
+          "subject": "{{subject}}",
+          "preheaderSetup": null,
+          "subjectLineSource": "manual",
+          "subjectModifiedAfterAIUse": false
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "campaignId",
+          "subject"
+        ],
+        "properties": {
+          "campaignId": {
+            "type": "integer",
+            "description": "ID of the email campaign"
+          },
+          "subject": {
+            "type": "string",
+            "description": "Subject line"
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {
+        "campaignId": "email_campaigns.create_email_campaign_draft.campaignId"
+      },
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+        ],
+        "note": "FLOW: campaigns: add subject line to email campaign. Returned 204."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "POST email-campaigns-backend.brevo.com/email-campaign/api/{{apiId}}/save-subject"
+      }
+    },
+    {
+      "id": "templates.delete_email_templates",
+      "name": "Delete email templates",
+      "description": "Deletes email templates by ID. Use it to remove marketing or transactional templates that are no longer used; this cannot be undone.",
+      "domain": "templates",
+      "auth": "session",
+      "request": {
+        "method": "DELETE",
+        "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates",
+        "query": {
+          "template_ids": "{{templateIds}}"
+        },
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "templateIds"
+        ],
+        "properties": {
+          "templateIds": {
+            "type": "string",
+            "description": "Template ID to delete (comma-separated for several; only single IDs were observed)"
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {
+        "templateIds": "templates.duplicate_email_templates.newTemplateIds"
+      },
+      "same_as": null,
+      "destructive": true,
+      "idempotent": false,
+      "plan_gated": false,
+      "side_effects": [
+        "permanently deletes the templates"
+      ],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl",
+          "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+        ],
+        "note": "FLOW: templates: delete email template; transactional: delete email template. Samples template_ids=10 and 12. Blocked as a DELETE. request blocked during capture; response not observed."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "DELETE email-campaigns-backend.brevo.com/email-template/api/templates"
+      }
+    },
+    {
+      "id": "templates.activate_email_templates",
+      "name": "Activate email templates",
+      "description": "Marks email templates as active so they can be used, for example in transactional sends. Use it after creating or fixing a template.",
+      "domain": "templates",
+      "auth": "session",
+      "request": {
+        "method": "PATCH",
+        "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates",
+        "query": {},
+        "headers": {},
+        "body": {
+          "status": "active",
+          "template_ids": "{{templateIds}}"
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "templateIds"
+        ],
+        "properties": {
+          "templateIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "IDs of the templates to activate"
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {
+        "templateIds": "templates.duplicate_email_templates.newTemplateIds"
+      },
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl",
+          "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+        ],
+        "note": "FLOW: templates: activate email template; transactional: activate email template. Samples with status=active."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "PATCH email-campaigns-backend.brevo.com/email-template/api/templates"
+      }
+    },
+    {
+      "id": "templates.deactivate_email_templates",
+      "name": "Deactivate email templates",
+      "description": "Marks email templates as inactive so they stop being used, without deleting them. Use it to retire a template temporarily.",
+      "domain": "templates",
+      "auth": "session",
+      "request": {
+        "method": "PATCH",
+        "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates",
+        "query": {},
+        "headers": {},
+        "body": {
+          "status": "inactive",
+          "template_ids": "{{templateIds}}"
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "templateIds"
+        ],
+        "properties": {
+          "templateIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "IDs of the templates to deactivate"
+          }
+        }
+      },
+      "produces": {},
+      "consumes": {
+        "templateIds": "templates.duplicate_email_templates.newTemplateIds"
+      },
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl",
+          "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+        ],
+        "note": "FLOW: templates: deactivate email template; transactional: deactivate email template. Sample with status=inactive."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "PATCH email-campaigns-backend.brevo.com/email-template/api/templates"
+      }
+    },
+    {
+      "id": "templates.duplicate_email_templates",
+      "name": "Duplicate email templates",
+      "description": "Creates copies of one or more email templates and returns the new template IDs. Use it to start a new template from an existing one.",
+      "domain": "templates",
+      "auth": "session",
+      "request": {
+        "method": "POST",
+        "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates/duplicate",
+        "query": {},
+        "headers": {},
+        "body": {
+          "template_ids": "{{templateIds}}"
+        }
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "templateIds"
+        ],
+        "properties": {
+          "templateIds": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "IDs of the templates to copy"
+          }
+        }
+      },
+      "produces": {
+        "newTemplateIds": "$.templates[*].new_template_id"
+      },
+      "consumes": {},
+      "same_as": null,
+      "destructive": false,
+      "idempotent": false,
+      "plan_gated": false,
+      "side_effects": [
+        "creates new templates"
+      ],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl",
+          "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+        ],
+        "note": "FLOW: templates: duplicate email template; transactional: duplicate email template."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "POST email-campaigns-backend.brevo.com/email-template/api/templates/duplicate"
+      }
+    },
+    {
+      "id": "templates.get_email_template_details",
+      "name": "Get email template details",
+      "description": "Returns an email template's name, subject, sender, reply-to, preview text and HTML content. Use it to review a template before testing or editing it.",
+      "domain": "templates",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates/{{templateId}}",
+        "query": {},
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "templateId"
+        ],
+        "properties": {
+          "templateId": {
+            "type": "integer",
+            "description": "ID of the email template"
+          }
+        }
+      },
+      "produces": {
+        "name": "$.name",
+        "subject": "$.subject",
+        "fromEmail": "$.from_email",
+        "content": "$.content"
+      },
+      "consumes": {
+        "templateId": "templates.duplicate_email_templates.newTemplateIds"
+      },
+      "same_as": "transactional_emails.get_smtp_template",
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl"
+        ],
+        "note": "FLOW: templates: preview email template; templates: send test email of a template."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET email-campaigns-backend.brevo.com/email-template/api/templates/{{templateId}}"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "endpoint": "GET editor-api.brevo.com/editor-api/fonts",
+      "reason": "editor font list loaded automatically when the email/form editor opens; not a user action"
+    },
+    {
+      "endpoint": "GET editor-api.brevo.com/editor-api/inbox-preview/status",
+      "reason": "feature toggle (clientPreviewEnabled) checked automatically by the preview/test dialogs"
+    },
+    {
+      "endpoint": "GET editor-api.brevo.com/editor-api/modules",
+      "reason": "editor sidebar block/saved-section palette loaded automatically when the editor opens"
+    },
+    {
+      "endpoint": "GET editor-api.brevo.com/editor-api/placeholders",
+      "reason": "personalization placeholder menu data loaded automatically by the SMS/email editor"
+    },
+    {
+      "endpoint": "GET editor-api.brevo.com/editor-api/profile-forms",
+      "reason": "profile-update form options loaded automatically to fill editor link pickers"
+    },
+    {
+      "endpoint": "GET editor-api.brevo.com/editor-api/template-tags",
+      "reason": "category tag list used to render the template gallery filter menu"
+    },
+    {
+      "endpoint": "GET editor-api.brevo.com/editor-api/test-emails",
+      "reason": "prefill of previously used test addresses, loaded automatically when the send-test dialog opens"
+    },
+    {
+      "endpoint": "GET editor-api.brevo.com/editor-api/unsubscribe-forms",
+      "reason": "unsubscribe form options loaded automatically to fill editor link pickers"
+    },
+    {
+      "endpoint": "GET editor-api.brevo.com/editor-api/variable-schema/events",
+      "reason": "event variable schema loaded automatically by the editor personalization menu"
+    },
+    {
+      "endpoint": "GET email-campaigns-backend.brevo.com/email-campaign/api/campaign-count",
+      "reason": "campaign totals used only to render listing counters/badges"
+    },
+    {
+      "endpoint": "GET email-campaigns-backend.brevo.com/email-campaign/api/recent-recipient",
+      "reason": "recent recipients suggestions loaded automatically on the campaign edit page (response was empty)"
+    },
+    {
+      "endpoint": "GET email-campaigns-backend.brevo.com/email-campaign/api/sending-health",
+      "reason": "sending-health verdict polled for an account banner on the campaign listing"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/1132.481e58bb75f4fc9520aa.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/1145.4139646024778fc0311a.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/1163.6e7044ccb72ddf386a95.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/128.477d6738f049e24ba3c6.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically; not a business action"
+    },
+    {
+      "endpoint": "GET fe-meetings-dashboard-frontend.brevo.com/1760.14ae825c41b958a27f6d.js",
+      "reason": "static JavaScript bundle chunk for the meetings dashboard frontend, loaded automatically; not a business action"
+    }
+  ]
+}

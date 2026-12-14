@@ -1,0 +1,161 @@
+{
+  "area": "deals",
+  "flows": [
+    {
+      "action": "start CRM onboarding",
+      "status": "performed",
+      "ui_path": "Deals > Start for free",
+      "notes": ""
+    },
+    {
+      "action": "create sales pipeline",
+      "status": "performed",
+      "ui_path": "CRM onboarding > Pipeline name > Pipeline stages > Create your first pipeline",
+      "notes": "Pipeline name is limited to 21 characters"
+    },
+    {
+      "action": "create deal",
+      "status": "performed",
+      "ui_path": "Deals > Create a deal",
+      "notes": "Also created a default follow-up 'To do' task"
+    },
+    {
+      "action": "switch deals to list view",
+      "status": "performed",
+      "ui_path": "Deals > List",
+      "notes": ""
+    },
+    {
+      "action": "search deals by name",
+      "status": "performed",
+      "ui_path": "Deals > List > Deal name search",
+      "notes": ""
+    },
+    {
+      "action": "open deal detail page",
+      "status": "performed",
+      "ui_path": "Deals > List > deal name",
+      "notes": ""
+    },
+    {
+      "action": "move deal to another pipeline stage",
+      "status": "performed",
+      "ui_path": "Deal detail > Change stages",
+      "notes": ""
+    },
+    {
+      "action": "edit deal amount",
+      "status": "performed",
+      "ui_path": "Deal detail > Amount > Save",
+      "notes": ""
+    },
+    {
+      "action": "add note to deal",
+      "status": "performed",
+      "ui_path": "Deal detail > Note > Save note",
+      "notes": ""
+    },
+    {
+      "action": "mark follow-up task as done from deal",
+      "status": "performed",
+      "ui_path": "Deal detail > Upcoming activities > Done",
+      "notes": ""
+    },
+    {
+      "action": "list tasks",
+      "status": "performed",
+      "ui_path": "CRM > Tasks",
+      "notes": ""
+    },
+    {
+      "action": "create task",
+      "status": "performed",
+      "ui_path": "Tasks > Create task",
+      "notes": ""
+    },
+    {
+      "action": "search tasks",
+      "status": "performed",
+      "ui_path": "Tasks > Search a task",
+      "notes": ""
+    },
+    {
+      "action": "edit task",
+      "status": "performed",
+      "ui_path": "Tasks > task title > Edit task > Save",
+      "notes": "Renamed the task"
+    },
+    {
+      "action": "complete task from task list",
+      "status": "performed",
+      "ui_path": "Tasks > Done",
+      "notes": ""
+    },
+    {
+      "action": "delete task",
+      "status": "performed",
+      "ui_path": "Tasks > select row > more > Delete > confirm",
+      "notes": "No error shown"
+    },
+    {
+      "action": "export selected deals",
+      "status": "performed",
+      "ui_path": "Deals > List > select row > Export > Start export",
+      "notes": "Request submitted; the exported file was not checked"
+    },
+    {
+      "action": "delete deal",
+      "status": "performed",
+      "ui_path": "Deals > List > select row > more > Delete > confirm",
+      "notes": "Deal no longer in the list"
+    },
+    {
+      "action": "view saved deal views",
+      "status": "performed",
+      "ui_path": "Deals > settings icon > Manage views",
+      "notes": "No saved views existed"
+    },
+    {
+      "action": "rename sales pipeline",
+      "status": "performed",
+      "ui_path": "Settings > Pipelines settings > pipeline actions > Edit pipeline > Save",
+      "notes": ""
+    },
+    {
+      "action": "configure which fields show on deal cards",
+      "status": "performed",
+      "ui_path": "Settings > Pipelines settings > Deal Card > Customize deal cards > Save",
+      "notes": "Turned 'Show upcoming activity' off; organisation-wide setting"
+    },
+    {
+      "action": "restore upcoming activity on deal cards",
+      "status": "performed",
+      "ui_path": "Settings > Pipelines settings > Deal Card > Customize deal cards > Save",
+      "notes": "Turned the setting back on"
+    },
+    {
+      "action": "create additional pipeline",
+      "status": "plan_gated",
+      "ui_path": "Settings > Pipelines settings > Pipelines",
+      "notes": "Requires Sales Essentials or Sales Advanced package"
+    },
+    {
+      "action": "configure pipeline stage rules",
+      "status": "plan_gated",
+      "ui_path": "Settings > Pipelines settings > Stage rules",
+      "notes": "Marked with a paid-plan crown; not opened"
+    }
+  ],
+  "not_explored": [
+    "Import deals and Import notes: seen in the Create a deal dropdown; they need a file upload and were skipped to save budget",
+    "Deal filters, sort, custom columns and saving a new view: not exercised",
+    "Deals Reports page: not opened",
+    "Deals attributes, Deals currency, Estimated Revenue, My notifications settings: not opened",
+    "Collaboration settings: involves inviting users, which is not allowed",
+    "Email from deal: would send a message; not exercised",
+    "Deal associations and history tabs: not opened",
+    "Bulk edit of deals, bulk assign and reschedule of tasks: not exercised",
+    "Pipeline deletion: the only pipeline is the default one and was left in place",
+    "Start task queue: marked as a paid feature; not clicked"
+  ]
+}

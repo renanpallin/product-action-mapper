@@ -1,0 +1,11 @@
+{
+  "name": "webhook lifecycle",
+  "steps": [
+    {"action": "webhooks.create_webhook", "params": {"body": {"url": "https://example.com/zz-catalog-test-${run}", "description": "zz-catalog-test-${run}", "events": ["delivered"], "type": "transactional"}}, "save": {"webhookId": "$.id"}},
+    {"action": "webhooks.get_webhook", "params": {"webhookId": "${webhookId}"}},
+    {"action": "webhooks.update_webhook", "params": {"webhookId": "${webhookId}", "body": {"description": "zz-catalog-test-${run}-edited"}}}
+  ],
+  "cleanup": [
+    {"action": "webhooks.delete_webhook", "params": {"webhookId": "${webhookId}"}}
+  ]
+}

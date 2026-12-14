@@ -1,0 +1,26 @@
+{
+  "name": "private contact lifecycle: add contact, profile reads, list membership, bulk edit, notes",
+  "steps": [
+    {"action": "contacts.create_list_folder", "params": {"folderName": "zz-catalog-test-${run}"}, "save": {"folderId": "$.id"}},
+    {"action": "contacts.create_contact_list", "params": {"name": "zz-catalog-test-${run}", "folderId": "${folderId}", "folderName": "zz-catalog-test-${run}"}, "save": {"listId": "$.id"}},
+    {"action": "contacts.add_contact", "params": {"email": "zz-catalog-test-${run}@example.com", "listIds": [], "attributes": {"NOME": "zz-catalog-test-${run}"}}, "save": {"contactId": "$.contact_id"}},
+    {"action": "contacts.get_contact_profile_summary", "params": {"contactId": "${contactId}"}},
+    {"action": "contacts.preview_contacts", "params": {"contactIds": "${contactId}"}},
+    {"action": "contacts.search_contacts", "params": {"fe_query": {}, "page": 1, "limit": 20, "searchBy": "zz-catalog-test-${run}@example.com"}},
+    {"action": "contacts.get_contact_activity", "params": {"contactId": "${contactId}", "email": "zz-catalog-test-${run}@example.com", "limit": "20", "planned": "1", "type": "task,meeting_object"}},
+    {"action": "contacts.list_contact_visited_webpages", "params": {"contactId": "${contactId}", "limit": "5", "offset": "0"}},
+    {"action": "deals.list_deals_for_contact", "params": {"linkedContactsIds": "${contactId}", "sort": "desc", "sortBy": "attributes.created_at", "limit": "25"}},
+    {"action": "companies.list_companies_for_contact", "params": {"linkedContactsIds": "${contactId}", "sort": "desc", "sortBy": "attributes.created_at"}},
+    {"action": "contacts.add_contacts_to_lists", "params": {"contactIds": ["${contactId}"], "listIds": ["${listId}"]}},
+    {"action": "contacts.bulk_edit_contact_attribute", "params": {"contactIds": ["${contactId}"], "attributeName": "JOB_TITLE", "attributeValue": "zz-catalog-test-${run}", "attributeType": "text"}},
+    {"action": "contacts.assign_contacts_to_owner", "params": {"contactIds": ["${contactId}"], "assigneeId": ""}},
+    {"action": "notes.add_contact_note", "params": {"text": "<p>zz-catalog-test-${run} note</p>", "contactIds": ["${contactId}"], "dealIds": [], "companyIds": [], "isPinned": false}, "save": {"noteId": "$.id"}},
+    {"action": "notes.edit_contact_note", "params": {"noteId": "${noteId}", "text": "<p>zz-catalog-test-${run} note edited</p>", "isPinned": true}}
+  ],
+  "cleanup": [
+    {"action": "notes.delete_contact_note", "params": {"noteId": "${noteId}"}},
+    {"action": "contacts.delete_contact", "params": {"identifier": "${contactId}"}},
+    {"action": "contacts.delete_contact_list", "params": {"listId": "${listId}"}},
+    {"action": "contacts.delete_list_folder", "params": {"folderId": "${folderId}"}}
+  ]
+}

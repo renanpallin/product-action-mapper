@@ -1,0 +1,19 @@
+{
+  "name": "crm lifecycle: company, deal, note",
+  "steps": [
+    {"action": "companies.create_company", "params": {"body": {"name": "zz-catalog-test-${run}"}}, "save": {"companyId": "$.id"}},
+    {"action": "companies.get_company_by_id", "params": {"id": "${companyId}"}},
+    {"action": "companies.update_company_by_id", "params": {"id": "${companyId}", "body": {"name": "zz-catalog-test-${run}-renamed"}}},
+    {"action": "deals.create_crm_deal", "params": {"body": {"name": "zz-catalog-test-${run}", "linkedCompaniesIds": ["${companyId}"]}}, "save": {"dealId": "$.id"}},
+    {"action": "deals.get_crm_deal_by_id", "params": {"id": "${dealId}"}},
+    {"action": "deals.update_crm_deal_by_id", "params": {"id": "${dealId}", "body": {"name": "zz-catalog-test-${run}-renamed"}}},
+    {"action": "notes.create_crm_note", "params": {"body": {"text": "zz-catalog-test-${run}", "dealIds": ["${dealId}"]}}, "save": {"noteId": "$.id"}},
+    {"action": "notes.get_crm_note_by_id", "params": {"id": "${noteId}"}},
+    {"action": "notes.update_crm_note_by_id", "params": {"id": "${noteId}", "body": {"text": "zz-catalog-test-${run}-edited"}}}
+  ],
+  "cleanup": [
+    {"action": "notes.delete_crm_note_by_id", "params": {"id": "${noteId}"}},
+    {"action": "deals.delete_crm_deal_by_id", "params": {"id": "${dealId}"}},
+    {"action": "companies.delete_company_by_id", "params": {"id": "${companyId}"}}
+  ]
+}

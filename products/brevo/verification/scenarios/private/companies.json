@@ -1,0 +1,21 @@
+{
+  "name": "private2 companies lifecycle: create, read, rename, link contact, timeline, search (internal CRM API)",
+  "steps": [
+    {"action": "crm.list_account_users", "save": {"ownerId": "$[0]._id"}},
+    {"action": "contacts.add_contact", "params": {"email": "zz-catalog-test-${run}-company@example.com", "listIds": [], "attributes": {"NOME": "zz-catalog-test-${run}"}}, "save": {"contactId": "$.contact_id"}},
+    {"action": "companies.add_company", "params": {"name": "zz-catalog-test-${run}", "ownerId": "${ownerId}", "domain": "zz-catalog-test-${run}.example.com", "industry": "Software"}, "save": {"companyId": "$.id"}},
+    {"action": "companies.get_company_details", "params": {"companyId": "${companyId}"}},
+    {"action": "companies.get_company_with_associations", "params": {"companyId": "${companyId}"}},
+    {"action": "companies.edit_company_attributes", "params": {"companyId": "${companyId}", "attributes": {"name": "zz-catalog-test-${run}-renamed"}}},
+    {"action": "companies.link_contacts_to_company", "params": {"companyId": "${companyId}", "linkedContactsIds": ["${contactId}"]}},
+    {"action": "companies.list_company_contacts", "params": {"companyId": "${companyId}"}},
+    {"action": "companies.get_company_timeline", "params": {"companyId": "${companyId}", "limit": "10", "planned": "0"}},
+    {"action": "companies.list_companies_for_contact", "params": {"linkedContactsIds": "${contactId}", "sort": "desc", "sortBy": "attributes.created_at"}},
+    {"action": "companies.search_companies", "params": {"name": "zz-catalog-test-${run}-renamed"}},
+    {"action": "deals.list_company_deals", "params": {"companyId": "${companyId}"}}
+  ],
+  "cleanup": [
+    {"action": "companies.delete_company", "params": {"companyId": "${companyId}"}},
+    {"action": "contacts.delete_contact", "params": {"identifier": "${contactId}"}}
+  ]
+}

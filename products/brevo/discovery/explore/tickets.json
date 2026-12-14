@@ -1,0 +1,7 @@
+{
+  "area": "tickets",
+  "flows": [],
+  "not_explored": [
+    "Entire Tickets area (create, list, search/filter, detail, edit, assign, export, archive, delete, convert conversation to ticket, settings): the page stayed on a Cloudflare security verification screen with HTTP 429, including after one reload, so the app UI never loaded"
+  ]
+}

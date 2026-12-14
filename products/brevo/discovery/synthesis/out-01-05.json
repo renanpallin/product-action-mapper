@@ -1,0 +1,1398 @@
+{
+ "actions": [
+  {
+   "id": "senders.check_sender_validation",
+   "name": "Check sender validation status",
+   "description": "Checks whether a sender (id plus email address) is validated and whether any of its sending IPs are misconfigured. Use before building or sending an email with that sender.",
+   "domain": "senders",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/senders/{{senderId}}/{{senderEmail}}/validate",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "senderId",
+     "senderEmail"
+    ],
+    "properties": {
+     "senderId": {
+      "type": "string",
+      "description": "Sender id (24-character hex id, as in the captured URL)."
+     },
+     "senderEmail": {
+      "type": "string",
+      "description": "Email address of that sender."
+     }
+    }
+   },
+   "produces": {
+    "validationStatus": "$.sender_validation_status",
+    "misconfiguredIps": "$.sender_misconfigured_ips",
+    "success": "$.success"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl",
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: templates: create email template; FLOW: templates: open email template detail page; FLOW: transactional: open email template to edit. Fired when the email template editor opened; path segments observed as a sender id followed by the sender email"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET marketing-campaign-api.brevo.com/marketing-campaign/api/senders/{{senderId}}/{{senderId_2}}/validate"
+   }
+  },
+  {
+   "id": "templates.get_ready_template_html",
+   "name": "Get ready-to-use template HTML",
+   "description": "Returns the full HTML of a ready-to-use email template from the template gallery, for previewing it before starting a design from it.",
+   "domain": "templates",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://marketing-campaign-api.brevo.com/marketing-campaign/api/template/{{templateId}}/html",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "templateId"
+    ],
+    "properties": {
+     "templateId": {
+      "type": "string",
+      "description": "Gallery template id (24-character hex id)."
+     }
+    }
+   },
+   "produces": {
+    "htmlContent": "$.html_content"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl"
+    ],
+    "note": "FLOW: templates: filter ready-to-use templates by category"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET marketing-campaign-api.brevo.com/marketing-campaign/api/template/{{templateId}}/html"
+   }
+  },
+  {
+   "id": "reports.export_email_campaign_statistics_csv",
+   "name": "Export email campaign statistics (CSV)",
+   "description": "Downloads email campaign statistics for a date range as CSV text. Use to export campaign performance for reporting outside Brevo.",
+   "domain": "reports",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://marketing-report-statistics.brevo.com/campaigns/email/csv",
+    "query": {
+     "startDate": "{{startDate}}",
+     "endDate": "{{endDate}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "startDate",
+     "endDate"
+    ],
+    "properties": {
+     "startDate": {
+      "type": "string",
+      "description": "Start of the range, YYYY-MM-DD (observed 2026-11-13).",
+      "format": "date"
+     },
+     "endDate": {
+      "type": "string",
+      "description": "End of the range, YYYY-MM-DD (observed 2026-12-13).",
+      "format": "date"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+    ],
+    "note": "FLOW: campaigns: export campaign statistics. Response is CSV text, not JSON"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET marketing-report-statistics.brevo.com/campaigns/email/csv"
+   }
+  },
+  {
+   "id": "meetings.get_default_availability",
+   "name": "Get default meeting availability",
+   "description": "Shows the weekly default availability (time ranges per day) used for booking meetings.",
+   "domain": "meetings",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://meetings-api.brevo.com/availability/default_schedule/",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "schedule": "$"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: meetings: start Meetings onboarding; FLOW: meetings: start booking page setup from settings"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET meetings-api.brevo.com/availability/default_schedule/"
+   }
+  },
+  {
+   "id": "meetings.set_default_availability",
+   "name": "Set default meeting availability",
+   "description": "Replaces the weekly default availability used for meeting bookings, given as time ranges per weekday. Used to finish Meetings onboarding.",
+   "domain": "meetings",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://meetings-api.brevo.com/availability/default_schedule/",
+    "query": {},
+    "headers": {},
+    "body": {
+     "schedules": "{{schedules}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "schedules"
+    ],
+    "properties": {
+     "schedules": {
+      "type": "string",
+      "description": "JSON-encoded array of {\"day\": 0-6, \"ranges\": [[\"HH:MM:SS\",\"HH:MM:SS\"], ...]}. Observed: days 0-4 with [[\"09:00:00\",\"17:00:00\"]], days 5-6 with []."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "changes which time slots guests can book"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: meetings: set default availability (finish onboarding). Request blocked during capture (pattern 'schedul'); response not observed. Captured with content-type application/x-www-form-urlencoded (all values sent as strings); acceptance of a JSON body not observed"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT meetings-api.brevo.com/availability/default_schedule/"
+   }
+  },
+  {
+   "id": "meetings.get_public_booking_page",
+   "name": "View public booking page",
+   "description": "Returns the public booking page settings guests see for a booking slug: title, description, payment and branding options.",
+   "domain": "meetings",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://meetings-api.brevo.com/public/booking-pages/",
+    "query": {
+     "slug": "{{slug}}",
+     "booking_locale_code": "{{bookingLocaleCode}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "slug"
+    ],
+    "properties": {
+     "slug": {
+      "type": "string",
+      "description": "Booking page slug."
+     },
+     "bookingLocaleCode": {
+      "type": "string",
+      "description": "Locale for the page.",
+      "default": "en"
+     }
+    }
+   },
+   "produces": {
+    "bookingPageHash": "$.hash",
+    "pageTitle": "$.page_title",
+    "isBookingPageDisabled": "$.is_booking_page_disabled"
+   },
+   "consumes": {
+    "slug": "meetings.get_booking_settings.bookingSlug"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: meetings: view public booking page and book a meeting as a guest"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET meetings-api.brevo.com/public/booking-pages/"
+   }
+  },
+  {
+   "id": "meetings.list_meeting_types",
+   "name": "List meeting types",
+   "description": "Lists the meeting types (duration, price, description, visibility, reminders) offered by a booking user. Use to find a meeting type before editing it.",
+   "domain": "meetings",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://meetings-api.brevo.com/public/users/lengths/",
+    "query": {
+     "user_hash": "{{userHash}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "userHash"
+    ],
+    "properties": {
+     "userHash": {
+      "type": "string",
+      "description": "The booking user's hash (the `hash` field of the Meetings user/expert record)."
+     }
+    }
+   },
+   "produces": {
+    "meetingTypeIds": "$[*].id",
+    "meetingTypeHashes": "$[*].hash",
+    "meetingTypeSlugs": "$[*].length_slug"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: meetings: create meeting type; FLOW: meetings: create meeting type with description, reminders and a booking question; FLOW: meetings: edit meeting type (description, hide from booking page, extra reminder, record call); FLOW: meetings: start Meetings onboarding; FLOW: meetings: start booking page setup from settings; FLOW: meetings: view public booking page and book a meeting as a guest"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET meetings-api.brevo.com/public/users/lengths/"
+   }
+  },
+  {
+   "id": "meetings.create_meeting_type",
+   "name": "Create meeting type",
+   "description": "Creates a bookable meeting type with a name, duration, price, reminders and optional booking questions.",
+   "domain": "meetings",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://meetings-api.brevo.com/users/length/replace/",
+    "query": {},
+    "headers": {},
+    "body": {
+     "length_name": "{{name}}",
+     "length_description": "{{description}}",
+     "length": "{{length}}",
+     "length_price": "{{price}}",
+     "length_slug": "",
+     "length_category": "0",
+     "cancellation_policy_id": "{{cancellationPolicyId}}",
+     "is_offline": "0",
+     "meeting_provider": "",
+     "customized_call_link": "",
+     "is_public": "{{isPublic}}",
+     "is_recorded": "{{isRecorded}}",
+     "compose_recordings": "{{composeRecordings}}",
+     "intervalOptions": "0",
+     "break_between": "0",
+     "thankyou_page": "",
+     "questions": "{{questions}}",
+     "reminders": "{{reminders}}",
+     "has_reminders": "1",
+     "selectHours": "{{selectHours}}",
+     "selectMinutes": "{{selectMinutes}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Meeting type name."
+     },
+     "description": {
+      "type": "string",
+      "description": "Description shown to guests.",
+      "default": ""
+     },
+     "length": {
+      "type": "string",
+      "description": "Duration in minutes, as a string.",
+      "default": "30"
+     },
+     "price": {
+      "type": "string",
+      "description": "Price; \"0\" for free.",
+      "default": "0"
+     },
+     "cancellationPolicyId": {
+      "type": "string",
+      "description": "Cancellation policy id.",
+      "default": "1"
+     },
+     "isPublic": {
+      "type": "string",
+      "description": "\"1\" to show on the booking page, \"0\" to hide it.",
+      "default": "1",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "isRecorded": {
+      "type": "string",
+      "description": "\"1\" to record the call.",
+      "default": "0",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "composeRecordings": {
+      "type": "string",
+      "description": "\"1\" to compose recordings (observed toggled to \"1\" when recording was turned on in the edit flow).",
+      "default": "0",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "questions": {
+      "type": "string",
+      "description": "JSON-encoded array of booking questions, e.g. [{\"content\":\"...\",\"mandatory\":true,\"config\":null}].",
+      "default": "[]"
+     },
+     "reminders": {
+      "type": "string",
+      "description": "JSON-encoded array of reminders, e.g. [{\"advance\":60}] (minutes before).",
+      "default": "[{\"advance\":60}]"
+     },
+     "selectHours": {
+      "type": "string",
+      "description": "Hours part of the duration as entered in the form; must agree with length.",
+      "default": "0"
+     },
+     "selectMinutes": {
+      "type": "string",
+      "description": "Minutes part of the duration as entered in the form; must agree with length.",
+      "default": "30"
+     }
+    }
+   },
+   "produces": {
+    "meetingTypeId": "$.id",
+    "meetingTypeHash": "$.hash",
+    "meetingTypeSlug": "$.slug"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "new meeting type appears on the booking page when public"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: meetings: create meeting type; FLOW: meetings: create meeting type with description, reminders and a booking question. Captured with content-type application/x-www-form-urlencoded (all values sent as strings); acceptance of a JSON body not observed. Field `sessionOptions` was redacted in capture and is omitted here"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST meetings-api.brevo.com/users/length/replace/"
+   }
+  },
+  {
+   "id": "meetings.update_meeting_type",
+   "name": "Edit meeting type",
+   "description": "Updates an existing meeting type: description, duration, visibility on the booking page, reminders, questions and call recording. The full set of fields is sent each time.",
+   "domain": "meetings",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://meetings-api.brevo.com/users/length/replace/",
+    "query": {},
+    "headers": {},
+    "body": {
+     "length_name": "{{name}}",
+     "length_description": "{{description}}",
+     "length": "{{length}}",
+     "length_price": "{{price}}",
+     "length_slug": "{{slug}}",
+     "length_category": "0",
+     "cancellation_policy_id": "{{cancellationPolicyId}}",
+     "is_offline": "0",
+     "meeting_provider": "",
+     "customized_call_link": "",
+     "is_public": "{{isPublic}}",
+     "is_recorded": "{{isRecorded}}",
+     "compose_recordings": "{{composeRecordings}}",
+     "intervalOptions": "0",
+     "break_between": "0",
+     "thankyou_page": "",
+     "questions": "{{questions}}",
+     "reminders": "{{reminders}}",
+     "has_reminders": "1",
+     "selectHours": "{{selectHours}}",
+     "selectMinutes": "{{selectMinutes}}",
+     "length_hash": "{{meetingTypeHash}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "meetingTypeHash",
+     "name",
+     "slug"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Meeting type name."
+     },
+     "description": {
+      "type": "string",
+      "description": "Description shown to guests.",
+      "default": ""
+     },
+     "length": {
+      "type": "string",
+      "description": "Duration in minutes, as a string.",
+      "default": "30"
+     },
+     "price": {
+      "type": "string",
+      "description": "Price; \"0\" for free.",
+      "default": "0"
+     },
+     "cancellationPolicyId": {
+      "type": "string",
+      "description": "Cancellation policy id.",
+      "default": "1"
+     },
+     "isPublic": {
+      "type": "string",
+      "description": "\"1\" to show on the booking page, \"0\" to hide it.",
+      "default": "1",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "isRecorded": {
+      "type": "string",
+      "description": "\"1\" to record the call.",
+      "default": "0",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "composeRecordings": {
+      "type": "string",
+      "description": "\"1\" to compose recordings (observed toggled to \"1\" when recording was turned on in the edit flow).",
+      "default": "0",
+      "enum": [
+       "0",
+       "1"
+      ]
+     },
+     "questions": {
+      "type": "string",
+      "description": "JSON-encoded array of booking questions, e.g. [{\"content\":\"...\",\"mandatory\":true,\"config\":null}].",
+      "default": "[]"
+     },
+     "reminders": {
+      "type": "string",
+      "description": "JSON-encoded array of reminders, e.g. [{\"advance\":60}] (minutes before).",
+      "default": "[{\"advance\":60}]"
+     },
+     "selectHours": {
+      "type": "string",
+      "description": "Hours part of the duration as entered in the form; must agree with length.",
+      "default": "0"
+     },
+     "selectMinutes": {
+      "type": "string",
+      "description": "Minutes part of the duration as entered in the form; must agree with length.",
+      "default": "30"
+     },
+     "meetingTypeHash": {
+      "type": "string",
+      "description": "Hash of the meeting type to edit."
+     },
+     "slug": {
+      "type": "string",
+      "description": "Current slug of the meeting type (sent as length_slug)."
+     }
+    }
+   },
+   "produces": {
+    "meetingTypeId": "$.id",
+    "meetingTypeHash": "$.hash",
+    "meetingTypeSlug": "$.slug"
+   },
+   "consumes": {
+    "meetingTypeHash": "meetings.create_meeting_type.meetingTypeHash",
+    "slug": "meetings.create_meeting_type.meetingTypeSlug"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "booking page reflects the changes"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: meetings: edit meeting type (description, hide from booking page, extra reminder, record call). Captured with content-type application/x-www-form-urlencoded (all values sent as strings); acceptance of a JSON body not observed. Field `sessionOptions` was redacted in capture and is omitted here"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT meetings-api.brevo.com/users/length/replace/"
+   }
+  },
+  {
+   "id": "meetings.save_onboarding_step",
+   "name": "Save Meetings onboarding step",
+   "description": "Records progress through Meetings onboarding. Step 2 also sets the booking country and currency; steps 1 and 3 just advance the wizard (for example after skipping calendar sync).",
+   "domain": "meetings",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://meetings-api.brevo.com/users/update-step-registration/",
+    "query": {},
+    "headers": {},
+    "body": {
+     "email_step": "{{step}}",
+     "in_eu": "{{inEu}}",
+     "country_code": "{{countryCode}}",
+     "currency_code": "{{currencyCode}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "step"
+    ],
+    "properties": {
+     "step": {
+      "type": "string",
+      "description": "Onboarding step reached.",
+      "enum": [
+       "1",
+       "2",
+       "3"
+      ]
+     },
+     "inEu": {
+      "type": "string",
+      "description": "\"true\"/\"false\": whether the business is in the EU (sent with step 2).",
+      "enum": [
+       "true",
+       "false"
+      ]
+     },
+     "countryCode": {
+      "type": "string",
+      "description": "ISO country code (sent with step 2), e.g. BR."
+     },
+     "currencyCode": {
+      "type": "string",
+      "description": "ISO currency code (sent with step 2), e.g. BRL."
+     }
+    }
+   },
+   "produces": {
+    "onboardingStep": "$.user.email_step",
+    "userHash": "$.user.hash",
+    "bookingSlug": "$.user.slug"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "Meetings onboarding progress and booking currency are updated"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: meetings: create meeting type; FLOW: meetings: skip calendar sync during onboarding; FLOW: meetings: start Meetings onboarding. The grouper templated this path as /users/{{userId}}/ but every captured URL was /users/update-step-registration/, which is used here. Captured with content-type application/x-www-form-urlencoded (all values sent as strings); acceptance of a JSON body not observed"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST meetings-api.brevo.com/users/{{userId}}/"
+   }
+  },
+  {
+   "id": "home.add_home_widget",
+   "name": "Add widget to home page",
+   "description": "Adds a widget back to the user's Brevo home page layout.",
+   "domain": "home",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://onboarding-backend-api.brevo.com/homepage/user/widget/manage",
+    "query": {},
+    "headers": {},
+    "body": [
+     {
+      "widget_id": "{{widgetId}}",
+      "action": "add"
+     }
+    ]
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "widgetId"
+    ],
+    "properties": {
+     "widgetId": {
+      "type": "integer",
+      "description": "Widget type id (observed 1)."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "home page layout changes"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210846Z-parallel-w1.jsonl"
+    ],
+    "note": "FLOW: home: add a widget back to the home page and save"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST onboarding-backend-api.brevo.com/homepage/user/widget/manage"
+   }
+  },
+  {
+   "id": "home.remove_home_widget",
+   "name": "Remove widget from home page",
+   "description": "Removes a widget from the user's Brevo home page layout.",
+   "domain": "home",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://onboarding-backend-api.brevo.com/homepage/user/widget/manage",
+    "query": {},
+    "headers": {},
+    "body": [
+     {
+      "user_widget_id": "{{userWidgetId}}",
+      "widget_id": "{{widgetId}}",
+      "action": "remove"
+     }
+    ]
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "userWidgetId",
+     "widgetId"
+    ],
+    "properties": {
+     "userWidgetId": {
+      "type": "integer",
+      "description": "Id of this user's widget instance."
+     },
+     "widgetId": {
+      "type": "integer",
+      "description": "Widget type id (observed 1)."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "home page layout changes"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210846Z-parallel-w1.jsonl"
+    ],
+    "note": "FLOW: home: remove a home widget and save the page layout"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST onboarding-backend-api.brevo.com/homepage/user/widget/manage"
+   }
+  },
+  {
+   "id": "tags.list_campaign_tags",
+   "name": "List campaign tags",
+   "description": "Lists the tags available for labelling and filtering campaigns and automations, page by page.",
+   "domain": "tags",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://tag-engine.brevo.com/v2/tags",
+    "query": {
+     "limit": "{{limit}}",
+     "offset": "{{offset}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "limit": {
+      "type": "string",
+      "description": "Page size.",
+      "default": "10"
+     },
+     "offset": {
+      "type": "string",
+      "description": "Items to skip.",
+      "default": "0"
+     }
+    }
+   },
+   "produces": {
+    "tags": "$.items",
+    "total": "$.total"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210846Z-parallel-w1.jsonl",
+     "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+    ],
+    "note": "FLOW: campaigns: create SMS campaign; FLOW: campaigns: create WhatsApp campaign; FLOW: campaigns: create email campaign; FLOW: campaigns: delete email campaign; FLOW: campaigns: generate email campaign with AI; FLOW: campaigns: rename SMS campaign; FLOW: campaigns: rename email campaign; FLOW: campaigns: search and filter email campaigns; FLOW: campaigns: share email campaign template; FLOW: home: create a draft email campaign from the home shortcut; FLOW: home: start a new automation from the home shortcut. Only an empty tag list was observed"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET tag-engine.brevo.com/v2/tags"
+   }
+  },
+  {
+   "id": "transactional_sms.search_sms_logs",
+   "name": "Search transactional SMS logs",
+   "description": "Lists transactional SMS log entries sent within a date range, page by page.",
+   "domain": "transactional_sms",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://transactional-app-backend-sms.brevo.com/api/sms/logs",
+    "query": {},
+    "headers": {},
+    "body": {
+     "startDate": "{{startDate}}",
+     "endDate": "{{endDate}}",
+     "limit": "{{limit}}",
+     "page": "{{page}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "startDate",
+     "endDate"
+    ],
+    "properties": {
+     "startDate": {
+      "type": "string",
+      "description": "Range start, ISO 8601 datetime.",
+      "format": "date-time"
+     },
+     "endDate": {
+      "type": "string",
+      "description": "Range end, ISO 8601 datetime.",
+      "format": "date-time"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size.",
+      "default": 20
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number, from 1.",
+      "default": 1
+     }
+    }
+   },
+   "produces": {
+    "logs": "$.data",
+    "totalCount": "$.totalCount"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: transactional: view transactional SMS logs"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST transactional-app-backend-sms.brevo.com/api/sms/logs"
+   }
+  },
+  {
+   "id": "transactional_email.set_tracking_anonymisation",
+   "name": "Change transactional email tracking anonymisation",
+   "description": "Turns anonymised tracking for transactional emails on or off (Transactional > Settings > Tracking).",
+   "domain": "transactional_email",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://transactional-app-backend.brevo.com/api/email/anonymisation",
+    "query": {},
+    "headers": {},
+    "body": {
+     "status": "{{status}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "status"
+    ],
+    "properties": {
+     "status": {
+      "type": "string",
+      "description": "Observed value \"disable\"; \"enable\" is presumed to turn it on but was not observed."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "changes how opens and clicks are tracked for transactional emails"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: transactional: change transactional email tracking setting"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT transactional-app-backend.brevo.com/api/email/anonymisation"
+   }
+  },
+  {
+   "id": "transactional_email.list_blocked_domains",
+   "name": "List blocked domains",
+   "description": "Lists email domains blocked from receiving transactional emails, page by page.",
+   "domain": "transactional_email",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://transactional-app-backend.brevo.com/api/email/blocked-domains",
+    "query": {
+     "limit": "{{limit}}",
+     "page": "{{page}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "limit": {
+      "type": "string",
+      "description": "Page size.",
+      "default": "20"
+     },
+     "page": {
+      "type": "string",
+      "description": "Page number, from 1.",
+      "default": "1"
+     }
+    }
+   },
+   "produces": {
+    "domains": "$.data[*].domain",
+    "total": "$.total"
+   },
+   "consumes": {},
+   "same_as": "transactional_emails.get_blocked_domains",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: transactional: add blocked domain; FLOW: transactional: unblock domain"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET transactional-app-backend.brevo.com/api/email/blocked-domains"
+   }
+  },
+  {
+   "id": "transactional_email.block_domain",
+   "name": "Block a domain",
+   "description": "Blocks an email domain so transactional emails are no longer sent to addresses on it.",
+   "domain": "transactional_email",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://transactional-app-backend.brevo.com/api/email/blocked-domains",
+    "query": {},
+    "headers": {},
+    "body": {
+     "domain": "{{domain}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "domain"
+    ],
+    "properties": {
+     "domain": {
+      "type": "string",
+      "description": "Domain to block, e.g. example.com."
+     }
+    }
+   },
+   "produces": {
+    "domain": "$.domain"
+   },
+   "consumes": {},
+   "same_as": "transactional_emails.block_new_domain",
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "transactional emails to this domain are suppressed"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: transactional: add blocked domain"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST transactional-app-backend.brevo.com/api/email/blocked-domains"
+   }
+  },
+  {
+   "id": "transactional_email.unblock_domain",
+   "name": "Unblock a domain",
+   "description": "Removes a domain from the transactional email block list so emails to it are sent again.",
+   "domain": "transactional_email",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://transactional-app-backend.brevo.com/api/email/blocked-domains/{{domain}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "domain"
+    ],
+    "properties": {
+     "domain": {
+      "type": "string",
+      "description": "Blocked domain to remove."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "domain": "transactional_email.block_domain.domain"
+   },
+   "same_as": "transactional_emails.delete_blocked_domain",
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "transactional emails to this domain resume"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: transactional: unblock domain. Request blocked during capture (DELETE method); response not observed. Captured path held the literal test domain; templated here as {{domain}}"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE transactional-app-backend.brevo.com/api/email/blocked-domains/zz-catalog-test.example.com"
+   }
+  },
+  {
+   "id": "transactional_email.search_email_logs",
+   "name": "Search transactional email logs",
+   "description": "Lists transactional email log entries within a date range, optionally searched by a field such as recipient email.",
+   "domain": "transactional_email",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://transactional-app-backend.brevo.com/api/email/logs",
+    "query": {},
+    "headers": {},
+    "body": {
+     "startDate": "{{startDate}}",
+     "endDate": "{{endDate}}",
+     "limit": "{{limit}}",
+     "page": "{{page}}",
+     "searchText": "{{searchText}}",
+     "searchField": "{{searchField}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "startDate",
+     "endDate"
+    ],
+    "properties": {
+     "startDate": {
+      "type": "string",
+      "description": "Range start, ISO 8601 datetime.",
+      "format": "date-time"
+     },
+     "endDate": {
+      "type": "string",
+      "description": "Range end, ISO 8601 datetime.",
+      "format": "date-time"
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size.",
+      "default": 20
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number, from 1.",
+      "default": 1
+     },
+     "searchText": {
+      "type": "string",
+      "description": "Text to search for, e.g. a recipient address."
+     },
+     "searchField": {
+      "type": "string",
+      "description": "Field to search in; observed \"email\"."
+     }
+    }
+   },
+   "produces": {
+    "logs": "$.data",
+    "totalCount": "$.totalCount"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: transactional: view and search transactional email logs"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST transactional-app-backend.brevo.com/api/email/logs"
+   }
+  },
+  {
+   "id": "transactional_email.get_realtime_activity",
+   "name": "Get real-time transactional email activity",
+   "description": "Shows the latest transactional email events as they happen. Use to confirm that SMTP sending is working.",
+   "domain": "transactional_email",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://transactional-app-backend.brevo.com/api/email/realtime/activity",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "events": "$.events",
+    "generatedAt": "$.generated_at"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: transactional: verify SMTP configuration. Only an empty event list was observed"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET transactional-app-backend.brevo.com/api/email/realtime/activity"
+   }
+  },
+  {
+   "id": "sms_campaigns.create_sms_campaign_draft",
+   "name": "Create SMS campaign draft",
+   "description": "Starts a new SMS marketing campaign as a draft with just a name (optionally a folder and tags); content, sender and recipients are set later.",
+   "domain": "sms_campaigns",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://unified-campaign-creation.brevo.com/marketing-sms/create",
+    "query": {},
+    "headers": {},
+    "body": {
+     "campaign_name": "{{name}}",
+     "folderPath": "{{folderPath}}",
+     "tagIds": "{{tagIds}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Campaign name."
+     },
+     "folderPath": {
+      "type": "string",
+      "description": "Folder to file the campaign in; empty for none.",
+      "default": ""
+     },
+     "tagIds": {
+      "type": "array",
+      "items": {},
+      "default": [],
+      "description": "Tag ids to attach; observed empty."
+     }
+    }
+   },
+   "produces": {
+    "campaignId": "$.campaign_id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "a draft SMS campaign is created"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210846Z-parallel-w1.jsonl",
+     "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+    ],
+    "note": "FLOW: campaigns: create SMS campaign; FLOW: home: create a draft email campaign from the home shortcut"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST unified-campaign-creation.brevo.com/marketing-sms/create"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "endpoint": "PUT marketing-notification.brevo.com/marketing/update-notification",
+   "reason": "marks notifications as seen automatically when the notification center opens; no body, not a deliberate action"
+  },
+  {
+   "endpoint": "GET meet.brevo.com/assets_clients/brevo-svg/Clock.svg",
+   "reason": "static icon asset for the public booking page, not an action"
+  },
+  {
+   "endpoint": "GET meet.brevo.com/assets_clients/brevo-svg/Video.svg",
+   "reason": "static icon asset for the public booking page, not an action"
+  },
+  {
+   "endpoint": "GET meet.brevo.com/assets_clients/locales/en.json",
+   "reason": "static UI translation strings for the public booking page, not an action"
+  },
+  {
+   "endpoint": "GET meetings-api.brevo.com/integrations/",
+   "reason": "loaded automatically on the meeting-type setup page to render calendar connection state; response was an empty object"
+  },
+  {
+   "endpoint": "GET meetings-api.brevo.com/public/availability/",
+   "reason": "guest-side slot lookup on the public booking page that only returned 400 during capture; a working request was never observed"
+  },
+  {
+   "endpoint": "GET meetings-api.brevo.com/users/cancellation-policy/",
+   "reason": "form default (a single integer) loaded automatically when the meeting-type form opens"
+  },
+  {
+   "endpoint": "GET meetings-api.brevo.com/users/length/prefill-address/",
+   "reason": "address prefill loaded automatically by the meeting-type form; empty response"
+  },
+  {
+   "endpoint": "GET meetings-api.brevo.com/users/reminders/",
+   "reason": "account reminder defaults loaded automatically when the meeting-type form opens; no flow reads or changes them deliberately"
+  },
+  {
+   "endpoint": "GET outbound-campaign-api.brevo.com/client/permissions",
+   "reason": "account permissions and activated-apps bootstrap loaded automatically by campaign pages"
+  },
+  {
+   "endpoint": "GET plugin.brevo.com/integrations/api/users",
+   "reason": "user/session bootstrap with feature toggles loaded automatically by the integrations app"
+  },
+  {
+   "endpoint": "POST tag-engine.brevo.com/tags-entity",
+   "reason": "tags for the rows of the automation list, fetched automatically when the list renders"
+  },
+  {
+   "endpoint": "GET transactional-app-backend-sms.brevo.com/api/sms/tags",
+   "reason": "tag filter options loaded automatically with the SMS logs page"
+  },
+  {
+   "endpoint": "GET transactional-app-backend.brevo.com/api/email/logs/filters/data",
+   "reason": "tag and sender filter options loaded automatically with the email logs page"
+  },
+  {
+   "endpoint": "GET unified-campaign-creation.brevo.com/marketing-sms/flow/status",
+   "reason": "feature flag for the unified SMS creation flow, loaded automatically"
+  }
+ ]
+}

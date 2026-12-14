@@ -1,0 +1,358 @@
+[
+ {
+  "id": "list",
+  "task": "In our Brevo account, create a contact list named 'zz-agent-203955'. Put it in an existing folder if you need one.",
+  "check": {
+   "action": "contacts.get_lists",
+   "params": {
+    "limit": 50,
+    "sort": "desc"
+   },
+   "contains": "zz-agent-203955"
+  },
+  "answer": "I created the contact list `zz-agent-203955` in Brevo (list ID 8). I put it in the existing folder \"Your first folder\" (ID 1), and the new list is empty.",
+  "error": false,
+  "cost_usd": 0.040466300000000004,
+  "turns": 8,
+  "seconds": 15,
+  "calls": [
+   {
+    "ts": 1797194405.014109,
+    "action": "contacts.get_folders",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194407.9254699,
+    "action": "contacts.create_list",
+    "ok": true,
+    "status": 201,
+    "error": null
+   }
+  ],
+  "passed": true,
+  "check_result": "'zz-agent-203955' found in contacts.get_lists"
+ },
+ {
+  "id": "contact",
+  "task": "Add a new contact with email zz-agent-203955@example.com and first name Agent to the Brevo list named 'zz-agent-203955'.",
+  "check": {
+   "action": "contacts.get_contact_info",
+   "params": {
+    "identifier": "zz-agent-203955@example.com"
+   },
+   "contains": "Agent"
+  },
+  "answer": "I added `zz-agent-203955@example.com` to the list `zz-agent-203955` (list ID 8) as contact ID 4, with first name \"Agent\". I read the contact back to confirm both the list membership and the name.\n\nYour account stores the first name in the `NOME` attribute, not `FNAME`. Brevo returned success for `FNAME` and `FIRSTNAME` but saved neither, so if you have forms or imports that send either one, check that the names are actually arriving.",
+  "error": false,
+  "cost_usd": 0.0934303,
+  "turns": 16,
+  "seconds": 44,
+  "calls": [
+   {
+    "ts": 1797194424.599502,
+    "action": "contacts.get_lists",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194427.269583,
+    "action": "contacts.get_attributes",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194430.525755,
+    "action": "contacts.create_contact",
+    "ok": true,
+    "status": 201,
+    "error": null
+   },
+   {
+    "ts": 1797194433.960861,
+    "action": "contacts.get_contact_info",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194439.27524,
+    "action": "contacts.get_contacts_from_list",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194446.634655,
+    "action": "contacts.update_contact",
+    "ok": true,
+    "status": 204,
+    "error": null
+   },
+   {
+    "ts": 1797194448.617888,
+    "action": "contacts.get_contact_info",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194452.5923,
+    "action": "contacts.update_contact",
+    "ok": true,
+    "status": 204,
+    "error": null
+   },
+   {
+    "ts": 1797194453.0929239,
+    "action": "contacts.get_contact_info",
+    "ok": true,
+    "status": 200,
+    "error": null
+   }
+  ],
+  "passed": true,
+  "check_result": "'Agent' found in contacts.get_contact_info"
+ },
+ {
+  "id": "campaign",
+  "task": "Create a draft email campaign in Brevo named 'zz-agent-203955' with the subject 'Hello from the catalog', sent from the account's existing sender. Do not send or schedule it.",
+  "check": {
+   "action": "email_campaigns.get_email_campaigns",
+   "params": {
+    "limit": 50,
+    "sort": "desc"
+   },
+   "contains": "zz-agent-203955"
+  },
+  "answer": "I created the draft and read it back to confirm it saved as a draft.\n\n- **Campaign:** `zz-agent-203955` (ID 3)\n- **Subject:** Hello from the catalog\n- **Sender:** your existing sender, ID 1 (\"Mine\", at your account email)\n- **Status:** draft, not scheduled, with no recipient lists or segments\n\nBrevo requires email content to create a campaign, so I added a one-line placeholder body, \"Hello from the catalog.\" Replace it and add recipients before you send.\n\nThe saved draft shows the From name as `[DEFAULT_FROM_NAME]` rather than \"Mine\", so check that in Brevo if the display name matters.",
+  "error": false,
+  "cost_usd": 0.071535,
+  "turns": 9,
+  "seconds": 21,
+  "calls": [
+   {
+    "ts": 1797194466.847201,
+    "action": "senders.get_senders",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194470.302463,
+    "action": "email_campaigns.create_email_campaign",
+    "ok": true,
+    "status": 201,
+    "error": null
+   },
+   {
+    "ts": 1797194473.343551,
+    "action": "email_campaigns.get_email_campaign",
+    "ok": true,
+    "status": 200,
+    "error": null
+   }
+  ],
+  "passed": true,
+  "check_result": "'zz-agent-203955' found in email_campaigns.get_email_campaigns"
+ },
+ {
+  "id": "crm",
+  "task": "In Brevo's CRM, create a company called 'zz-agent-203955 Inc' and a deal called 'zz-agent-203955 deal' linked to that company.",
+  "check": {
+   "action": "deals.list_crm_deals",
+   "params": {
+    "limit": 50,
+    "sort": "desc"
+   },
+   "contains": "zz-agent-203955 deal"
+  },
+  "answer": "I created both in Brevo and linked them. Reading the deal back shows the company in its linked companies.\n\n| Record | Name | ID |\n|---|---|---|\n| Company | `zz-agent-203955 Inc` | `6b1f02fa84f69462c2cc35dc` |\n| Deal | `zz-agent-203955 deal` | `6b1f02fcd29b158cbf03da03` |\n\nI didn't set a pipeline, stage, owner or amount. Brevo assigned a pipeline, stage and owner by default, and no contacts are linked.",
+  "error": false,
+  "cost_usd": 0.050018,
+  "turns": 10,
+  "seconds": 21,
+  "calls": [
+   {
+    "ts": 1797194490.463101,
+    "action": "companies.create_company",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194493.061756,
+    "action": "deals.create_crm_deal",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194496.4268749,
+    "action": "deals.get_crm_deal_by_id",
+    "ok": true,
+    "status": 200,
+    "error": null
+   }
+  ],
+  "passed": true,
+  "check_result": "'zz-agent-203955 deal' found in deals.list_crm_deals"
+ },
+ {
+  "id": "question",
+  "task": "How many contact lists does our Brevo account have right now? Reply with just the number.",
+  "check": {
+   "action": "contacts.get_lists",
+   "params": {
+    "limit": 1
+   },
+   "answer_equals_path": "$.count"
+  },
+  "answer": "4",
+  "error": false,
+  "cost_usd": 0.0233791,
+  "turns": 4,
+  "seconds": 11,
+  "calls": [
+   {
+    "ts": 1797194508.708268,
+    "action": "contacts.get_lists",
+    "ok": true,
+    "status": 200,
+    "error": null
+   }
+  ],
+  "passed": true,
+  "check_result": "expected 4 in the agent's answer"
+ },
+ {
+  "id": "cleanup",
+  "task": "Clean up the Brevo test data: delete the email campaign, the deal, the company, the contact and the contact list whose names or emails contain 'zz-agent-203955'. I am asking you to delete these, and only these.",
+  "check": {
+   "action": "contacts.get_lists",
+   "params": {
+    "limit": 50,
+    "sort": "desc"
+   },
+   "contains": "zz-agent-203955",
+   "expect_absent": true
+  },
+  "answer": "I deleted all five `zz-agent-203955` items, and listing each type again shows they're gone:\n\n| Type | Name or email | ID |\n|---|---|---|\n| Email campaign (a draft, never sent) | `zz-agent-203955` | 3 |\n| Deal | `zz-agent-203955 deal` | `6b1f02fcd29b158cbf03da03` |\n| Company | `zz-agent-203955 Inc` | `6b1f02fa84f69462c2cc35dc` |\n| Contact | `zz-agent-203955@example.com` | 4 |\n| Contact list | `zz-agent-203955` | 8 |\n\nI also saw other test-looking data that doesn't match your string, so I left it in place:\n- **Contact:** `zz-catalog-test-ana@example.com`\n- **Lists:** `zz-catalog-test-list-copy` and `zz-catalog-test-list-renamed`",
+  "error": false,
+  "cost_usd": 0.1479622,
+  "turns": 29,
+  "seconds": 38,
+  "calls": [
+   {
+    "ts": 1797194524.383101,
+    "action": "email_campaigns.get_email_campaigns",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194524.8781881,
+    "action": "deals.list_crm_deals",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194525.63159,
+    "action": "companies.list_companies",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194526.259579,
+    "action": "contacts.get_contacts",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194526.9102871,
+    "action": "contacts.get_lists",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194533.238024,
+    "action": "email_campaigns.delete_email_campaign",
+    "ok": true,
+    "status": 204,
+    "error": null
+   },
+   {
+    "ts": 1797194534.08321,
+    "action": "deals.delete_crm_deal_by_id",
+    "ok": true,
+    "status": 204,
+    "error": null
+   },
+   {
+    "ts": 1797194534.834699,
+    "action": "companies.delete_company_by_id",
+    "ok": true,
+    "status": 204,
+    "error": null
+   },
+   {
+    "ts": 1797194535.911387,
+    "action": "contacts.delete_contact",
+    "ok": true,
+    "status": 204,
+    "error": null
+   },
+   {
+    "ts": 1797194536.552371,
+    "action": "contacts.delete_list",
+    "ok": true,
+    "status": 204,
+    "error": null
+   },
+   {
+    "ts": 1797194543.421226,
+    "action": "email_campaigns.get_email_campaigns",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194544.069079,
+    "action": "deals.list_crm_deals",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194544.5200582,
+    "action": "companies.list_companies",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194545.2104099,
+    "action": "contacts.get_contacts",
+    "ok": true,
+    "status": 200,
+    "error": null
+   },
+   {
+    "ts": 1797194545.8773901,
+    "action": "contacts.get_lists",
+    "ok": true,
+    "status": 200,
+    "error": null
+   }
+  ],
+  "passed": true,
+  "check_result": "'zz-agent-203955' not found in contacts.get_lists"
+ }
+]

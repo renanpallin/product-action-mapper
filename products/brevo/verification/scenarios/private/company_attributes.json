@@ -1,0 +1,11 @@
+{
+  "name": "private2 company attributes lifecycle: create custom text attribute, list, relabel",
+  "steps": [
+    {"action": "companies.create_company_attribute", "params": {"attributeType": "text", "label": "zz-catalog-test-${run}-tier"}, "save": {"attributeKey": "$.internalName", "attributeId": "$.id"}},
+    {"action": "crm.list_crm_attributes"},
+    {"action": "companies.rename_company_attribute", "params": {"attributeId": "${attributeKey}", "label": "zz-catalog-test-${run}-tier-renamed"}}
+  ],
+  "cleanup": [
+    {"action": "companies.delete_company_attribute", "params": {"attributeId": "${attributeKey}"}}
+  ]
+}

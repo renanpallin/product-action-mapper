@@ -1,0 +1,235 @@
+{
+  "areas": [
+    {
+      "id": "home",
+      "name": "Home dashboard",
+      "entry_url": "https://app.brevo.com/",
+      "subpages": [],
+      "plan_gated": false,
+      "notes": "Onboarding cards, calendar, plan usage, deliverability score, shortcuts to create campaigns, contacts and automations. Header has Ask AI, usage, help and notification buttons (not opened)."
+    },
+    {
+      "id": "contacts",
+      "name": "Contacts",
+      "entry_url": "https://app.brevo.com/contact/list",
+      "subpages": [
+        "https://app.brevo.com/contact/list-listing",
+        "https://app.brevo.com/contact/segment",
+        "https://app.brevo.com/contact/settings"
+      ],
+      "plan_gated": false,
+      "notes": "View, filter, create and import contacts; manage lists, segments and contact settings."
+    },
+    {
+      "id": "companies",
+      "name": "Companies",
+      "entry_url": "https://app.brevo.com/companies",
+      "subpages": [
+        "https://app.brevo.com/companies/settings"
+      ],
+      "plan_gated": false,
+      "notes": "Create and import company records; currently empty."
+    },
+    {
+      "id": "deals",
+      "name": "Deals and tasks (sales CRM)",
+      "entry_url": "https://app.brevo.com/crm/deals",
+      "subpages": [
+        "https://app.brevo.com/tasks",
+        "https://app.brevo.com/crm/onboarding",
+        "https://app.brevo.com/crm/settings"
+      ],
+      "plan_gated": false,
+      "notes": "Sales pipelines and follow-up tasks. Deals and Tasks both redirect to CRM onboarding."
+    },
+    {
+      "id": "tickets",
+      "name": "Tickets",
+      "entry_url": "https://app.brevo.com/tickets",
+      "subpages": [],
+      "plan_gated": false,
+      "notes": "Beta. Turn conversations into tickets, then filter and assign them."
+    },
+    {
+      "id": "custom_objects",
+      "name": "Custom objects",
+      "entry_url": "https://app.brevo.com/objects",
+      "subpages": [
+        "https://app.brevo.com/objects/upgrade",
+        "https://app.brevo.com/objects/settings"
+      ],
+      "plan_gated": true,
+      "notes": "Model custom business data for targeting. Redirects to an upgrade page."
+    },
+    {
+      "id": "campaigns",
+      "name": "Marketing campaigns",
+      "entry_url": "https://app.brevo.com/campaigns/listing",
+      "subpages": [
+        "https://app.brevo.com/marketing-reports/statistics",
+        "https://app.brevo.com/campaign-settings"
+      ],
+      "plan_gated": false,
+      "notes": "Create email, SMS, WhatsApp, push and pop-up campaigns, or generate an email with AI; view campaign statistics."
+    },
+    {
+      "id": "templates",
+      "name": "Email templates",
+      "entry_url": "https://app.brevo.com/templates/listing",
+      "subpages": [],
+      "plan_gated": false,
+      "notes": "Create templates and folders. Shared by the Marketing and Transactional menus."
+    },
+    {
+      "id": "landing_pages",
+      "name": "Landing pages",
+      "entry_url": "https://app.brevo.com/",
+      "subpages": [],
+      "plan_gated": true,
+      "notes": "No direct URL: use Marketing > Landing pages in the sidebar, which opens an upgrade popover."
+    },
+    {
+      "id": "forms",
+      "name": "Forms",
+      "entry_url": "https://app.brevo.com/contact/forms-app/subscription",
+      "subpages": [],
+      "plan_gated": false,
+      "notes": "Create sign-up, unsubscribe and profile update forms."
+    },
+    {
+      "id": "automations",
+      "name": "Automations",
+      "entry_url": "https://app.brevo.com/automation/automations",
+      "subpages": [
+        "https://app.brevo.com/automation/onboarding",
+        "https://app.brevo.com/automation/advanced"
+      ],
+      "plan_gated": false,
+      "notes": "Build automated workflows. Shows onboarding; drafts go live once the user profile is complete."
+    },
+    {
+      "id": "transactional",
+      "name": "Transactional email and SMS",
+      "entry_url": "https://app.brevo.com/transactional/email/real-time",
+      "subpages": [
+        "https://app.brevo.com/transactional/email/statistics",
+        "https://app.brevo.com/transactional/email/logs",
+        "https://app.brevo.com/transactional/email/settings",
+        "https://app.brevo.com/transactional/sms/real-time",
+        "https://app.brevo.com/transactional/sms/statistics",
+        "https://app.brevo.com/transactional/sms/logs",
+        "https://app.brevo.com/transactional/sms/settings"
+      ],
+      "plan_gated": false,
+      "notes": "Set up SMTP and monitor real-time events, statistics and logs. The account has 0 SMS credits."
+    },
+    {
+      "id": "conversations",
+      "name": "Conversations (inbox)",
+      "entry_url": "https://conversations-app.brevo.com/",
+      "subpages": [
+        "https://conversations-app.brevo.com/settings",
+        "https://conversations-app.brevo.com/individual-email/settings"
+      ],
+      "plan_gated": false,
+      "notes": "Shared inbox and individual email settings. The page rendered blank, so content and plan gating are unverified."
+    },
+    {
+      "id": "phone",
+      "name": "Phone",
+      "entry_url": "https://app.brevo.com/phone/onboarding",
+      "subpages": [],
+      "plan_gated": true,
+      "notes": "Cloud phone calls and numbers; requires the Sales Advanced package."
+    },
+    {
+      "id": "meetings",
+      "name": "Meetings",
+      "entry_url": "https://app.brevo.com/meetings/offer/all",
+      "subpages": [
+        "https://app.brevo.com/meetings/onboarding",
+        "https://app.brevo.com/meetings/settings"
+      ],
+      "plan_gated": false,
+      "notes": "Set up bookable meeting types. Currently redirects to onboarding."
+    },
+    {
+      "id": "ecommerce",
+      "name": "E-commerce",
+      "entry_url": "https://app.brevo.com/ecommerce",
+      "subpages": [
+        "https://app.brevo.com/ecommerce/settings"
+      ],
+      "plan_gated": false,
+      "notes": "Connect a store (WooCommerce, Shopify, PrestaShop, Shopware and others) to sync orders, products and customers."
+    },
+    {
+      "id": "loyalty",
+      "name": "Loyalty",
+      "entry_url": "https://app.brevo.com/loyalty",
+      "subpages": [],
+      "plan_gated": true,
+      "notes": "Loyalty and rewards programs; requires Enterprise."
+    },
+    {
+      "id": "media_library",
+      "name": "Media library",
+      "entry_url": "https://content-library.brevo.com/content-hub",
+      "subpages": [],
+      "plan_gated": false,
+      "notes": "Upload, organize and generate images."
+    },
+    {
+      "id": "analytics",
+      "name": "Analytics and conversions",
+      "entry_url": "https://app.brevo.com/analytics",
+      "subpages": [
+        "https://app.brevo.com/conversions/listing",
+        "https://app.brevo.com/conversions/settings"
+      ],
+      "plan_gated": true,
+      "notes": "Analytics Studio dashboards and conversion tracking; both show upgrade prompts."
+    },
+    {
+      "id": "missions",
+      "name": "Missions",
+      "entry_url": "https://app.brevo.com/missions",
+      "subpages": [
+        "https://app.brevo.com/missions/upgrade"
+      ],
+      "plan_gated": true,
+      "notes": "Beta. Redirects to an upgrade page."
+    },
+    {
+      "id": "integrations",
+      "name": "Integrations (app store)",
+      "entry_url": "https://app.brevo.com/app-store",
+      "subpages": [],
+      "plan_gated": false,
+      "notes": "Browse integrations by category. Reached from the account menu."
+    },
+    {
+      "id": "account_settings",
+      "name": "Account and settings",
+      "entry_url": "https://app.brevo.com/settings/advanced",
+      "subpages": [
+        "https://app.brevo.com/profile/information",
+        "https://app.brevo.com/settings/localization",
+        "https://app.brevo.com/user/member",
+        "https://app.brevo.com/senders/list",
+        "https://app.brevo.com/settings/keys/smtp",
+        "https://app.brevo.com/settings/keys/api",
+        "https://app.brevo.com/aura-settings",
+        "https://app.brevo.com/security/two-factor-authentication",
+        "https://app.brevo.com/localization",
+        "https://app.brevo.com/compliance",
+        "https://app.brevo.com/global/utms",
+        "https://app.brevo.com/external-feeds/welcome",
+        "https://app.brevo.com/billing/account/plans/upgrade",
+        "https://app.brevo.com/global/carbon-footprint"
+      ],
+      "plan_gated": false,
+      "notes": "Profile, users, senders and domains, SMTP and API keys, AI settings, security, localization, deliverability, UTM parameters, data feeds (upgrade required), plan and carbon footprint. Sensitive: don't change security, users, keys or billing, and don't use 'Close your account'."
+    }
+  ]
+}

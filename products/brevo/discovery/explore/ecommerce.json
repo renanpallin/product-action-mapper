@@ -1,0 +1,72 @@
+{
+  "area": "ecommerce",
+  "flows": [
+    {
+      "action": "view e-commerce dashboard",
+      "status": "performed",
+      "ui_path": "Commerce > E-commerce",
+      "notes": "No store connected, so it shows the platform picker only."
+    },
+    {
+      "action": "view e-commerce settings",
+      "status": "performed",
+      "ui_path": "/ecommerce/settings",
+      "notes": "Empty state with a 'Connect my store' button. No settings or toggles until a store is connected."
+    },
+    {
+      "action": "start connecting an online store from e-commerce settings",
+      "status": "performed",
+      "ui_path": "E-commerce settings > Connect my store",
+      "notes": "Opens Plugins & Integrations in a new tab."
+    },
+    {
+      "action": "browse e-commerce plugins and integrations",
+      "status": "performed",
+      "ui_path": "/app-store/",
+      "notes": ""
+    },
+    {
+      "action": "search integrations for a store platform",
+      "status": "performed",
+      "ui_path": "Plugins & Integrations > Search",
+      "notes": "Searched for PrestaShop."
+    },
+    {
+      "action": "filter integrations by eCommerce category",
+      "status": "performed",
+      "ui_path": "Plugins & Integrations > Categories > eCommerce",
+      "notes": ""
+    },
+    {
+      "action": "list connected integrations",
+      "status": "performed",
+      "ui_path": "Plugins & Integrations > My Integrations",
+      "notes": "No integrations set up."
+    },
+    {
+      "action": "start installing a store plugin (Shopify)",
+      "status": "performed",
+      "ui_path": "E-commerce > Shopify > Install plugin",
+      "notes": "Opens the external Shopify App Store. The install was not completed and no store was connected."
+    },
+    {
+      "action": "view products list",
+      "status": "failed",
+      "ui_path": "/ecommerce/products",
+      "notes": "Page titled 'Product performance' shows only the connect-store screen. Needs a connected store."
+    },
+    {
+      "action": "view orders list",
+      "status": "failed",
+      "ui_path": "/ecommerce/orders (redirects to /ecommerce/internal/orders)",
+      "notes": "Shows only the connect-store screen. Needs a connected store."
+    }
+  ],
+  "not_explored": [
+    "Install plugin for WooCommerce, PrestaShop, Shopware 5 and 6, Magento, BigCommerce, nopCommerce and JTL-Shop: completing any of them needs a real external store",
+    "'View setup guide' links: external help articles with no business action",
+    "Product, order and customer search, detail, export, and dashboard settings: unavailable until a store is connected",
+    "Webhooks tab in Plugins & Integrations: outside the e-commerce area",
+    "Loyalty: separate area under Commerce"
+  ]
+}

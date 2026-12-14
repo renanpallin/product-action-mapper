@@ -1,0 +1,12 @@
+{
+  "name": "private attribute groups lifecycle: create, list, rename contact attribute group",
+  "steps": [
+    {"action": "crm.list_account_users", "save": {"accountId": "$[0]._id"}},
+    {"action": "crm.create_attribute_group", "params": {"objectconfigId": "attribute-group-view", "groupName": "zz-catalog-test-${run}", "accountId": "${accountId}", "description": "zz-catalog-test-${run} group", "attributes": []}, "save": {"groupId": "$.id"}},
+    {"action": "crm.list_attribute_groups", "params": {"objectconfigId": "attribute-group-view", "objectType": "contact"}},
+    {"action": "contacts.update_attribute_group", "params": {"groupId": "${groupId}", "groupName": "zz-catalog-test-${run}-renamed", "accountId": "${accountId}", "description": "zz-catalog-test-${run} group", "attributes": []}}
+  ],
+  "cleanup": [
+    {"action": "contacts.delete_attribute_group", "params": {"groupId": "${groupId}"}}
+  ]
+}

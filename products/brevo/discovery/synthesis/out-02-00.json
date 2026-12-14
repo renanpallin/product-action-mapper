@@ -1,0 +1,1825 @@
+{
+ "actions": [
+  {
+   "id": "settings.update_account_language",
+   "name": "Change account language and timezone",
+   "description": "Sets the language (locale) and timezone of the Brevo account interface. Use it when the user wants the app shown in another language.",
+   "domain": "settings",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://account-app.brevo.com/account/api/settings/localization",
+    "query": {},
+    "headers": {},
+    "body": {
+     "locale": "{{locale}}",
+     "timezone": "{{timezone}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "locale",
+     "timezone"
+    ],
+    "properties": {
+     "locale": {
+      "type": "string",
+      "description": "Interface locale, e.g. en_US or pt_BR (both observed)."
+     },
+     "timezone": {
+      "type": "string",
+      "description": "IANA timezone, e.g. America/Sao_Paulo."
+     }
+    }
+   },
+   "produces": {
+    "locale": "$.locale",
+    "timezone": "$.timezone"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "changes the account interface language"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: account_settings: change account language; account_settings: update account language preference. Called from /settings/localization; 2 samples (pt_BR, en_US), both 200."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT account-app.brevo.com/account/api/settings/localization"
+   }
+  },
+  {
+   "id": "settings.update_date_time_format",
+   "name": "Update general date and time settings",
+   "description": "Saves the account's advanced general settings, mainly the time format (12h/24h), date format, timezones and locale. Send the full set of settings because the page submits all of them together.",
+   "domain": "settings",
+   "auth": "session",
+   "request": {
+    "method": "PUT",
+    "url": "https://account-management-backend.brevo.com/api/settings",
+    "query": {},
+    "headers": {},
+    "body": {
+     "account_timezone": "{{account_timezone}}",
+     "organization_timezone": "{{organization_timezone}}",
+     "time_format": "{{time_format}}",
+     "date_format": "{{date_format}}",
+     "invoices_renewal": "{{invoices_renewal}}",
+     "disable_notification_email": "{{disable_notification_email}}",
+     "is_user_accessible": "{{is_user_accessible}}",
+     "sms_notification_enable": "{{sms_notification_enable}}",
+     "sms_limit": "{{sms_limit}}",
+     "account_locale": "{{account_locale}}",
+     "timezone": "{{timezone}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "time_format",
+     "date_format",
+     "account_timezone",
+     "organization_timezone",
+     "timezone",
+     "account_locale"
+    ],
+    "properties": {
+     "time_format": {
+      "type": "string",
+      "description": "Clock format.",
+      "enum": [
+       "12",
+       "24"
+      ]
+     },
+     "date_format": {
+      "type": "string",
+      "description": "Date format, e.g. dd-mm-yyyy (observed)."
+     },
+     "account_timezone": {
+      "type": "string",
+      "description": "Account timezone (IANA), e.g. America/Sao_Paulo."
+     },
+     "organization_timezone": {
+      "type": "string",
+      "description": "Organization timezone (IANA)."
+     },
+     "timezone": {
+      "type": "string",
+      "description": "Timezone (IANA)."
+     },
+     "account_locale": {
+      "type": "string",
+      "description": "Account locale, e.g. pt_BR."
+     },
+     "invoices_renewal": {
+      "type": "boolean",
+      "description": "Invoice renewal setting; observed false.",
+      "default": false
+     },
+     "disable_notification_email": {
+      "type": "boolean",
+      "description": "Disable notification emails; observed false.",
+      "default": false
+     },
+     "is_user_accessible": {
+      "type": "boolean",
+      "description": "Whether support/user access is allowed; observed true.",
+      "default": true
+     },
+     "sms_notification_enable": {
+      "type": "boolean",
+      "description": "SMS credit notification enabled; observed false.",
+      "default": false
+     },
+     "sms_limit": {
+      "type": "integer",
+      "description": "SMS credit threshold for notifications; observed 100.",
+      "default": 100
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "changes account-wide date/time display settings"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: account_settings: update general settings (date and time format). Called from /settings/advanced; 2 samples differing only in time_format (12 vs 24); other values were identical and are given as defaults. Request blocked during capture; response not observed. (recorder matched the 'invoice' pattern via the invoices_renewal field)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PUT account-management-backend.brevo.com/api/settings"
+   }
+  },
+  {
+   "id": "security.list_authorised_ips",
+   "name": "List authorised IP addresses",
+   "description": "Lists the IP addresses authorised to access the account, with authorisation method, date and network info. Pass type=undetected to see the undetected-IP tab instead.",
+   "domain": "security",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://ato-manager.brevo.com/ips/list",
+    "query": {
+     "limit": "20",
+     "offset": "{{offset}}",
+     "type": "{{type}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "offset": {
+      "type": "integer",
+      "description": "Paging offset; observed 0.",
+      "default": 0
+     },
+     "type": {
+      "type": "string",
+      "description": "Optional tab filter; observed value 'undetected'. Omit for the authorised list."
+     }
+    }
+   },
+   "produces": {
+    "ips": "$.ips",
+    "ipAddresses": "$.ips[*].ip_address",
+    "totalCount": "$.total_count"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: account_settings: view security settings. Called from /security/authorised_ips; 2 samples (limit=20, offset=0, one with type=undetected), both 200."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET ato-manager.brevo.com/ips/list"
+   }
+  },
+  {
+   "id": "automation.search_automation_logs",
+   "name": "Search automation logs",
+   "description": "Lists automation (workflow) event logs for a date range, optionally filtered by contact email, with the automations and steps involved. Use it to see what automations did to a contact.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://automation.brevo.com/default/getEventData",
+    "query": {},
+    "headers": {},
+    "body": {
+     "ch_start": "{{ch_start}}",
+     "count": "{{count}}",
+     "fromDate": "{{fromDate}}",
+     "toDate": "{{toDate}}",
+     "email": "{{email}}",
+     "editor": "old"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "fromDate",
+     "toDate"
+    ],
+    "properties": {
+     "fromDate": {
+      "type": "string",
+      "description": "Start date, format dd-mm-yyyy (observed 06-12-2026)."
+     },
+     "toDate": {
+      "type": "string",
+      "description": "End date, format dd-mm-yyyy (observed 13-12-2026)."
+     },
+     "email": {
+      "type": "string",
+      "description": "Optional contact email to filter on."
+     },
+     "ch_start": {
+      "type": "integer",
+      "description": "Paging cursor; observed 0.",
+      "default": 0
+     },
+     "count": {
+      "type": "integer",
+      "description": "Page size; observed 10.",
+      "default": 10
+     }
+    }
+   },
+   "produces": {
+    "logs": "$.event_logs_list",
+    "logCount": "$.event_logs_count",
+    "scenarios": "$.scenarios"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: view and filter automation logs. Called from /automation/logs/scenarios; 2 samples (one with an email filter), both 200. editor='old' was constant."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST automation.brevo.com/default/getEventData"
+   }
+  },
+  {
+   "id": "events.list_custom_event_sources",
+   "name": "List custom event sources",
+   "description": "Returns the custom-event category with the sources that sent custom events in a date range, as shown on the event logs page.",
+   "domain": "events",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://events-management-http.brevo.com/category/custom_events",
+    "query": {
+     "start_date": "{{start_date}}",
+     "end_date": "{{end_date}}",
+     "include_filters": "true"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "start_date",
+     "end_date"
+    ],
+    "properties": {
+     "start_date": {
+      "type": "string",
+      "description": "Start date, YYYY-MM-DD (observed 2026-10-15)."
+     },
+     "end_date": {
+      "type": "string",
+      "description": "End date, YYYY-MM-DD (observed 2026-12-13)."
+     }
+    }
+   },
+   "produces": {
+    "sources": "$.data.sources"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: view event logs. Called from /event-logs; 1 sample, 200, sources list was empty."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET events-management-http.brevo.com/category/custom_events"
+   }
+  },
+  {
+   "id": "settings.set_utm_tracking",
+   "name": "Turn UTM tracking on or off",
+   "description": "Enables or disables automatic UTM parameters on links in campaigns and automations.",
+   "domain": "settings",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://marketing-common-api.brevo.com/settings/utm-settings",
+    "query": {},
+    "headers": {},
+    "body": {
+     "utmTrackingEnabled": "{{utmTrackingEnabled}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "utmTrackingEnabled"
+    ],
+    "properties": {
+     "utmTrackingEnabled": {
+      "type": "boolean",
+      "description": "true to enable UTM tracking, false to disable it."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "changes UTM tagging of links in future sends"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: account_settings: turn UTM tracking off; account_settings: view UTM parameter settings. Called from /global/utms; 2 samples (true, false), both 204."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH marketing-common-api.brevo.com/settings/utm-settings"
+   }
+  },
+  {
+   "id": "settings.update_utm_parameter",
+   "name": "Edit a UTM parameter",
+   "description": "Edits the values of one UTM parameter (for example utm_content) used for campaigns, workflows and templates, and whether it is enabled.",
+   "domain": "settings",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://marketing-common-api.brevo.com/settings/utm-settings",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{name}}",
+     "campaignValue": "{{campaignValue}}",
+     "workflowValue": "{{workflowValue}}",
+     "templateValue": "{{templateValue}}",
+     "enabled": "{{enabled}}",
+     "operation": "edit"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "name",
+     "campaignValue",
+     "enabled"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "UTM parameter name, e.g. utm_content (observed)."
+     },
+     "campaignValue": {
+      "type": "string",
+      "description": "Value used for campaigns; observed 'brevo'."
+     },
+     "workflowValue": {
+      "type": "string",
+      "description": "Value used for workflows; observed empty.",
+      "default": ""
+     },
+     "templateValue": {
+      "type": "string",
+      "description": "Value used for templates; observed empty.",
+      "default": ""
+     },
+     "enabled": {
+      "type": "boolean",
+      "description": "Whether the parameter is enabled; observed false."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "changes UTM values appended to links"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: account_settings: update UTM parameter values. Called from /global/utms; 1 sample, 200. operation='edit' kept literal."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST marketing-common-api.brevo.com/settings/utm-settings"
+   }
+  },
+  {
+   "id": "account.update_profile",
+   "name": "Update my profile",
+   "description": "Updates the user's profile and organization details: name, phone, email, newsletter opt-in and company address.",
+   "domain": "account",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://onboarding-backend-api.brevo.com/profile/update",
+    "query": {},
+    "headers": {},
+    "body": {
+     "givenName": "{{givenName}}",
+     "familyName": "{{familyName}}",
+     "phoneNumber": "{{phoneNumber}}",
+     "email": "{{email}}",
+     "askedForNewsletter": "{{askedForNewsletter}}",
+     "communicationOptions": {
+      "sms": "{{smsOptIn}}"
+     },
+     "eHawkTalon": "{{eHawkTalon}}",
+     "organizationData": {
+      "organizationName": "{{organizationName}}",
+      "websiteUrl": "{{websiteUrl}}",
+      "streetAddress": "{{streetAddress}}",
+      "postalCode": "{{postalCode}}",
+      "locality": "{{locality}}",
+      "countryCode": "{{countryCode}}",
+      "countryId": "{{countryId}}",
+      "stateCode": "{{stateCode}}"
+     }
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "givenName",
+     "familyName",
+     "email",
+     "organizationName",
+     "countryCode",
+     "countryId"
+    ],
+    "properties": {
+     "givenName": {
+      "type": "string",
+      "description": "First name."
+     },
+     "familyName": {
+      "type": "string",
+      "description": "Last name."
+     },
+     "phoneNumber": {
+      "type": "string",
+      "description": "Phone number."
+     },
+     "email": {
+      "type": "string",
+      "description": "Login/contact email; changing it may trigger email-change verification."
+     },
+     "askedForNewsletter": {
+      "type": "boolean",
+      "description": "Newsletter opt-in; observed true."
+     },
+     "smsOptIn": {
+      "type": "boolean",
+      "description": "SMS communication opt-in; observed false."
+     },
+     "eHawkTalon": {
+      "type": "string",
+      "description": "Optional browser anti-fraud fingerprint string the web app generates; omit if unavailable."
+     },
+     "organizationName": {
+      "type": "string",
+      "description": "Company name."
+     },
+     "websiteUrl": {
+      "type": "string",
+      "description": "Company website; observed empty.",
+      "default": ""
+     },
+     "streetAddress": {
+      "type": "string",
+      "description": "Street address."
+     },
+     "postalCode": {
+      "type": "string",
+      "description": "Postal code."
+     },
+     "locality": {
+      "type": "string",
+      "description": "City."
+     },
+     "countryCode": {
+      "type": "string",
+      "description": "ISO country code, e.g. BR."
+     },
+     "countryId": {
+      "type": "integer",
+      "description": "Brevo country id, e.g. 33 for BR."
+     },
+     "stateCode": {
+      "type": "string",
+      "description": "State code, e.g. AL."
+     }
+    }
+   },
+   "produces": {
+    "isEmailChanged": "$.isEmailChanged",
+    "success": "$.success"
+   },
+   "consumes": {
+    "email": "account.get_profile_information.email"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "changes the user's profile and organization details"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: account_settings: update my profile (name and phone). Called from /profile/information; 1 sample, 200. PII values were scrubbed in the capture; eHawkTalon is a client-generated device fingerprint made optional."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST onboarding-backend-api.brevo.com/profile/update"
+   }
+  },
+  {
+   "id": "settings.configure_ai_marketing_agent",
+   "name": "Turn the AI marketing agent on or off",
+   "description": "Enables or disables Brevo's AI marketing agent in the AI (Aura) settings.",
+   "domain": "settings",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://onboarding-backend-api.brevo.com/settings/ai/configure/agents",
+    "query": {},
+    "headers": {},
+    "body": {
+     "nova_ai": true,
+     "agents": {
+      "marketing": "{{marketingAgentEnabled}}"
+     }
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "marketingAgentEnabled"
+    ],
+    "properties": {
+     "marketingAgentEnabled": {
+      "type": "boolean",
+      "description": "true to enable the AI marketing agent, false to disable it."
+     }
+    }
+   },
+   "produces": {
+    "success": "$.success"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: account_settings: turn AI marketing agent off and on. Called from /aura-settings; 2 samples (false, true), both 200. nova_ai=true was constant."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST onboarding-backend-api.brevo.com/settings/ai/configure/agents"
+   }
+  },
+  {
+   "id": "domains.add_sending_domain",
+   "name": "Add a sending domain",
+   "description": "Adds a new domain to the account for sending emails; it then needs DNS authentication.",
+   "domain": "domains",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://sdm-backend.brevo.com/api/domain/add",
+    "query": {},
+    "headers": {},
+    "body": {
+     "name": "{{domainName}}",
+     "utm_source": "",
+     "provider": null
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "domainName"
+    ],
+    "properties": {
+     "domainName": {
+      "type": "string",
+      "description": "Domain name to add, e.g. example.com."
+     }
+    }
+   },
+   "produces": {
+    "domainId": "$.id",
+    "domainName": "$.domain_name",
+    "authenticated": "$.authenticated"
+   },
+   "consumes": {},
+   "same_as": "domains.create_domain",
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "creates a sending domain"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: account_settings: add sending domain. Called from /senders/domain/add; 1 sample, 200, returned id/domain_name/authenticated/verified."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST sdm-backend.brevo.com/api/domain/add"
+   }
+  },
+  {
+   "id": "domains.get_domain_dns_records",
+   "name": "Get DNS records for a domain",
+   "description": "Returns the DNS records (DKIM, SPF, DMARC, brevo-code and others) to configure so a sending domain can be authenticated.",
+   "domain": "domains",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://sdm-backend.brevo.com/api/domain/config/{{domainName}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "domainName"
+    ],
+    "properties": {
+     "domainName": {
+      "type": "string",
+      "description": "Domain name (not the id), e.g. example.com."
+     }
+    }
+   },
+   "produces": {
+    "dkim": "$.dkim",
+    "dmarc": "$.dmarc",
+    "brevoCode": "$.dns"
+   },
+   "consumes": {
+    "domainName": "domains.add_sending_domain.domainName"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: account_settings: search sending domains. Called from /senders/domain/config; 1 sample, 200. Captured path held the literal domain name zz-catalog-test-domain.example.com, templated here as {{domainName}}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET sdm-backend.brevo.com/api/domain/config/zz-catalog-test-domain.example.com"
+   }
+  },
+  {
+   "id": "domains.get_dns_provider_instructions",
+   "name": "Get DNS setup instructions for a provider",
+   "description": "Returns the DNS records to add for a domain formatted for a given DNS provider, with a help article link.",
+   "domain": "domains",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://sdm-backend.brevo.com/api/domain/get-dns-config/{{provider}}",
+    "query": {
+     "domain": "{{domainName}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "domainName"
+    ],
+    "properties": {
+     "provider": {
+      "type": "string",
+      "description": "DNS provider name; only 'Other' was observed.",
+      "default": "Other"
+     },
+     "domainName": {
+      "type": "string",
+      "description": "Domain name, e.g. example.com."
+     }
+    }
+   },
+   "produces": {
+    "configurations": "$.configurations",
+    "helpArticle": "$.help_article"
+   },
+   "consumes": {
+    "domainName": "domains.add_sending_domain.domainName"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: account_settings: search sending domains. Called from /senders/domain/config; 1 sample (provider Other), 200. Captured path had literal 'Other', templated as {{provider}}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET sdm-backend.brevo.com/api/domain/get-dns-config/Other"
+   }
+  },
+  {
+   "id": "domains.search_sending_domains",
+   "name": "Search sending domains",
+   "description": "Lists the account's sending domains with authentication and verification status, optionally filtered by a search text.",
+   "domain": "domains",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://sdm-backend.brevo.com/api/domain/list",
+    "query": {
+     "limit": "{{limit}}",
+     "page": "{{page}}",
+     "query": "{{query}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": "Page size; observed 10.",
+      "default": 10
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page number; observed 1.",
+      "default": 1
+     },
+     "query": {
+      "type": "string",
+      "description": "Optional search text on the domain name."
+     }
+    }
+   },
+   "produces": {
+    "domains": "$.domains",
+    "domainId": "$.domains[*].id",
+    "domainName": "$.domains[*].domain_name",
+    "totalPages": "$.total_pages"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: account_settings: add sending domain; account_settings: delete sending domain; account_settings: search sending domains. Called from /senders/domain/list; 4 samples (limit=10, page=1, one with query=zz-catalog), all 200. Same shape as domains.list_sender_domains but on a different host (sdm-backend)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET sdm-backend.brevo.com/api/domain/list"
+   }
+  },
+  {
+   "id": "domains.delete_sending_domain",
+   "name": "Delete a sending domain",
+   "description": "Removes a sending domain from the account by its id.",
+   "domain": "domains",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://sdm-backend.brevo.com/api/domain/{{domainId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "domainId"
+    ],
+    "properties": {
+     "domainId": {
+      "type": "string",
+      "description": "Domain id (24-char hex) from the domain list or add response."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "domainId": "domains.search_sending_domains.domainId"
+   },
+   "same_as": null,
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "deletes the sending domain"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: account_settings: delete sending domain. Called from /senders/domain/list; 2 attempts. Request blocked during capture; response not observed."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE sdm-backend.brevo.com/api/domain/{{domainId}}"
+   }
+  },
+  {
+   "id": "domains.check_domain_authentication",
+   "name": "Check domain DNS records",
+   "description": "Checks which DNS records of a sending domain are correctly set (DKIM, DMARC, brevo-code and others) and reports DMARC compliance.",
+   "domain": "domains",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://sdm-backend.brevo.com/api/domain/{{domainId}}/validate-record/all",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "domainId"
+    ],
+    "properties": {
+     "domainId": {
+      "type": "string",
+      "description": "Domain id (24-char hex)."
+     }
+    }
+   },
+   "produces": {
+    "dkim": "$.dkim",
+    "dmarc": "$.dmarc",
+    "brevoCode": "$.dns",
+    "dmarcCompliance": "$.dmarc_compliance"
+   },
+   "consumes": {
+    "domainId": "domains.add_sending_domain.domainId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: account_settings: search sending domains. Called from /senders/domain/config; 1 sample, 200, booleans per record."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET sdm-backend.brevo.com/api/domain/{{domainId}}/validate-record/all"
+   }
+  },
+  {
+   "id": "senders.validate_new_sender",
+   "name": "Validate a new email sender",
+   "description": "Checks a sender name and email (and optional dedicated IPs) while creating a new email sender.",
+   "domain": "senders",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://sdm-backend.brevo.com/api/sender/validate",
+    "query": {},
+    "headers": {},
+    "body": {
+     "from_name": "{{fromName}}",
+     "from_email": "{{fromEmail}}",
+     "ips": "{{ips}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "fromName",
+     "fromEmail"
+    ],
+    "properties": {
+     "fromName": {
+      "type": "string",
+      "description": "Sender display name."
+     },
+     "fromEmail": {
+      "type": "string",
+      "description": "Sender email address."
+     },
+     "ips": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Dedicated IPs to attach; observed empty.",
+      "default": []
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": true,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: account_settings: create email sender. Called from /senders/add; 2 attempts. Request blocked during capture; response not observed. Whether this only validates or also creates the sender is not known."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST sdm-backend.brevo.com/api/sender/validate"
+   }
+  },
+  {
+   "id": "account.search_user_activity_logs",
+   "name": "Search user activity logs",
+   "description": "Lists security and account activity events (logins, API key changes, 2FA, invitations and similar) for a date range, as shown on the user activity logs page.",
+   "domain": "account",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://user-activity.brevo.com/api/logs",
+    "query": {},
+    "headers": {},
+    "body": {
+     "actions": [
+      {
+       "name": "change-email",
+       "metadata": [
+        "email",
+        "new_login_email",
+        "email_after_revert",
+        "status"
+       ]
+      },
+      {
+       "name": "forgot_password",
+       "metadata": [
+        "email",
+        "new_login_email",
+        "email_after_revert",
+        "status"
+       ]
+      },
+      {
+       "name": "auth-ip-add-new-ip",
+       "metadata": [
+        "ip_addresses",
+        "count",
+        "transitioned_to_active",
+        "ip_list"
+       ]
+      },
+      {
+       "name": "auth-ip-revoke-ip",
+       "metadata": [
+        "ip_addresses",
+        "count",
+        "ip_list"
+       ]
+      },
+      {
+       "name": "auth-ip-export-ips",
+       "metadata": [
+        "count"
+       ]
+      },
+      {
+       "name": "auth-ip-update-feature-toggles",
+       "metadata": [
+        "enable-ato-smart-detection",
+        "enable-smtp-smart-detection",
+        "enable-master-auth-ip-sharing",
+        "ato-smart-detection-enforced",
+        "ato-smtp-smart-detection-enforced",
+        "ip_automatic_authorisation"
+       ]
+      },
+      {
+       "name": "2fa-phone-number-enable",
+       "metadata": []
+      },
+      {
+       "name": "2fa-authenticator-app-enable",
+       "metadata": []
+      },
+      {
+       "name": "2fa-disable-setup",
+       "metadata": []
+      },
+      {
+       "name": "2fa-reset-backup-codes",
+       "metadata": []
+      },
+      {
+       "name": "2fa-update-setup",
+       "metadata": [
+        "action_performed"
+       ]
+      },
+      {
+       "name": "create_apiv3_key",
+       "metadata": [
+        "key",
+        "key_name"
+       ]
+      },
+      {
+       "name": "delete_apiv3_key",
+       "metadata": [
+        "key",
+        "key_name"
+       ]
+      },
+      {
+       "name": "update-api-key",
+       "metadata": [
+        "key",
+        "is_mcp",
+        "status",
+        "reason",
+        "message"
+       ]
+      },
+      {
+       "name": "create_smtp_key",
+       "metadata": [
+        "key",
+        "key_name"
+       ]
+      },
+      {
+       "name": "delete_smtp_key",
+       "metadata": [
+        "key",
+        "key_name"
+       ]
+      },
+      {
+       "name": "activate_smtp_key",
+       "metadata": [
+        "key"
+       ]
+      },
+      {
+       "name": "deactivate-smtp-key",
+       "metadata": [
+        "key"
+       ]
+      },
+      {
+       "name": "regenerate-smtp-credentials",
+       "metadata": []
+      },
+      {
+       "name": "login-success",
+       "metadata": [
+        "method",
+        "device_type",
+        "new_device",
+        "2fa_method",
+        "visitor_id",
+        "ato"
+       ]
+      },
+      {
+       "name": "login-failure",
+       "metadata": [
+        "method",
+        "failure_reason"
+       ]
+      },
+      {
+       "name": "enable_last_detected_location",
+       "metadata": [
+        "setting_key",
+        "previous_value",
+        "new_value",
+        "source"
+       ]
+      },
+      {
+       "name": "disable_last_detected_location",
+       "metadata": [
+        "setting_key",
+        "previous_value",
+        "new_value",
+        "source"
+       ]
+      },
+      {
+       "name": "invite-member",
+       "metadata": [
+        "invitee_emails",
+        "source",
+        "client_type"
+       ]
+      },
+      {
+       "name": "resend-invite",
+       "metadata": [
+        "invitee_emails",
+        "source",
+        "client_type"
+       ]
+      },
+      {
+       "name": "cancel-invite",
+       "metadata": [
+        "invitee_emails",
+        "source",
+        "client_type"
+       ]
+      }
+     ],
+     "filter": {
+      "startDate": "{{startDate}}",
+      "endDate": "{{endDate}}"
+     },
+     "limit": "{{limit}}",
+     "offset": "{{offset}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "startDate",
+     "endDate"
+    ],
+    "properties": {
+     "startDate": {
+      "type": "string",
+      "description": "Start timestamp, ISO 8601 (observed 2026-11-13T03:00:00.000Z)."
+     },
+     "endDate": {
+      "type": "string",
+      "description": "End timestamp, ISO 8601 (observed 2026-12-14T02:59:59.999Z)."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size; observed 20.",
+      "default": 20
+     },
+     "offset": {
+      "type": "integer",
+      "description": "Paging offset; observed 0.",
+      "default": 0
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: account_settings: list and search users. Called from /user/activity-logs; 2 attempts with identical bodies. The actions list (event names and metadata keys) is the web app's constant filter, kept literal. Request blocked during capture; response not observed. (recorder matched the 'send' pattern)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST user-activity.brevo.com/api/logs"
+   }
+  },
+  {
+   "id": "automation.list_condition_events",
+   "name": "List events available to automations",
+   "description": "Lists the event sources, events and objects that can be used in automation entry, exit and reset conditions.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://workflow-apis.brevo.com/v1/events/unified",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "events": "$.data"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: view automation settings. Called from /automation/settings/1; 1 sample, 200."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET workflow-apis.brevo.com/v1/events/unified"
+   }
+  },
+  {
+   "id": "automation.get_active_contacts_log",
+   "name": "View contacts currently in automations",
+   "description": "Returns the number (and list) of contacts active in automations for a date range, from the automation logs page.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://workflow-apis.brevo.com/v1/log/activecontacts",
+    "query": {
+     "limit": "{{limit}}",
+     "offset": "{{offset}}",
+     "from_date": "{{from_date}}",
+     "to_date": "{{to_date}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "from_date",
+     "to_date"
+    ],
+    "properties": {
+     "from_date": {
+      "type": "string",
+      "description": "Start timestamp, ISO 8601 (observed 2026-12-06T00:00:00.000Z)."
+     },
+     "to_date": {
+      "type": "string",
+      "description": "End timestamp, ISO 8601 (observed 2026-12-13T23:59:59.000Z)."
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size; observed 10.",
+      "default": 10
+     },
+     "offset": {
+      "type": "integer",
+      "description": "Paging offset; observed 0.",
+      "default": 0
+     }
+    }
+   },
+   "produces": {
+    "activeContactCount": "$.active_contact_count",
+    "activeContacts": "$.active_contact_list"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: view and filter automation logs. Called from /automation/logs/activecontacts; 1 sample, 200."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET workflow-apis.brevo.com/v1/log/activecontacts"
+   }
+  },
+  {
+   "id": "automation.get_workflow_channel_performance",
+   "name": "Get automation report by channel",
+   "description": "Returns per-channel performance of an automation (sent, delivered, opens, clicks, unsubscribes, bounces) for a date range.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://workflow-apis.brevo.com/v1/reporting/channel-performance",
+    "query": {
+     "workflowId": "{{workflowId}}",
+     "from": "{{from}}",
+     "to": "{{to}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId",
+     "from",
+     "to"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "Automation (workflow) id."
+     },
+     "from": {
+      "type": "string",
+      "description": "Start timestamp, ISO 8601."
+     },
+     "to": {
+      "type": "string",
+      "description": "End timestamp, ISO 8601."
+     }
+    }
+   },
+   "produces": {
+    "channels": "$.channels"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: view full automation report. Called from /automation/report/workflow-report/1; 1 sample (workflowId=1, 30-day range), 200."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET workflow-apis.brevo.com/v1/reporting/channel-performance"
+   }
+  },
+  {
+   "id": "automation.update_workflow_entry_settings",
+   "name": "Update automation entry and exit settings",
+   "description": "Saves an automation's audience settings: whether contacts can re-enter, and its exit and reset conditions.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/audience-management",
+    "query": {},
+    "headers": {},
+    "body": {
+     "workflow_id": "{{workflowId}}",
+     "exit_conditions": "{{exitConditions}}",
+     "reset_conditions": "{{resetConditions}}",
+     "multiple_entry": "{{multipleEntry}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId",
+     "multipleEntry"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "Automation (workflow) id."
+     },
+     "exitConditions": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "Exit conditions; only an empty list was observed.",
+      "default": []
+     },
+     "resetConditions": {
+      "type": "array",
+      "items": {
+       "type": "object"
+      },
+      "description": "Reset conditions; only an empty list was observed.",
+      "default": []
+     },
+     "multipleEntry": {
+      "type": "boolean",
+      "description": "Allow contacts to enter the automation more than once."
+     }
+    }
+   },
+   "produces": {
+    "status": "$.status"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [
+    "changes who can enter or leave the automation"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: enable contact re-entry and save automation settings. Called from /automation/settings/1; 1 sample, 200."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST workflow-apis.brevo.com/v1/workflow/audience-management"
+   }
+  },
+  {
+   "id": "automation.duplicate_workflow",
+   "name": "Duplicate an automation",
+   "description": "Creates a copy of an existing automation and returns the new automation id.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/cloneScenario",
+    "query": {},
+    "headers": {},
+    "body": {
+     "id": "{{workflowId}}",
+     "new_editor": true
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "Id of the automation to copy."
+     }
+    }
+   },
+   "produces": {
+    "newWorkflowId": "$.workflow_id"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "creates a new automation"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: duplicate automation. Called from /automation/automations; 1 sample, 200. new_editor=true kept literal."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST workflow-apis.brevo.com/v1/workflow/cloneScenario"
+   }
+  },
+  {
+   "id": "automation.create_blank_workflow",
+   "name": "Create an automation from scratch",
+   "description": "Creates a new, empty automation in the editor and returns its id.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/createcustom",
+    "query": {},
+    "headers": {},
+    "body": {
+     "workflow_name": "{{name}}",
+     "workflow_desc": "{{description}}",
+     "multiple_trigger": false,
+     "is_default": true
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Automation name; the app used 'Automation'.",
+      "default": "Automation"
+     },
+     "description": {
+      "type": "string",
+      "description": "Automation description; observed empty.",
+      "default": ""
+     }
+    }
+   },
+   "produces": {
+    "workflowId": "$.workflow_id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "creates a new automation"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: create automation from scratch. Called from /automation/workflow-templates; 1 sample, 200. multiple_trigger=false and is_default=true kept literal."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST workflow-apis.brevo.com/v1/workflow/createcustom"
+   }
+  },
+  {
+   "id": "automation.list_workflow_steps",
+   "name": "List the steps of an automation",
+   "description": "Returns the steps of an automation (name, type, next/previous links), used to filter its report.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/getAllSteps",
+    "query": {
+     "workflow": "{{workflowId}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "workflowId"
+    ],
+    "properties": {
+     "workflowId": {
+      "type": "integer",
+      "description": "Automation (workflow) id."
+     }
+    }
+   },
+   "produces": {
+    "steps": "$.steps",
+    "stepIds": "$.steps[*].id"
+   },
+   "consumes": {
+    "workflowId": "automation.list_automation_workflows.workflowId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: view full automation report. Called from /automation/report/workflow-report/1; 1 sample (workflow=1), 200."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET workflow-apis.brevo.com/v1/workflow/getAllSteps"
+   }
+  },
+  {
+   "id": "automation.list_automation_messages",
+   "name": "List automation messages",
+   "description": "Lists the messages (emails, SMS and other steps that send content) used across automations, with search, status and automation filters.",
+   "domain": "automation",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://workflow-apis.brevo.com/v1/workflow/listing/messages",
+    "query": {},
+    "headers": {},
+    "body": {
+     "status": "{{status}}",
+     "searchBy": "{{searchBy}}",
+     "sortBy": -1,
+     "workflow_ids": "{{workflowIds}}",
+     "offset": "{{offset}}",
+     "limit": "{{limit}}",
+     "includeWorkflowDetails": true
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "status": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "Status filter; observed empty (all).",
+      "default": []
+     },
+     "searchBy": {
+      "type": "string",
+      "description": "Search text; observed empty.",
+      "default": ""
+     },
+     "workflowIds": {
+      "type": "array",
+      "items": {
+       "type": "integer"
+      },
+      "description": "Limit to these automation ids; observed empty (all).",
+      "default": []
+     },
+     "offset": {
+      "type": "integer",
+      "description": "Paging offset; observed 0.",
+      "default": 0
+     },
+     "limit": {
+      "type": "integer",
+      "description": "Page size; observed 15.",
+      "default": 15
+     }
+    }
+   },
+   "produces": {
+    "totalCount": "$.total_messages_count"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210855Z-parallel-w4.jsonl"
+    ],
+    "note": "FLOW: automations: view automation messages list. Called from /automation/messages; 1 sample, 200 (only total_messages_count seen in the response). sortBy=-1 and includeWorkflowDetails=true kept literal."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST workflow-apis.brevo.com/v1/workflow/listing/messages"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "endpoint": "GET automation.brevo.com/scenarios/getAllSteps",
+   "reason": "filter options (automations and steps, old editor) auto-loaded by the automation logs pages; per-automation steps are covered by automation.list_workflow_steps"
+  },
+  {
+   "endpoint": "POST automation.brevo.com/web/activate",
+   "reason": "app activation call fired automatically when the automation onboarding page opens, no user input"
+  },
+  {
+   "endpoint": "POST sdm-backend.brevo.com/api/entri/check-domain",
+   "reason": "auto-run detection of the domain's DNS provider for the third-party Entri setup widget; carries a short-lived Entri token"
+  },
+  {
+   "endpoint": "GET sdm-backend.brevo.com/api/entri/get-token",
+   "reason": "fetches a token for the third-party Entri DNS widget; credential plumbing, not a user action"
+  },
+  {
+   "endpoint": "GET sdm-backend.brevo.com/api/ip/list/available",
+   "reason": "dropdown options (dedicated IPs) auto-loaded by the add-domain form; returned empty"
+  },
+  {
+   "endpoint": "GET user-activity.brevo.com/api/org-members",
+   "reason": "user filter options auto-loaded by the activity logs page; team listing already covered by user.list_team_members"
+  },
+  {
+   "endpoint": "GET workflow-apis.brevo.com/v1/settings/get-attributes",
+   "reason": "contact attribute picker data auto-loaded by the automation editor; attributes covered by contacts.list_contact_attributes"
+  },
+  {
+   "endpoint": "GET workflow-apis.brevo.com/v1/workflow/actiondata/{{actiondataId}}/{{actiondataId_2}}",
+   "reason": "step form definition auto-loaded by the automation editor when a step is added (ids 2/0, 8/0); editor internals, not a user action on its own"
+  },
+  {
+   "endpoint": "GET workflow-apis.brevo.com/v1/workflow/listing/filter",
+   "reason": "automation filter dropdown auto-loaded by the automation messages page; automations listed by automation.list_automation_workflows"
+  },
+  {
+   "endpoint": "POST workflow-apis.brevo.com/v1/workflow/sendEvent",
+   "reason": "product analytics tracking events (e.g. 'workflow created'), not a user action"
+  }
+ ]
+}

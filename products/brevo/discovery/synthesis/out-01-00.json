@@ -1,0 +1,1467 @@
+{
+ "actions": [
+  {
+   "id": "assistant.ask_ai_assistant",
+   "name": "Ask the AI assistant a question",
+   "description": "Sends a question to Brevo's in-app AI assistant (for example about campaign performance) within a conversation thread; the answer comes back as a streamed text response.",
+   "domain": "assistant",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://agent-insight.brevo.com/api/agent/chat",
+    "query": {},
+    "headers": {},
+    "body": {
+     "threadId": "{{threadId}}",
+     "runId": "{{runId}}",
+     "tools": [],
+     "context": [],
+     "forwardedProps": {},
+     "state": {},
+     "messages": [
+      {
+       "id": "{{messageId}}",
+       "role": "user",
+       "content": "{{question}}"
+      }
+     ]
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "threadId",
+     "runId",
+     "messageId",
+     "question"
+    ],
+    "properties": {
+     "threadId": {
+      "type": "string",
+      "description": "Client-generated conversation thread id (observed format thread_<random>); reuse it to continue a conversation."
+     },
+     "runId": {
+      "type": "string",
+      "description": "Client-generated id for this run (observed format run_<random>)."
+     },
+     "messageId": {
+      "type": "string",
+      "description": "Client-generated id for the user message (observed format msg_<random>)."
+     },
+     "question": {
+      "type": "string",
+      "description": "The question to ask, in natural language."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "adds the message to an AI assistant conversation"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210846Z-parallel-w1.jsonl"
+    ],
+    "note": "FLOW: home: delete an AI assistant conversation. Called from /. Single sample; the preceding FLOW line names a delete-conversation flow, but the body carries a user question, so the endpoint is modelled as asking. Response is a text stream."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST agent-insight.brevo.com/api/agent/chat"
+   }
+  },
+  {
+   "id": "integrations.list_installed_integrations",
+   "name": "List installed integrations",
+   "description": "Lists the integrations (apps) connected to the account, with their active status and activation date. Use it to see what is connected or to find an integration to inspect or remove.",
+   "domain": "integrations",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://app-store-backend.brevo.com/apps/installed",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "installedIds": "$.data[*].brevoIntegrationID",
+    "totalCount": "$.pagination.total"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: ecommerce: list connected integrations; integrations: delete integration; integrations: list my installed integrations; integrations: view integration sync details. Called from /app-store/manage-integrations. Traces show the brevoIntegrationID value (717338) is the id used in /apps/installed/{installedId}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET app-store-backend.brevo.com/apps/installed"
+   }
+  },
+  {
+   "id": "integrations.uninstall_integration",
+   "name": "Remove an installed integration",
+   "description": "Disconnects and removes an installed integration from the account.",
+   "domain": "integrations",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://app-store-backend.brevo.com/apps/installed/{{installedId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "installedId"
+    ],
+    "properties": {
+     "installedId": {
+      "type": "string",
+      "description": "Installed integration id (brevoIntegrationID)."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "installedId": "integrations.list_installed_integrations.installedIds"
+   },
+   "same_as": null,
+   "destructive": true,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "integration stops syncing data"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: integrations: view integration sync details. Called from /app-store/manage-integrations. Request blocked during capture (DELETE method); response not observed."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE app-store-backend.brevo.com/apps/installed/{{installedId}}"
+   }
+  },
+  {
+   "id": "integrations.get_installed_integration",
+   "name": "View installed integration sync details",
+   "description": "Returns one installed integration's status, sync setting, settings link, install date and sync history.",
+   "domain": "integrations",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://app-store-backend.brevo.com/apps/installed/{{installedId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "installedId"
+    ],
+    "properties": {
+     "installedId": {
+      "type": "string",
+      "description": "Installed integration id (brevoIntegrationID)."
+     }
+    }
+   },
+   "produces": {
+    "status": "$.status",
+    "syncEnabled": "$.sync_enable",
+    "syncHistory": "$.sync_history"
+   },
+   "consumes": {
+    "installedId": "integrations.list_installed_integrations.installedIds"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: integrations: view integration sync details. Called from /app-store/manage-integrations."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET app-store-backend.brevo.com/apps/installed/{{installedId}}"
+   }
+  },
+  {
+   "id": "integrations.get_app_details",
+   "name": "View app store app details",
+   "description": "Returns the app store page for one app: description, author, features, limitations, setup action and whether a plan upgrade is required.",
+   "domain": "integrations",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://app-store-backend.brevo.com/apps/{{appId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "appId"
+    ],
+    "properties": {
+     "appId": {
+      "type": "string",
+      "description": "App store app id."
+     }
+    }
+   },
+   "produces": {
+    "appName": "$.appName",
+    "planUpgradeRequired": "$.planUpgradeRequired",
+    "setupLink": "$.setupAction.redirectLink"
+   },
+   "consumes": {
+    "appId": "integrations.search_app_store.appIds"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: integrations: view integration details. Called from /app-store/app-info."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET app-store-backend.brevo.com/apps/{{appId}}"
+   }
+  },
+  {
+   "id": "sms_campaigns.list_verified_sms_sender_ids",
+   "name": "List verified SMS sender IDs",
+   "description": "Lists the account's verified SMS sender IDs, which can be used as the sender of an SMS campaign.",
+   "domain": "sms_campaigns",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://compliance-centre.brevo.com/sms/verified-sender-ids",
+    "query": {
+     "page_number": "{{pageNumber}}",
+     "paging_limit": "{{pagingLimit}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "pageNumber",
+     "pagingLimit"
+    ],
+    "properties": {
+     "pageNumber": {
+      "type": "string",
+      "description": "Page number, starting at 1.",
+      "default": "1"
+     },
+     "pagingLimit": {
+      "type": "string",
+      "description": "Page size.",
+      "default": "15"
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210846Z-parallel-w1.jsonl",
+     "products/brevo/discovery/traces/20261213T210858Z-parallel-w5.jsonl"
+    ],
+    "note": "FLOW: campaigns: create SMS campaign; home: create a draft email campaign from the home shortcut. Called from /sms-campaign/edit/11, /sms-campaign/edit/9. Both observed responses were an empty object, so no outputs are mapped."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET compliance-centre.brevo.com/sms/verified-sender-ids"
+   }
+  },
+  {
+   "id": "contacts.list_consent_groups",
+   "name": "List consent groups",
+   "description": "Lists the consent groups defined in the account (used when building signup and profile update forms), with paging totals.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://contact-service-api.brevo.com/v1/consent-groups",
+    "query": {
+     "signupmode": "{{signupMode}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "signupMode": {
+      "type": "string",
+      "description": "Signup mode filter; only 'automatic' was observed.",
+      "default": "automatic"
+     }
+    }
+   },
+   "produces": {
+    "consentGroups": "$.consentGroups",
+    "totalCount": "$.total"
+   },
+   "consumes": {},
+   "same_as": "consent_groups.get_consent_groups",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210904Z-parallel-w7.jsonl"
+    ],
+    "note": "FLOW: forms: open profile update form in editor; forms: rename profile update form. Called from /contact/forms/update/edit/6b1f0a288ebd931e7604739e."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET contact-service-api.brevo.com/v1/consent-groups"
+   }
+  },
+  {
+   "id": "content.generate_image_with_ai",
+   "name": "Generate an image with AI",
+   "description": "Generates a new image from a text prompt and saves it to the media library, optionally inside a folder.",
+   "domain": "content",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://content-library-api.brevo.com/content-library-v2/ai/generate-image",
+    "query": {},
+    "headers": {},
+    "body": {
+     "prompt": "{{prompt}}",
+     "aspectRatio": "{{aspectRatio}}",
+     "style": "{{style}}",
+     "resizeForEmail": true,
+     "folderId": "{{folderId}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "prompt"
+    ],
+    "properties": {
+     "prompt": {
+      "type": "string",
+      "description": "Description of the image to generate."
+     },
+     "aspectRatio": {
+      "type": "string",
+      "description": "Aspect ratio; only '1:1' was observed.",
+      "default": "1:1"
+     },
+     "style": {
+      "type": "string",
+      "description": "Image style; only 'no_style' was observed.",
+      "default": "no_style"
+     },
+     "folderId": {
+      "type": "string",
+      "description": "Media library folder to save the image in."
+     }
+    }
+   },
+   "produces": {
+    "fileId": "$.id",
+    "fileUrl": "$.url",
+    "folderPath": "$.folderPath"
+   },
+   "consumes": {
+    "folderId": "content.create_media_folder.folderId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "adds an AI-generated image to the media library"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl"
+    ],
+    "note": "FLOW: media_library: filter to AI generated images; media_library: generate image with AI. Called from /content-hub."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST content-library-api.brevo.com/content-library-v2/ai/generate-image"
+   }
+  },
+  {
+   "id": "content.edit_image_with_ai",
+   "name": "Refine an image with AI",
+   "description": "Creates a new version of an existing library image by applying a text instruction (for example 'Remove background'), and saves it to the media library.",
+   "domain": "content",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://content-library-api.brevo.com/content-library-v2/ai/edit-image",
+    "query": {},
+    "headers": {},
+    "body": {
+     "prompt": "{{prompt}}",
+     "resizeForEmail": true,
+     "referenceImageUrl": "{{imageUrl}}",
+     "folderId": "{{folderId}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "prompt",
+     "imageUrl"
+    ],
+    "properties": {
+     "prompt": {
+      "type": "string",
+      "description": "Instruction describing the change to make."
+     },
+     "imageUrl": {
+      "type": "string",
+      "description": "URL of the library image to refine."
+     },
+     "folderId": {
+      "type": "string",
+      "description": "Media library folder to save the result in."
+     }
+    }
+   },
+   "produces": {
+    "fileId": "$.id",
+    "fileUrl": "$.url",
+    "folderPath": "$.folderPath"
+   },
+   "consumes": {
+    "imageUrl": "content.generate_image_with_ai.fileUrl",
+    "folderId": "content.create_media_folder.folderId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "adds an AI-edited image to the media library"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl"
+    ],
+    "note": "FLOW: media_library: refine image with AI. Called from /content-hub."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST content-library-api.brevo.com/content-library-v2/ai/edit-image"
+   }
+  },
+  {
+   "id": "content.upload_media_file",
+   "name": "Upload an image to the media library",
+   "description": "Uploads an image file (jpg, jpeg, png or gif, up to 5 MB) to the media library.",
+   "domain": "content",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://content-library-api.brevo.com/content-library-v2/files",
+    "query": {},
+    "headers": {
+     "Content-Type": "multipart/form-data"
+    },
+    "body": {
+     "file": "{{file}}",
+     "sizeLimit": "5242880",
+     "extensions": "jpg,jpeg,png,gif"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "file"
+    ],
+    "properties": {
+     "file": {
+      "type": "string",
+      "description": "Image file to upload (multipart file part)."
+     }
+    }
+   },
+   "produces": {
+    "fileId": "$.id",
+    "fileUrl": "$.url",
+    "folderPath": "$.folderPath"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "adds a file to the media library"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl"
+    ],
+    "note": "FLOW: media_library: import image from URL; media_library: upload image file. Called from /content-hub. Multipart body; the upload sample carried file, sizeLimit and extensions (no folderId) and landed in folder '/'."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST content-library-api.brevo.com/content-library-v2/files"
+   }
+  },
+  {
+   "id": "content.import_media_from_url",
+   "name": "Import an image from a URL",
+   "description": "Downloads an image from a public URL into the media library, optionally inside a folder.",
+   "domain": "content",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://content-library-api.brevo.com/content-library-v2/files",
+    "query": {},
+    "headers": {
+     "Content-Type": "multipart/form-data"
+    },
+    "body": {
+     "url": "{{url}}",
+     "folderId": "{{folderId}}",
+     "sizeLimit": "5242880",
+     "extensions": "jpg,jpeg,png,gif"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "url"
+    ],
+    "properties": {
+     "url": {
+      "type": "string",
+      "description": "Public URL of the image to import."
+     },
+     "folderId": {
+      "type": "string",
+      "description": "Media library folder to save the image in."
+     }
+    }
+   },
+   "produces": {
+    "fileId": "$.id",
+    "fileUrl": "$.url",
+    "folderPath": "$.folderPath"
+   },
+   "consumes": {
+    "folderId": "content.create_media_folder.folderId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "adds a file to the media library"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl"
+    ],
+    "note": "FLOW: media_library: import image from URL; media_library: upload image file. Called from /content-hub. Same endpoint as content.upload_media_file; this multipart sample carried url, folderId, sizeLimit and extensions."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST content-library-api.brevo.com/content-library-v2/files"
+   }
+  },
+  {
+   "id": "content.rename_media_file",
+   "name": "Rename a media file",
+   "description": "Renames a file in the media library.",
+   "domain": "content",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://content-library-api.brevo.com/content-library-v2/files/rename",
+    "query": {},
+    "headers": {
+     "Content-Type": "multipart/form-data"
+    },
+    "body": {
+     "id": "{{fileId}}",
+     "newName": "{{newName}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "fileId",
+     "newName"
+    ],
+    "properties": {
+     "fileId": {
+      "type": "string",
+      "description": "Media library file id."
+     },
+     "newName": {
+      "type": "string",
+      "description": "New file name."
+     }
+    }
+   },
+   "produces": {
+    "name": "$.name",
+    "folderPath": "$.folderPath"
+   },
+   "consumes": {
+    "fileId": "content.upload_media_file.fileId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl"
+    ],
+    "note": "FLOW: media_library: move file to folder; media_library: move multiple files to another folder; media_library: rename file. Called from /content-hub. Multipart samples with only id and newName."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST content-library-api.brevo.com/content-library-v2/files/rename"
+   }
+  },
+  {
+   "id": "content.move_media_file_to_folder",
+   "name": "Move a media file to a folder",
+   "description": "Moves a media library file into another folder; the app sends the file's current name as newName to keep it unchanged.",
+   "domain": "content",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://content-library-api.brevo.com/content-library-v2/files/rename",
+    "query": {},
+    "headers": {
+     "Content-Type": "multipart/form-data"
+    },
+    "body": {
+     "id": "{{fileId}}",
+     "folderId": "{{folderId}}",
+     "newName": "{{name}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "fileId",
+     "folderId",
+     "name"
+    ],
+    "properties": {
+     "fileId": {
+      "type": "string",
+      "description": "Media library file id."
+     },
+     "folderId": {
+      "type": "string",
+      "description": "Destination folder id."
+     },
+     "name": {
+      "type": "string",
+      "description": "File name to keep (its current name)."
+     }
+    }
+   },
+   "produces": {
+    "folderPath": "$.folderPath"
+   },
+   "consumes": {
+    "fileId": "content.upload_media_file.fileId",
+    "folderId": "content.create_media_folder.folderId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl"
+    ],
+    "note": "FLOW: media_library: move file to folder; media_library: move multiple files to another folder; media_library: rename file. Called from /content-hub. Same endpoint as rename; the sample with folderId returned the new folderPath '/zz-catalog-test-folder' and an unchanged name."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST content-library-api.brevo.com/content-library-v2/files/rename"
+   }
+  },
+  {
+   "id": "content.delete_media_item",
+   "name": "Delete a media file or folder",
+   "description": "Deletes a file or a folder from the media library by its id.",
+   "domain": "content",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://content-library-api.brevo.com/content-library-v2/files/{{fileId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "fileId"
+    ],
+    "properties": {
+     "fileId": {
+      "type": "string",
+      "description": "Id of the file or folder to delete."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "fileId": "content.upload_media_file.fileId"
+   },
+   "same_as": null,
+   "destructive": true,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "file or folder is removed from the media library"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl"
+    ],
+    "note": "FLOW: media_library: delete file; media_library: delete folder; media_library: delete multiple files at once. Called from /content-hub. Request blocked during capture (DELETE method); response not observed. Traces show the same endpoint called with a folder id during the delete-folder flow."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE content-library-api.brevo.com/content-library-v2/files/{{fileId}}"
+   }
+  },
+  {
+   "id": "content.create_media_folder",
+   "name": "Create a media folder",
+   "description": "Creates a folder in the media library to organize images.",
+   "domain": "content",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://content-library-api.brevo.com/content-library-v2/folder",
+    "query": {},
+    "headers": {},
+    "body": {
+     "path": "{{name}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Folder name (sent as path)."
+     }
+    }
+   },
+   "produces": {
+    "folderId": "$.id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl"
+    ],
+    "note": "FLOW: media_library: create media folder. Called from /content-hub."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST content-library-api.brevo.com/content-library-v2/folder"
+   }
+  },
+  {
+   "id": "content.rename_media_folder",
+   "name": "Rename a media folder",
+   "description": "Renames a folder in the media library.",
+   "domain": "content",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://content-library-api.brevo.com/content-library-v2/folder/rename",
+    "query": {},
+    "headers": {
+     "Content-Type": "multipart/form-data"
+    },
+    "body": {
+     "id": "{{folderId}}",
+     "newName": "{{newName}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "folderId",
+     "newName"
+    ],
+    "properties": {
+     "folderId": {
+      "type": "string",
+      "description": "Folder id."
+     },
+     "newName": {
+      "type": "string",
+      "description": "New folder name."
+     }
+    }
+   },
+   "produces": {
+    "count": "$.count"
+   },
+   "consumes": {
+    "folderId": "content.create_media_folder.folderId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210901Z-parallel-w6.jsonl"
+    ],
+    "note": "FLOW: media_library: rename folder. Called from /content-hub."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST content-library-api.brevo.com/content-library-v2/folder/rename"
+   }
+  },
+  {
+   "id": "companies.create_company_attribute",
+   "name": "Create custom company attribute",
+   "description": "Adds a custom attribute (field) to company records, with a label and a data type.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/attribute",
+    "query": {},
+    "headers": {},
+    "body": {
+     "attributeType": "{{attributeType}}",
+     "label": "{{label}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "attributeType",
+     "label"
+    ],
+    "properties": {
+     "attributeType": {
+      "type": "string",
+      "description": "Data type of the attribute; 'text' was observed."
+     },
+     "label": {
+      "type": "string",
+      "description": "Display label of the attribute."
+     }
+    }
+   },
+   "produces": {
+    "attributeId": "$.id",
+    "internalName": "$.internalName"
+   },
+   "consumes": {},
+   "same_as": "companies.create_crm_attribute",
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: create custom company attribute. Called from /companies/settings/company-attributes. Response objectType shows the attribute is created on companies."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST crm-backend-api.brevo.com/crm/backend/attribute"
+   }
+  },
+  {
+   "id": "companies.rename_company_attribute",
+   "name": "Edit custom company attribute",
+   "description": "Changes the label of a custom company attribute.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/attribute/{{attributeId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "label": "{{label}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "attributeId",
+     "label"
+    ],
+    "properties": {
+     "attributeId": {
+      "type": "string",
+      "description": "Attribute id."
+     },
+     "label": {
+      "type": "string",
+      "description": "New label."
+     }
+    }
+   },
+   "produces": {
+    "label": "$.label"
+   },
+   "consumes": {
+    "attributeId": "companies.create_company_attribute.attributeId"
+   },
+   "same_as": "companies.update_crm_attribute_by_id",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: edit custom company attribute. Called from /companies/settings/company-attributes."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH crm-backend-api.brevo.com/crm/backend/attribute/{{attributeId}}"
+   }
+  },
+  {
+   "id": "companies.delete_company_attribute",
+   "name": "Delete custom company attribute",
+   "description": "Deletes a custom company attribute and its values.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/attribute/{{attributeId}}",
+    "query": {
+     "object_type": "companies"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "attributeId"
+    ],
+    "properties": {
+     "attributeId": {
+      "type": "string",
+      "description": "Attribute id."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "attributeId": "companies.create_company_attribute.attributeId"
+   },
+   "same_as": "companies.delete_crm_attribute_by_id",
+   "destructive": true,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "attribute values are removed from all companies"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: delete custom company attribute. Called from /companies/settings/company-attributes. Request blocked during capture (DELETE method); response not observed."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE crm-backend-api.brevo.com/crm/backend/attribute/{{attributeId}}"
+   }
+  },
+  {
+   "id": "companies.search_companies",
+   "name": "Search companies by name or domain",
+   "description": "Finds companies whose name or domain matches; the app also uses the domain form with deduplication=true to warn about duplicates before creating a company.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/attribute/companies",
+    "query": {
+     "name": "{{name}}",
+     "domain": "{{domain}}",
+     "deduplication": "{{deduplication}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Company name to search for."
+     },
+     "domain": {
+      "type": "string",
+      "description": "Company domain to search for."
+     },
+     "deduplication": {
+      "type": "string",
+      "description": "Set to 'true' (with domain) to run a duplicate check."
+     }
+    }
+   },
+   "produces": {
+    "companyIds": "$[*].id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: create company; companies: delete company; companies: edit company name and fields; companies: open company detail page. Called from /companies, /companies/detail/6b1f0983da8f2661c6a4e24b. Samples: {name}, {name}, {domain, deduplication=true}."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/attribute/companies"
+   }
+  },
+  {
+   "id": "deals.list_deal_attributes",
+   "name": "List deal attributes",
+   "description": "Lists the attributes defined for deals (label, internal name, type and options such as pipeline stages), needed to fill in deal fields.",
+   "domain": "deals",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/attributes/deals",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "attributeIds": "$[*].id",
+    "internalNames": "$[*].internalName"
+   },
+   "consumes": {},
+   "same_as": "deals.list_crm_attributes_deals",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210846Z-parallel-w1.jsonl",
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl",
+     "products/brevo/discovery/traces/20261213T210852Z-parallel-w3.jsonl"
+    ],
+    "note": "FLOW: companies: create company; companies: delete company; companies: open company detail page; deals: create deal; deals: create sales pipeline; deals: create task; deals: delete deal; deals: edit sales pipeline settings; deals: list tasks; deals: switch deals to list view; home: create a task from the home calendar. Called from /companies, /companies/detail/6b1f0983da8f2661c6a4e24b, /crm/deals/kanban, /crm/settings, /tasks."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/attributes/deals"
+   }
+  },
+  {
+   "id": "companies.get_company_timeline",
+   "name": "View company activity timeline",
+   "description": "Returns a company's timeline: notes, tasks and other activities, filtered by type, pinned or planned items, with a date cursor for paging.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/companies/timeline",
+    "query": {
+     "companyID": "{{companyId}}",
+     "limit": "{{limit}}",
+     "type": "{{type}}",
+     "pinned": "{{pinned}}",
+     "planned": "{{planned}}",
+     "date_offset": "{{dateOffset}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "companyId",
+     "limit"
+    ],
+    "properties": {
+     "companyId": {
+      "type": "string",
+      "description": "Company id."
+     },
+     "limit": {
+      "type": "string",
+      "description": "Maximum items to return; seen in every sample (10 or 20).",
+      "default": "10"
+     },
+     "type": {
+      "type": "string",
+      "description": "Item type filter; 'notes' and 'tasks' were observed."
+     },
+     "pinned": {
+      "type": "string",
+      "description": "'true' to return only pinned items."
+     },
+     "planned": {
+      "type": "string",
+      "description": "'1' for planned (upcoming) items, '0' for past ones."
+     },
+     "dateOffset": {
+      "type": "string",
+      "description": "Paging cursor from a previous response's dateOffset."
+     }
+    }
+   },
+   "produces": {
+    "items": "$.items",
+    "dateOffset": "$.dateOffset",
+    "totalTasks": "$.totalTasks"
+   },
+   "consumes": {
+    "companyId": "companies.add_company.companyId"
+   },
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: delete company; companies: edit company name and fields; companies: open company detail page; companies: pin company note; companies: upload file to company; companies: view company history and associations. Called from /companies/detail/6b1f0983da8f2661c6a4e24b."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/companies/timeline"
+   }
+  },
+  {
+   "id": "companies.add_company",
+   "name": "Create company",
+   "description": "Creates a company record with a name and optional domain, industry and owner, optionally linked to contacts and deals.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "POST",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/company",
+    "query": {},
+    "headers": {},
+    "body": {
+     "attributes": {
+      "name": "{{name}}",
+      "owner": "{{ownerId}}",
+      "domain": "{{domain}}",
+      "industry": "{{industry}}"
+     },
+     "linkedContactsIds": [],
+     "linkedDealsIds": [],
+     "gtm": {
+      "event": "analyticsEvent",
+      "eventCategory": "CrmActivity",
+      "eventAction": "CompanyAction",
+      "eventLabel": "Created",
+      "source": "/companies"
+     }
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "name"
+    ],
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "Company name."
+     },
+     "ownerId": {
+      "type": "string",
+      "description": "User id of the company owner."
+     },
+     "domain": {
+      "type": "string",
+      "description": "Company website domain."
+     },
+     "industry": {
+      "type": "string",
+      "description": "Industry, e.g. 'Software'."
+     }
+    }
+   },
+   "produces": {
+    "companyId": "$.id"
+   },
+   "consumes": {
+    "ownerId": "crm.list_account_users.userIds"
+   },
+   "same_as": "companies.create_company",
+   "destructive": false,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: create company. Called from /companies. The gtm object is analytics metadata the app always sent; kept literal as observed. Only one sample, with empty linked contact/deal lists."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "POST crm-backend-api.brevo.com/crm/backend/company"
+   }
+  },
+  {
+   "id": "companies.delete_company",
+   "name": "Delete company",
+   "description": "Permanently deletes a company record.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/company/{{companyId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "companyId"
+    ],
+    "properties": {
+     "companyId": {
+      "type": "string",
+      "description": "Company id."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "companyId": "companies.add_company.companyId"
+   },
+   "same_as": "companies.delete_company_by_id",
+   "destructive": true,
+   "idempotent": false,
+   "plan_gated": false,
+   "side_effects": [
+    "company is removed and unlinked from contacts and deals"
+   ],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: delete company. Called from /companies/detail/6b1f0983da8f2661c6a4e24b. Request blocked during capture (DELETE method); response not observed."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE crm-backend-api.brevo.com/crm/backend/company/{{companyId}}"
+   }
+  },
+  {
+   "id": "companies.get_company_details",
+   "name": "Open company details",
+   "description": "Returns one company's attributes (name, domain, industry, owner, contact counts) and linked contact and deal ids.",
+   "domain": "companies",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/company/{{companyId}}",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "companyId"
+    ],
+    "properties": {
+     "companyId": {
+      "type": "string",
+      "description": "Company id."
+     }
+    }
+   },
+   "produces": {
+    "name": "$.attributes.name",
+    "linkedContactsIds": "$.linkedContactsIds",
+    "linkedDealsIds": "$.linkedDealsIds"
+   },
+   "consumes": {
+    "companyId": "companies.add_company.companyId"
+   },
+   "same_as": "companies.get_company_by_id",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T210849Z-parallel-w2.jsonl"
+    ],
+    "note": "FLOW: companies: delete company; companies: open company detail page. Called from /companies/detail/6b1f0983da8f2661c6a4e24b."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/company/{{companyId}}"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "endpoint": "GET agent-insight.brevo.com/api/agent/suggestions",
+   "reason": "suggested prompts auto-loaded when the AI assistant opens, not a user action"
+  },
+  {
+   "endpoint": "GET app-store-backend.brevo.com/integry/integrations",
+   "reason": "companion call loaded with the installed integrations page next to /apps/installed; always returned an empty array"
+  },
+  {
+   "endpoint": "GET branding-api.brevo.com/branding-api/brand",
+   "reason": "brand kit auto-loaded by the email editor, not a deliberate user action"
+  },
+  {
+   "endpoint": "GET campaign-common-api.brevo.com/client/config",
+   "reason": "client configuration bootstrap (organization name, timezone, app activation flags)"
+  },
+  {
+   "endpoint": "GET compliance-centre.brevo.com/sms/sender-id-status",
+   "reason": "status flags used to render SMS sender-ID notices, not a user action"
+  },
+  {
+   "endpoint": "GET contacts-api.brevo.com/contact/backend/settings/generate/csrf-token/add_contact",
+   "reason": "CSRF token fetch, handled by the session"
+  },
+  {
+   "endpoint": "GET contacts-api.brevo.com/contact/backend/transactional/senders/zz-catalog-test-bruno@example.com",
+   "reason": "sender data auto-loaded for the contact page composer; path holds a test email, no deliberate user action"
+  },
+  {
+   "endpoint": "GET conversations-app.brevo.com/",
+   "reason": "HTML page load of the conversations micro-frontend, not an API action"
+  },
+  {
+   "endpoint": "GET conversions-backend.brevo.com/conversions-goals/all",
+   "reason": "auto-loaded on the automations page and failed with 422 every time"
+  },
+  {
+   "endpoint": "PATCH crm-backend-api.brevo.com/crm/backend/account/settings/stepper",
+   "reason": "CRM onboarding checklist UI state (doNotShow flags); blocked during capture"
+  },
+  {
+   "endpoint": "GET crm-backend-api.brevo.com/crm/backend/accounts/notifications/{{notificationId}}",
+   "reason": "user notification preferences auto-loaded to render the task form"
+  },
+  {
+   "endpoint": "GET crm-backend-api.brevo.com/crm/backend/check-crm-db",
+   "reason": "CRM onboarding readiness check made by the app on its own"
+  }
+ ]
+}

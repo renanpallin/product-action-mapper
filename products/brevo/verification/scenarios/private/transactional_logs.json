@@ -1,0 +1,7 @@
+{
+  "name": "private transactional email logs search (read-only POST; creates nothing)",
+  "steps": [
+    {"action": "transactional_email.search_email_logs", "params": {"startDate": "2026-12-01T00:00:00.000Z", "endDate": "2026-12-13T23:59:59.000Z", "limit": 20, "page": 1}},
+    {"action": "transactional_email.search_email_logs", "params": {"startDate": "2026-12-01T00:00:00.000Z", "endDate": "2026-12-13T23:59:59.000Z", "limit": 20, "page": 1, "searchText": "zz-catalog-test@example.com", "searchField": "email"}}
+  ]
+}

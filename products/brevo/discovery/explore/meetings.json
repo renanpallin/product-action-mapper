@@ -1,0 +1,91 @@
+{
+  "area": "meetings",
+  "flows": [
+    {
+      "action": "start Meetings onboarding",
+      "status": "performed",
+      "ui_path": "Conversations > Meetings > Get started with Brevo Meetings",
+      "notes": ""
+    },
+    {
+      "action": "create meeting type",
+      "status": "performed",
+      "ui_path": "Meetings onboarding > Create a meeting type > Save the meeting type",
+      "notes": "Created zz-catalog-test-discovery-call (ID 186650)."
+    },
+    {
+      "action": "skip calendar sync during onboarding",
+      "status": "performed",
+      "ui_path": "Meetings onboarding > Calendar sync > Skip",
+      "notes": ""
+    },
+    {
+      "action": "set default availability",
+      "status": "blocked",
+      "ui_path": "Meetings onboarding > Availability > Next",
+      "notes": "PUT /availability/default_schedule/ was blocked by the recorder, so onboarding never completed. Kept default values (weekdays 9-5, America/Sao_Paulo)."
+    },
+    {
+      "action": "open meeting settings and start booking page setup",
+      "status": "failed",
+      "ui_path": "Meetings > Settings > Start setup",
+      "notes": "Settings only shows a setup prompt, which returns to the unfinished onboarding."
+    },
+    {
+      "action": "create meeting type with description, reminder and booking question",
+      "status": "performed",
+      "ui_path": "/meetings/offer/personal/new > Save the meeting type",
+      "notes": "Created zz-catalog-test-product-demo (ID 186651). Reached by direct URL."
+    },
+    {
+      "action": "open meeting type detail",
+      "status": "performed",
+      "ui_path": "/meetings/offer/personal/186651",
+      "notes": "Reached by direct URL."
+    },
+    {
+      "action": "edit meeting type (description, hide from booking page, add reminder)",
+      "status": "performed",
+      "ui_path": "/meetings/offer/personal/186651 > Save the meeting type",
+      "notes": "PUT /users/length/replace/ returned 200. Record video call was not toggled, although the FLOW line mentioned it."
+    },
+    {
+      "action": "list meeting types",
+      "status": "failed",
+      "ui_path": "/meetings/offer/all",
+      "notes": "Redirects to onboarding. The onboarding 'Meeting type' step button could not be clicked."
+    },
+    {
+      "action": "view availability schedules",
+      "status": "failed",
+      "ui_path": "/meetings/availability",
+      "notes": "Redirects to onboarding."
+    },
+    {
+      "action": "view public booking page",
+      "status": "performed",
+      "ui_path": "meet.brevo.com/<pii>-<pii>/zz-catalog-test-discovery-call",
+      "notes": "Page loads with the meeting details but stays on 'Checking availability...'."
+    },
+    {
+      "action": "book a meeting as a guest",
+      "status": "failed",
+      "ui_path": "Public booking page",
+      "notes": "No time slots appeared, probably because the default availability was never saved. No booking request was sent."
+    },
+    {
+      "action": "create round robin (team) meeting type",
+      "status": "failed",
+      "ui_path": "/meetings/offer/round_robin/new",
+      "notes": "Redirects to onboarding."
+    }
+  ],
+  "not_explored": [
+    "Delete, duplicate, search and filter meeting types: the list page redirects to onboarding and the edit page has no delete or duplicate control.",
+    "Collective meeting types: the route exists in the app code but was not tried after round robin redirected.",
+    "Connect Google Calendar or Outlook Calendar: links an external account through OAuth.",
+    "Charge for a meeting: left off to avoid payment setup.",
+    "Appointments (view, reschedule, cancel): no booking could be made.",
+    "Meeting settings toggles: unreachable until onboarding completes."
+  ]
+}

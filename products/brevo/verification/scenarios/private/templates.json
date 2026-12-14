@@ -1,0 +1,19 @@
+{
+  "name": "private email templates lifecycle: read, duplicate, activate, deactivate, gallery, preview (template created via the documented API, then handled by the internal templates API; nothing is sent)",
+  "steps": [
+    {"action": "senders.list_senders", "save": {"senderEmail": "$.senders[0].from_email", "senderName": "$.senders[0].from_name"}},
+    {"action": "transactional_emails.create_smtp_template", "params": {"body": {"templateName": "zz-catalog-test-${run}", "subject": "zz-catalog-test-${run} subject", "sender": {"email": "${senderEmail}", "name": "${senderName}"}, "htmlContent": "<p>zz-catalog-test</p>", "isActive": false}}, "save": {"templateId": "$.id"}},
+    {"action": "templates.get_email_template_details", "params": {"templateId": "${templateId}"}},
+    {"action": "templates.duplicate_email_templates", "params": {"templateIds": ["${templateId}"]}, "save": {"copyTemplateId": "$.templates[0].new_template_id"}},
+    {"action": "templates.activate_email_templates", "params": {"templateIds": ["${copyTemplateId}"]}},
+    {"action": "templates.deactivate_email_templates", "params": {"templateIds": ["${copyTemplateId}"]}},
+    {"action": "templates.list_email_templates"},
+    {"action": "templates.browse_template_gallery", "params": {"page": 1, "perPageRecords": 12, "includeCategory": "Welcome"}, "save": {"galleryTemplateId": "$.templates[0].id"}},
+    {"action": "templates.get_ready_template_html", "params": {"templateId": "${galleryTemplateId}"}},
+    {"action": "email_editor.preview_email", "params": {"newsletterId": "${templateId}"}}
+  ],
+  "cleanup": [
+    {"action": "templates.delete_email_templates", "params": {"templateIds": "${copyTemplateId}"}},
+    {"action": "templates.delete_email_templates", "params": {"templateIds": "${templateId}"}}
+  ]
+}

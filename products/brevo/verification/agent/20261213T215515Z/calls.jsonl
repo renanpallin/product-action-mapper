@@ -1,0 +1,30 @@
+{"ts": 1797198922.927914, "action": "contacts.list_segment_folders", "ok": true, "status": 200, "error": null}
+{"ts": 1797198923.470798, "action": "contacts.list_segments", "ok": true, "status": 200, "error": null}
+{"ts": 1797198924.316236, "action": "contacts.get_attributes", "ok": true, "status": 200, "error": null}
+{"ts": 1797198927.5193658, "action": "contacts.list_contact_attribute_fields", "ok": true, "status": 200, "error": null}
+{"ts": 1797198934.285179, "action": "contacts.search_contacts", "ok": false, "status": 422, "error": "{'error': 'failed to generate DSL from query: generate DSL from fe_query: call segment translator API: Call API Error: response: HTTP client request POST https://segment-translator.brevo.tech/generate-dsl?app-name=segment-backend-api: HTTP client response 422 Unprocessable Entity: status: got 422, w"}
+{"ts": 1797198936.989758, "action": "contacts.search_contacts", "ok": true, "status": 200, "error": null}
+{"ts": 1797198939.2822652, "action": "contacts.create_segment_folder", "ok": true, "status": 201, "error": null}
+{"ts": 1797198942.457058, "action": "contacts.create_segment", "ok": true, "status": 201, "error": null}
+{"ts": 1797198945.2436101, "action": "contacts.list_segments", "ok": true, "status": 200, "error": null}
+{"ts": 1797198956.9998488, "action": "contacts.create_contact_view", "ok": true, "status": 201, "error": null}
+{"ts": 1797198972.858866, "action": "contacts.list_contact_list_folders", "ok": true, "status": 200, "error": null}
+{"ts": 1797198975.229097, "action": "contacts.create_contact_list", "ok": true, "status": 201, "error": null}
+{"ts": 1797198978.7507079, "action": "contacts.duplicate_contact_list", "ok": true, "status": 201, "error": null}
+{"ts": 1797198982.1432068, "action": "contacts.get_list", "ok": true, "status": 200, "error": null}
+{"ts": 1797198993.885348, "action": "contacts.list_segment_folders", "ok": true, "status": 200, "error": null}
+{"ts": 1797198993.892052, "action": "contacts.list_contact_views", "ok": false, "status": null, "error": "contacts.list_contact_views: missing required params ['objectType']"}
+{"ts": 1797198997.4462998, "action": "contacts.get_lists", "ok": true, "status": 200, "error": null}
+{"ts": 1797199001.2974699, "action": "contacts.list_contact_views", "ok": true, "status": 200, "error": null}
+{"ts": 1797199002.152014, "action": "contacts.get_segments", "ok": true, "status": 200, "error": null}
+{"ts": 1797199006.525244, "action": "contacts.list_segments", "ok": true, "status": 200, "error": null}
+{"ts": 1797199008.815834, "action": "contacts.check_segment_automation_dependencies", "ok": true, "status": 200, "error": null}
+{"ts": 1797199011.296245, "action": "contacts.delete_segment", "ok": true, "status": 204, "error": null}
+{"ts": 1797199011.992096, "action": "contacts.delete_contact_view", "ok": true, "status": 204, "error": null}
+{"ts": 1797199012.5364811, "action": "contacts.delete_list", "ok": true, "status": 204, "error": null}
+{"ts": 1797199013.182994, "action": "contacts.delete_list", "ok": true, "status": 204, "error": null}
+{"ts": 1797199021.686244, "action": "contacts.delete_segment_folder", "ok": true, "status": 204, "error": null}
+{"ts": 1797199029.129369, "action": "contacts.list_segments", "ok": true, "status": 200, "error": null}
+{"ts": 1797199029.833735, "action": "contacts.list_segment_folders", "ok": true, "status": 200, "error": null}
+{"ts": 1797199030.3579369, "action": "contacts.list_contact_views", "ok": true, "status": 200, "error": null}
+{"ts": 1797199031.11758, "action": "contacts.get_lists", "ok": true, "status": 200, "error": null}

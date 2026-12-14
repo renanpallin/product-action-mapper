@@ -1,0 +1,159 @@
+{
+  "area": "companies",
+  "flows": [
+    {
+      "action": "create company",
+      "status": "performed",
+      "ui_path": "Companies > Create company",
+      "notes": "Phone +15555550100 rejected as invalid; saved without phone"
+    },
+    {
+      "action": "open company detail page",
+      "status": "performed",
+      "ui_path": "Companies > company name",
+      "notes": ""
+    },
+    {
+      "action": "edit company name",
+      "status": "performed",
+      "ui_path": "Company detail > Company name (inline)",
+      "notes": ""
+    },
+    {
+      "action": "create company note",
+      "status": "performed",
+      "ui_path": "Company detail > Note",
+      "notes": "Done under the edit company name FLOW line, before the edit company note line"
+    },
+    {
+      "action": "edit company note",
+      "status": "not_found",
+      "ui_path": "Company detail > note menu > Edit",
+      "notes": "FLOW line written and menu opened, but the note text was not edited"
+    },
+    {
+      "action": "pin company note",
+      "status": "performed",
+      "ui_path": "Company detail > note menu > Pin",
+      "notes": ""
+    },
+    {
+      "action": "delete company note",
+      "status": "blocked",
+      "ui_path": "Company detail > note menu > Delete",
+      "notes": ""
+    },
+    {
+      "action": "create task for company",
+      "status": "failed",
+      "ui_path": "Company detail > Task",
+      "notes": "Onboarding dialog requires a first deal"
+    },
+    {
+      "action": "upload file to company",
+      "status": "performed",
+      "ui_path": "Company detail > More > File",
+      "notes": ""
+    },
+    {
+      "action": "download company attachment",
+      "status": "performed",
+      "ui_path": "Company detail > history > Download",
+      "notes": "Clicked; downloaded file not verified"
+    },
+    {
+      "action": "delete company attachment",
+      "status": "blocked",
+      "ui_path": "Company detail > history > Delete",
+      "notes": "Confirmed; resulting UI state not checked"
+    },
+    {
+      "action": "view company history and associations",
+      "status": "performed",
+      "ui_path": "Company detail > History / Associations",
+      "notes": ""
+    },
+    {
+      "action": "associate contact with company",
+      "status": "performed",
+      "ui_path": "Company detail > Associations > Add contacts",
+      "notes": "Also created a test contact from the dialog"
+    },
+    {
+      "action": "import companies from CSV file",
+      "status": "failed",
+      "ui_path": "Companies > Import companies",
+      "notes": "Confirm clicked; imported companies did not appear shortly afterwards"
+    },
+    {
+      "action": "search companies by name",
+      "status": "performed",
+      "ui_path": "Companies > search box",
+      "notes": ""
+    },
+    {
+      "action": "sort companies by name",
+      "status": "performed",
+      "ui_path": "Companies > Company name column",
+      "notes": ""
+    },
+    {
+      "action": "filter companies by attribute",
+      "status": "performed",
+      "ui_path": "Companies > Add filter > Attributes > Company name",
+      "notes": ""
+    },
+    {
+      "action": "create saved view",
+      "status": "performed",
+      "ui_path": "Companies > + > Create view",
+      "notes": ""
+    },
+    {
+      "action": "bulk delete selected companies",
+      "status": "not_found",
+      "ui_path": "Companies > select row > action menu",
+      "notes": "FLOW line written and row selected, but the delete was not run"
+    },
+    {
+      "action": "export selected companies",
+      "status": "performed",
+      "ui_path": "Companies > select row > Export > Start export",
+      "notes": ""
+    },
+    {
+      "action": "delete company",
+      "status": "blocked",
+      "ui_path": "Company detail > More > Delete Permanently",
+      "notes": ""
+    },
+    {
+      "action": "create custom company attribute",
+      "status": "performed",
+      "ui_path": "Companies > Settings > Companies attributes > Create an attribute",
+      "notes": ""
+    },
+    {
+      "action": "edit custom company attribute",
+      "status": "performed",
+      "ui_path": "Companies attributes > Edit",
+      "notes": ""
+    },
+    {
+      "action": "delete custom company attribute",
+      "status": "blocked",
+      "ui_path": "Companies attributes > Delete",
+      "notes": ""
+    }
+  ],
+  "not_explored": [
+    "Merge companies: needs a second company, and the import produced none that I saw",
+    "Bulk edit and bulk delete of companies: budget",
+    "Rename or delete saved view, customize columns: budget",
+    "Automated company management settings (auto-create and enrichment): budget",
+    "Change company owner, remove associated contact, edit domain or other fields: budget",
+    "Add a deal: opened the onboarding dialog only, belongs to Deals",
+    "Compose email: not opened",
+    "Custom objects association: paid-plan promo, left alone"
+  ]
+}

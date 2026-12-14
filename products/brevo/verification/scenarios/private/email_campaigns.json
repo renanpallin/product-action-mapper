@@ -1,0 +1,27 @@
+{
+  "name": "private email campaign draft lifecycle: create, subject, recipient count, design, preview, validate, share link, duplicate (internal campaigns and editor APIs; nothing is sent or scheduled)",
+  "steps": [
+    {"action": "contacts.create_list_folder", "params": {"folderName": "zz-catalog-test-${run}"}, "save": {"folderId": "$.id"}},
+    {"action": "contacts.create_contact_list", "params": {"name": "zz-catalog-test-${run}", "folderId": "${folderId}", "folderName": "zz-catalog-test-${run}"}, "save": {"listId": "$.id"}},
+    {"action": "email_campaigns.create_email_campaign_draft", "params": {"name": "zz-catalog-test-${run}"}, "save": {"campaignId": "$.id"}},
+    {"action": "email_campaigns.get_email_campaign_setup", "params": {"campaignId": "${campaignId}"}},
+    {"action": "email_campaigns.set_campaign_subject", "params": {"campaignId": "${campaignId}", "subject": "zz-catalog-test-${run} subject"}},
+    {"action": "email_campaigns.count_campaign_recipients", "params": {"campaignId": "${campaignId}", "includedListIds": ["${listId}"]}},
+    {"action": "email_editor.get_email_design", "params": {"newsletterId": "${campaignId}"}},
+    {"action": "templates.list_layout_templates", "params": {"page": 1, "perPageRecords": 5}, "save": {"layoutId": "$.templates[0].id"}},
+    {"action": "templates.get_gallery_template_design", "params": {"templateId": "${layoutId}"}, "save": {"layoutContent": "$.content"}},
+    {"action": "email_editor.save_email_design", "params": {"newsletterId": "${campaignId}", "content": "${layoutContent}"}},
+    {"action": "email_editor.preview_email", "params": {"newsletterId": "${campaignId}"}},
+    {"action": "email_campaigns.validate_campaign_content", "params": {"campaignId": "${campaignId}"}},
+    {"action": "email_campaigns.get_campaign_share_link", "params": {"campaignId": "${campaignId}"}},
+    {"action": "email_campaigns.list_ai_campaign_sessions", "params": {"aiId": "email-campaign-agent"}},
+    {"action": "email_campaigns.list_email_campaigns"},
+    {"action": "email_campaigns.duplicate_email_campaign", "params": {"campaignId": "${campaignId}"}, "save": {"copyCampaignId": "$.id"}}
+  ],
+  "cleanup": [
+    {"action": "email_campaigns.delete_email_campaigns", "params": {"campaignIds": ["${copyCampaignId}"]}},
+    {"action": "email_campaigns.delete_email_campaigns", "params": {"campaignIds": ["${campaignId}"]}},
+    {"action": "contacts.delete_contact_list", "params": {"listId": "${listId}"}},
+    {"action": "contacts.delete_list_folder", "params": {"folderId": "${folderId}"}}
+  ]
+}

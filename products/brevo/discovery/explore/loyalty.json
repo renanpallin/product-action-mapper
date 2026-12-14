@@ -1,0 +1,39 @@
+{
+  "area": "loyalty",
+  "flows": [
+    {
+      "action": "view loyalty area",
+      "status": "plan_gated",
+      "ui_path": "Commerce > Loyalty",
+      "notes": "Only an upsell page with 'Upgrade to Enterprise' and 'Learn more' buttons"
+    },
+    {
+      "action": "open loyalty programs by direct URL",
+      "status": "not_found",
+      "ui_path": "https://app.brevo.com/loyalty/programs",
+      "notes": "Page shows 'We could not show this page'; this was a guessed URL"
+    },
+    {
+      "action": "create loyalty program",
+      "status": "plan_gated",
+      "ui_path": "Commerce > Loyalty",
+      "notes": "No create control available; requires Enterprise"
+    },
+    {
+      "action": "edit, duplicate, archive or delete loyalty program",
+      "status": "plan_gated",
+      "ui_path": "Commerce > Loyalty",
+      "notes": "No program list or detail page accessible"
+    },
+    {
+      "action": "manage rewards, earning rules, tiers and loyalty settings",
+      "status": "plan_gated",
+      "ui_path": "Commerce > Loyalty",
+      "notes": "No such screens accessible on this plan"
+    }
+  ],
+  "not_explored": [
+    "'Upgrade to Enterprise' button: forbidden by the safety rules",
+    "'Learn more' button: looks informational, not a business action on loyalty data"
+  ]
+}

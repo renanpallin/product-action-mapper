@@ -1,0 +1,820 @@
+{
+ "actions": [
+  {
+   "id": "contacts.update_attribute_group",
+   "name": "Update contact attribute group",
+   "description": "Renames or edits an attribute group shown on the contact details page (name, description, attributes it contains). Use it to reorganize how contact attributes are grouped in the contact profile.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "PATCH",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/object-config/attribute-group-view/{{groupId}}",
+    "query": {},
+    "headers": {},
+    "body": {
+     "groupName": "{{groupName}}",
+     "accountId": "{{accountId}}",
+     "description": "{{description}}",
+     "component": "details",
+     "objectType": "contact",
+     "attributes": "{{attributes}}"
+    }
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "groupId",
+     "groupName",
+     "accountId"
+    ],
+    "properties": {
+     "groupId": {
+      "type": "string",
+      "description": "Id of the attribute group to update."
+     },
+     "groupName": {
+      "type": "string",
+      "description": "New name of the attribute group."
+     },
+     "accountId": {
+      "type": "string",
+      "description": "Brevo account id that owns the group."
+     },
+     "description": {
+      "type": "string",
+      "description": "Description of the group."
+     },
+     "attributes": {
+      "type": "array",
+      "items": {},
+      "description": "Attributes contained in the group (empty list in the observed sample)."
+     }
+    }
+   },
+   "produces": {
+    "groupId": "$.id"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create and delete attribute group on contact details page. Observed URL /crm/backend/object-config/attribute-group-view/<id> on /contact/settings/visible-attributes; sample renamed the group; one sample only, component and objectType kept literal."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "PATCH crm-backend-api.brevo.com/crm/backend/object-config/{{objectconfigId}}/{{objectconfigId_2}}"
+   }
+  },
+  {
+   "id": "contacts.delete_attribute_group",
+   "name": "Delete contact attribute group",
+   "description": "Deletes an attribute group from the contact details page layout. Use it to remove a grouping of contact attributes that is no longer needed.",
+   "domain": "contacts",
+   "auth": "session",
+   "request": {
+    "method": "DELETE",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/settings/attribute-group-view/{{groupId}}",
+    "query": {
+     "object_type": "contact"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "groupId"
+    ],
+    "properties": {
+     "groupId": {
+      "type": "string",
+      "description": "Id of the attribute group to delete."
+     }
+    }
+   },
+   "produces": {},
+   "consumes": {
+    "groupId": "contacts.update_attribute_group.groupId"
+   },
+   "same_as": null,
+   "destructive": true,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "FLOW: contacts: create and delete attribute group on contact details page. Observed URL /crm/backend/settings/attribute-group-view/<id>?object_type=contact. request blocked during capture; response not observed"
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "DELETE crm-backend-api.brevo.com/crm/backend/settings/{{settingId}}/{{settingId_2}}"
+   }
+  },
+  {
+   "id": "deals.list_pipelines",
+   "name": "List deal pipelines",
+   "description": "Returns the CRM deal pipelines with their stages and the CRM pipeline configuration (default pipeline, deal currency). Use it to see how deals are staged.",
+   "domain": "deals",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline/details",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "pipelineIds": "$.pipelines[*].id",
+    "defaultPipelineId": "$.config.defaultPipeline"
+   },
+   "consumes": {},
+   "same_as": "deals.list_crm_pipeline_details",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; loaded on /companies and /companies/settings (3 calls, all 200)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/pipeline/details"
+   }
+  },
+  {
+   "id": "deals.list_pipeline_templates",
+   "name": "List deal pipeline templates",
+   "description": "Returns the predefined pipeline templates (name and stages) offered during CRM onboarding. Use it to pick a starting structure before setting up a deal pipeline.",
+   "domain": "deals",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/pipeline/pipeline-template",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "templateNames": "$.templates[*].name"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; loaded on /crm/onboarding (2 calls, all 200)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/pipeline/pipeline-template"
+   }
+  },
+  {
+   "id": "tasks.list_task_types",
+   "name": "List CRM task types",
+   "description": "Returns the available CRM task types (id, title, icon), such as call or email. Use it to get a valid task type before creating a task.",
+   "domain": "tasks",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://crm-backend-api.brevo.com/crm/backend/tasktypes",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "taskTypeIds": "$[*].id"
+   },
+   "consumes": {},
+   "same_as": "tasks.list_crm_tasktypes",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T201946Z-cdp-selftest.jsonl",
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl",
+     "products/brevo/discovery/traces/20261213T210825Z-smoke-w1.jsonl"
+    ],
+    "note": "No FLOW line; loaded on /, /crm/deals and /tasks (13 calls, all 200)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET crm-backend-api.brevo.com/crm/backend/tasktypes"
+   }
+  },
+  {
+   "id": "email_campaigns.list_email_campaigns",
+   "name": "List email campaigns",
+   "description": "Lists the account's email campaigns page by page, optionally filtered by status (for example sent). Use it to browse campaigns or find a campaign to open.",
+   "domain": "email_campaigns",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://email-campaigns-backend.brevo.com/email-campaign/api/campaigns",
+    "query": {
+     "pageNumber": "{{pageNumber}}",
+     "pagingLimit": "{{pagingLimit}}",
+     "showTotal": "true",
+     "status": "{{status}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "pageNumber": {
+      "type": "integer",
+      "description": "Page to return, starting at 1.",
+      "default": 1
+     },
+     "pagingLimit": {
+      "type": "integer",
+      "description": "Campaigns per page (25 observed).",
+      "default": 25
+     },
+     "status": {
+      "type": "string",
+      "description": "Optional status filter, e.g. 'sent'. Omit for all campaigns."
+     }
+    }
+   },
+   "produces": {
+    "campaigns": "$.campaigns",
+    "totalRecords": "$.total_records"
+   },
+   "consumes": {},
+   "same_as": "email_campaigns.get_email_campaigns",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; called on /campaigns/listing (8 calls, all 200), with and without status=sent."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET email-campaigns-backend.brevo.com/email-campaign/api/campaigns"
+   }
+  },
+  {
+   "id": "templates.list_email_templates",
+   "name": "List email templates",
+   "description": "Lists the account's marketing email templates page by page. Use it to browse templates or find one to reuse in a campaign.",
+   "domain": "templates",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://email-campaigns-backend.brevo.com/email-template/api/templates",
+    "query": {
+     "page_number": "{{page_number}}",
+     "paging_limit": "{{paging_limit}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "page_number": {
+      "type": "integer",
+      "description": "Page to return, starting at 1.",
+      "default": 1
+     },
+     "paging_limit": {
+      "type": "integer",
+      "description": "Templates per page (25 observed).",
+      "default": 25
+     }
+    }
+   },
+   "produces": {
+    "templates": "$.templates",
+    "totalRecords": "$.total_records"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; called on /templates/listing (2 calls, all 200)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET email-campaigns-backend.brevo.com/email-template/api/templates"
+   }
+  },
+  {
+   "id": "forms.list_subscription_forms",
+   "name": "List subscription forms",
+   "description": "Lists the account's subscription (signup) forms page by page. Use it to see which forms collect contacts.",
+   "domain": "forms",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://forms-api.brevo.com/forms-api/forms",
+    "query": {
+     "type": "subscription",
+     "limit": "{{limit}}",
+     "offset": "{{offset}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": "Forms per page (10 observed).",
+      "default": 10
+     },
+     "offset": {
+      "type": "integer",
+      "description": "Number of forms to skip.",
+      "default": 0
+     }
+    }
+   },
+   "produces": {
+    "forms": "$.forms",
+    "totalRecords": "$.totalRecords"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; called on /contact/forms-app/subscription (4 calls, all 200) with type=subscription."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET forms-api.brevo.com/forms-api/forms"
+   }
+  },
+  {
+   "id": "domains.list_sender_domains",
+   "name": "List sender domains",
+   "description": "Lists the sender domains registered on the account, page by page. Use it to check which domains can send email.",
+   "domain": "domains",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://ip-management-api.brevo.com/api/domain/list",
+    "query": {
+     "limit": "{{limit}}",
+     "page": "{{page}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {
+     "limit": {
+      "type": "integer",
+      "description": "Domains per page (10 observed).",
+      "default": 10
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page to return, starting at 1.",
+      "default": 1
+     }
+    }
+   },
+   "produces": {
+    "domains": "$.domains",
+    "count": "$.count"
+   },
+   "consumes": {},
+   "same_as": "domains.get_domains",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T201946Z-cdp-selftest.jsonl",
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl",
+     "products/brevo/discovery/traces/20261213T210825Z-smoke-w1.jsonl"
+    ],
+    "note": "No FLOW line; called on the home page / (22 calls, all 200)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET ip-management-api.brevo.com/api/domain/list"
+   }
+  },
+  {
+   "id": "loyalty.list_loyalty_programs",
+   "name": "List loyalty programs",
+   "description": "Lists the account's loyalty programs. Use it to see existing programs before managing members or rewards.",
+   "domain": "loyalty",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://loyalty-api.brevo.com/loyalty/programs",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "programs": "$.items"
+   },
+   "consumes": {},
+   "same_as": "program.get_lp_list",
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; called on /loyalty (2 calls, all 200; empty items list observed)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET loyalty-api.brevo.com/loyalty/programs"
+   }
+  },
+  {
+   "id": "reports.get_carbon_footprint",
+   "name": "Get email carbon footprint report",
+   "description": "Returns the estimated carbon footprint of the account's emails, monthly and yearly, split between transactional and campaign sends. Use it to review the environmental impact of email activity.",
+   "domain": "reports",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://marketing-common-api.brevo.com/reports/carbon-footprint",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "monthly": "$.monthly",
+    "yearly": "$.yearly"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; called when the user opened /global/carbon-footprint (1 call, 200)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET marketing-common-api.brevo.com/reports/carbon-footprint"
+   }
+  },
+  {
+   "id": "settings.get_utm_settings",
+   "name": "Get UTM tracking settings",
+   "description": "Returns whether UTM tracking is enabled and the configured UTM parameters for templates, campaigns and workflows. Use it to review how links are tagged for analytics.",
+   "domain": "settings",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://marketing-common-api.brevo.com/settings/utm-settings",
+    "query": {},
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [],
+    "properties": {}
+   },
+   "produces": {
+    "utmTrackingEnabled": "$.utmTrackingEnabled",
+    "utmSettings": "$.utmSettings"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; called when the user opened /global/utms (1 call, 200)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET marketing-common-api.brevo.com/settings/utm-settings"
+   }
+  },
+  {
+   "id": "reports.get_campaign_calendar",
+   "name": "Get campaign calendar",
+   "description": "Returns the dates on which marketing campaigns were sent within a date range. Use it to see campaign activity over time on the statistics page.",
+   "domain": "reports",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://marketing-report-statistics.brevo.com/campaigns/calendar",
+    "query": {
+     "startDate": "{{startDate}}",
+     "endDate": "{{endDate}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "startDate",
+     "endDate"
+    ],
+    "properties": {
+     "startDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Range start, YYYY-MM-DD."
+     },
+     "endDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Range end, YYYY-MM-DD."
+     }
+    }
+   },
+   "produces": {
+    "dates": "$.dates"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; called on /marketing-reports/statistics (1 call, 200)."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET marketing-report-statistics.brevo.com/campaigns/calendar"
+   }
+  },
+  {
+   "id": "reports.get_campaign_statistics",
+   "name": "Get campaign statistics",
+   "description": "Returns per-campaign performance (sent, delivered, opens, clicks, bounces, unsubscribes) and totals for campaigns sent within a date range, optionally filtered by channel. Use it to compare campaign results.",
+   "domain": "reports",
+   "auth": "session",
+   "request": {
+    "method": "GET",
+    "url": "https://marketing-report-statistics.brevo.com/campaigns/statistics",
+    "query": {
+     "startDate": "{{startDate}}",
+     "endDate": "{{endDate}}",
+     "page": "{{page}}",
+     "pageSize": "{{pageSize}}",
+     "sortBy": "{{sortBy}}",
+     "sortOrder": "{{sortOrder}}",
+     "campaignType": "{{campaignType}}"
+    },
+    "headers": {},
+    "body": null
+   },
+   "params": {
+    "type": "object",
+    "required": [
+     "startDate",
+     "endDate"
+    ],
+    "properties": {
+     "startDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Range start, YYYY-MM-DD."
+     },
+     "endDate": {
+      "type": "string",
+      "format": "date",
+      "description": "Range end, YYYY-MM-DD."
+     },
+     "page": {
+      "type": "integer",
+      "description": "Page to return, starting at 1.",
+      "default": 1
+     },
+     "pageSize": {
+      "type": "integer",
+      "description": "Campaigns per page (1 and 10 observed).",
+      "default": 10
+     },
+     "sortBy": {
+      "type": "string",
+      "description": "Sort field ('sendDate' observed).",
+      "default": "sendDate"
+     },
+     "sortOrder": {
+      "type": "string",
+      "enum": [
+       "asc",
+       "desc"
+      ],
+      "description": "Sort direction ('desc' observed).",
+      "default": "desc"
+     },
+     "campaignType": {
+      "type": "string",
+      "description": "Optional channel filter ('email' and 'sms' observed). Omit for all."
+     }
+    }
+   },
+   "produces": {
+    "campaigns": "$.data",
+    "totals": "$.total"
+   },
+   "consumes": {},
+   "same_as": null,
+   "destructive": false,
+   "idempotent": true,
+   "plan_gated": false,
+   "side_effects": [],
+   "verification": {
+    "status": "observed",
+    "evidence": [
+     "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+    ],
+    "note": "No FLOW line; called on /marketing-reports/statistics (3 calls, all 200), with campaignType email, sms and none."
+   },
+   "source": {
+    "kind": "capture",
+    "ref": "GET marketing-report-statistics.brevo.com/campaigns/statistics"
+   }
+  }
+ ],
+ "rejected": [
+  {
+   "endpoint": "GET crm-backend-api.brevo.com/crm/backend/organization-info",
+   "reason": "app bootstrap: activated applications and feature toggles loaded on every CRM page"
+  },
+  {
+   "endpoint": "GET crm-backend-api.brevo.com/crm/backend/organization/config",
+   "reason": "app bootstrap: CRM organization config loaded on every CRM page"
+  },
+  {
+   "endpoint": "GET crm-backend-api.brevo.com/crm/backend/plan-manager-info",
+   "reason": "plan and quota info fetched automatically to gate UI, not a user action"
+  },
+  {
+   "endpoint": "GET crm-backend-api.brevo.com/crm/backend/{{backendId}}",
+   "reason": "feature flag lookup (feature/source query, boolean response)"
+  },
+  {
+   "endpoint": "GET dp-functions-api.brevo.com/api/functions",
+   "reason": "only a 403 was observed; called automatically on contact settings page, purpose and successful response unknown"
+  },
+  {
+   "endpoint": "GET editor-api.brevo.com/editor-api/localization/languages",
+   "reason": "reference language list loaded automatically to render the templates listing"
+  },
+  {
+   "endpoint": "GET editor-api.brevo.com/editor-api/localization/settings",
+   "reason": "feature/plan gate for localization (featureEnabled, maxLanguages)"
+  },
+  {
+   "endpoint": "GET email-campaigns-backend.brevo.com/email-campaign/api/config",
+   "reason": "app bootstrap: plan info, limits and permissions loaded on every campaign page"
+  },
+  {
+   "endpoint": "GET events-management-http.brevo.com/categories",
+   "reason": "UI metadata (event categories) loaded automatically on contact list pages"
+  },
+  {
+   "endpoint": "GET events-timeline-http.brevo.com/organizations/{{organizationId}}/objects/contacts/filters",
+   "reason": "UI metadata: filter chips for the contact activity timeline"
+  },
+  {
+   "endpoint": "GET external-feeds-api.brevo.com/feeds/account",
+   "reason": "feature/plan status for external feeds, loaded automatically"
+  },
+  {
+   "endpoint": "GET folder-engine.brevo.com/folders/layers",
+   "reason": "sidebar folder tree for listings; only 204 empty responses observed"
+  },
+  {
+   "endpoint": "GET forms-api.brevo.com/forms-api/account",
+   "reason": "app bootstrap: account and organization config for the forms app"
+  },
+  {
+   "endpoint": "GET ip-management-api.brevo.com/api/account/permissions",
+   "reason": "permissions and feature flags for the senders UI"
+  },
+  {
+   "endpoint": "GET loyalty-api.brevo.com/loyalty/{{loyaltyId}}",
+   "reason": "user permission check (observed as /loyalty/get-user-permissions), not a user action"
+  },
+  {
+   "endpoint": "GET marketing-campaign-api.brevo.com/marketing-campaign/api/client/toggle-features",
+   "reason": "feature toggles"
+  },
+  {
+   "endpoint": "GET marketing-common-api.brevo.com/client/feature-toggles",
+   "reason": "feature toggles"
+  },
+  {
+   "endpoint": "GET marketing-common-api.brevo.com/client/info",
+   "reason": "app bootstrap: current client info loaded automatically"
+  },
+  {
+   "endpoint": "GET marketing-common-api.brevo.com/client/upgrade-flags",
+   "reason": "upsell banner flags"
+  },
+  {
+   "endpoint": "GET marketing-notification.brevo.com/marketing/notification-list",
+   "reason": "notification polling on every page"
+  },
+  {
+   "endpoint": "GET marketing-notification.brevo.com/marketing/user-privilege",
+   "reason": "user privilege lookup used to gate UI on every page"
+  }
+ ]
+}

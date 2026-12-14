@@ -1,0 +1,17 @@
+{
+  "name": "private outbound webhook lifecycle: create, read, update, deactivate, activate (internal webhooks API)",
+  "steps": [
+    {"action": "webhooks.list_webhook_event_categories"},
+    {"action": "webhooks.create_outbound_webhook", "params": {"name": "zz-catalog-test-${run}", "url": "https://example.com/zz-catalog-test-${run}", "eventCategory": "transactional email", "events": ["delivered", "opened", "click"], "batched": false}, "save": {"webhookId": "$.webhook_id"}},
+    {"action": "webhooks.get_outbound_webhook", "params": {"webhookId": "${webhookId}"}},
+    {"action": "webhooks.update_outbound_webhook", "params": {"webhookId": "${webhookId}", "name": "zz-catalog-test-${run}-renamed", "url": "https://example.com/zz-catalog-test-${run}", "eventCategory": "transactional email", "events": ["delivered", "opened", "click", "hardBounce"], "batched": false, "failedAlertEnabled": true}},
+    {"action": "webhooks.deactivate_outbound_webhook", "params": {"webhookId": "${webhookId}"}},
+    {"action": "webhooks.activate_outbound_webhook", "params": {"webhookId": "${webhookId}"}},
+    {"action": "webhooks.deactivate_outbound_webhook", "params": {"webhookId": "${webhookId}"}},
+    {"action": "webhooks.get_outbound_webhook", "params": {"webhookId": "${webhookId}"}},
+    {"action": "webhooks.list_outbound_webhooks"}
+  ],
+  "cleanup": [
+    {"action": "webhooks.delete_outbound_webhook", "params": {"webhookId": "${webhookId}"}}
+  ]
+}

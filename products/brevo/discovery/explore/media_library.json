@@ -1,0 +1,137 @@
+{
+  "area": "media_library",
+  "flows": [
+    {
+      "action": "create media folder",
+      "status": "performed",
+      "ui_path": "Media > Create folder",
+      "notes": "zz-catalog-test-folder"
+    },
+    {
+      "action": "upload image file",
+      "status": "performed",
+      "ui_path": "Media > Add file > Upload",
+      "notes": "PNG generated in the browser"
+    },
+    {
+      "action": "search media files by name",
+      "status": "performed",
+      "ui_path": "Media > Search your files",
+      "notes": ""
+    },
+    {
+      "action": "filter media files by type",
+      "status": "performed",
+      "ui_path": "Media > Type > Uploaded images",
+      "notes": ""
+    },
+    {
+      "action": "sort media files",
+      "status": "performed",
+      "ui_path": "Media > sort dropdown > A to Z",
+      "notes": ""
+    },
+    {
+      "action": "move file to folder",
+      "status": "performed",
+      "ui_path": "Media > select file > Move to > Move here",
+      "notes": "Uses the files/rename endpoint"
+    },
+    {
+      "action": "open image details",
+      "status": "not_found",
+      "ui_path": "Media > double-click file card",
+      "notes": "No detail view appeared"
+    },
+    {
+      "action": "rename file",
+      "status": "performed",
+      "ui_path": "Media > select file > more actions > Rename",
+      "notes": ""
+    },
+    {
+      "action": "download file",
+      "status": "performed",
+      "ui_path": "Media > select file > more actions > Download",
+      "notes": "Clicked, but no browser download event was seen within 5 seconds"
+    },
+    {
+      "action": "import image from URL",
+      "status": "performed",
+      "ui_path": "Media > Add file > Import from URL",
+      "notes": "Imported file got a random hash name"
+    },
+    {
+      "action": "delete file",
+      "status": "blocked",
+      "ui_path": "Media > select file > Delete > Delete",
+      "notes": "DELETE request blocked by recorder"
+    },
+    {
+      "action": "rename folder",
+      "status": "performed",
+      "ui_path": "Media > folder more actions > Rename",
+      "notes": ""
+    },
+    {
+      "action": "delete folder",
+      "status": "blocked",
+      "ui_path": "Media > folder more actions > Delete > Delete",
+      "notes": "DELETE request blocked; it uses the files/{id} endpoint"
+    },
+    {
+      "action": "generate image with AI",
+      "status": "performed",
+      "ui_path": "Media > Generate image",
+      "notes": "Generated twice; results were saved into the test folder"
+    },
+    {
+      "action": "filter to AI generated images",
+      "status": "performed",
+      "ui_path": "Media > Type > AI generated",
+      "notes": ""
+    },
+    {
+      "action": "open folder contents",
+      "status": "performed",
+      "ui_path": "Media > folder row",
+      "notes": ""
+    },
+    {
+      "action": "refine image with AI",
+      "status": "performed",
+      "ui_path": "Media > select file > Refine Image > prompt",
+      "notes": ""
+    },
+    {
+      "action": "remove image background with AI",
+      "status": "performed",
+      "ui_path": "Media > select file > Refine Image > Remove background",
+      "notes": "Same edit-image endpoint as refine"
+    },
+    {
+      "action": "delete multiple files at once",
+      "status": "blocked",
+      "ui_path": "Media > select files > Delete > Delete",
+      "notes": "One DELETE request per file, both blocked"
+    },
+    {
+      "action": "move multiple files to another folder",
+      "status": "performed",
+      "ui_path": "Media > select files > Move to > My Files > Move here",
+      "notes": "Two files/rename requests returned 200; the destination was not confirmed in the UI"
+    },
+    {
+      "action": "switch to list layout",
+      "status": "performed",
+      "ui_path": "Media > List layout",
+      "notes": "View toggle"
+    }
+  ],
+  "not_explored": [
+    "Boost resolution and Generate variation: AI edit options next to Remove background, not clicked",
+    "Add reference images, ratio, style and example prompts in the image generation panel: left at defaults",
+    "Oldest to newest and Z to A sort options: same kind of request as the sort already captured",
+    "Duplicate, archive and area settings: no such controls seen in this area"
+  ]
+}

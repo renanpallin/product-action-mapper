@@ -1,0 +1,511 @@
+{
+  "actions": [
+    {
+      "id": "settings.list_api_keys",
+      "name": "List API keys",
+      "description": "Lists the account's API v3 keys with name, status, creation and last-used dates, expiry and access mode. Use it to audit which keys exist before creating or revoking one.",
+      "domain": "settings",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://account-management-backend.brevo.com/api/keys/api_v3",
+        "query": {},
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [],
+        "properties": {}
+      },
+      "produces": {
+        "keyIdentifiers": "$.keys[*].identifier",
+        "count": "$.count"
+      },
+      "consumes": {},
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+        ],
+        "note": "FLOW: none recorded; called once when the user opened the API keys page (/settings/keys/api)."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET account-management-backend.brevo.com/api/keys/api_v3"
+      }
+    },
+    {
+      "id": "settings.get_smtp_settings",
+      "name": "View SMTP keys and server settings",
+      "description": "Returns the SMTP relay server, port and login together with the account's SMTP keys. Use it when configuring an application to send email through Brevo SMTP.",
+      "domain": "settings",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://account-management-backend.brevo.com/api/keys/smtp",
+        "query": {},
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [],
+        "properties": {}
+      },
+      "produces": {
+        "smtpServer": "$.smtp_server",
+        "smtpPort": "$.smtp_port",
+        "smtpLogin": "$.smtp_login"
+      },
+      "consumes": {},
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+        ],
+        "note": "FLOW: none recorded; called once when the user opened the SMTP keys page (/settings/keys/smtp)."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET account-management-backend.brevo.com/api/keys/smtp"
+      }
+    },
+    {
+      "id": "integrations.list_app_store_categories",
+      "name": "List app store categories and authors",
+      "description": "Returns the categories and authors (partners) used to filter the Brevo app store. Use it to get valid category and author ids before browsing apps.",
+      "domain": "integrations",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://app-store-backend.brevo.com/categories",
+        "query": {},
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [],
+        "properties": {}
+      },
+      "produces": {
+        "categoryIds": "$.categoryList[*].id",
+        "authorIds": "$.authorList[*].id"
+      },
+      "consumes": {},
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+        ],
+        "note": "FLOW: none recorded; called when the user opened the app store (/app-store) and the e-commerce page (/ecommerce)."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET app-store-backend.brevo.com/categories"
+      }
+    },
+    {
+      "id": "integrations.search_app_store",
+      "name": "Browse app store integrations",
+      "description": "Lists the apps and integrations available in the Brevo app store, filtered by category, author or partner status, with pagination. Use it to find an integration to connect.",
+      "domain": "integrations",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://app-store-backend.brevo.com/apps",
+        "query": {
+          "author": "{{author}}",
+          "category": "{{category}}",
+          "isPartner": "{{isPartner}}",
+          "limit": "{{limit}}",
+          "offset": "{{offset}}"
+        },
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [],
+        "properties": {
+          "author": {
+            "type": "string",
+            "description": "Author (partner) id to filter by."
+          },
+          "category": {
+            "type": "string",
+            "description": "Category id to filter by."
+          },
+          "isPartner": {
+            "type": "boolean",
+            "description": "Only apps built by Brevo partners."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Page size."
+          },
+          "offset": {
+            "type": "integer",
+            "description": "Number of apps to skip."
+          }
+        }
+      },
+      "produces": {
+        "appIds": "$.appList[*].id",
+        "totalCount": "$.totalCount"
+      },
+      "consumes": {
+        "category": "integrations.list_app_store_categories.categoryIds",
+        "author": "integrations.list_app_store_categories.authorIds"
+      },
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+        ],
+        "note": "FLOW: none recorded; called when the user opened the app store (/app-store) and the e-commerce page (/ecommerce). Query values were not captured, only the keys."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET app-store-backend.brevo.com/apps"
+      }
+    },
+    {
+      "id": "contacts.check_list_automation_dependencies",
+      "name": "Check automations using a contact list",
+      "description": "Returns the automations that depend on a contact list. Use it before deleting or moving a list to see which workflows would be affected.",
+      "domain": "contacts",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://automation-engine-http-public.brevo.com/dependency/check/list",
+        "query": {
+          "entity_id": "{{entity_id}}",
+          "limit": "{{limit}}"
+        },
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "entity_id"
+        ],
+        "properties": {
+          "entity_id": {
+            "type": "integer",
+            "description": "Id of the contact list to check."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of dependent automations to return."
+          }
+        }
+      },
+      "produces": {
+        "dependencies": "$.data",
+        "totalCount": "$.totalCount"
+      },
+      "consumes": {
+        "entity_id": "contacts.create_list.id"
+      },
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+        ],
+        "note": "FLOW: contacts: delete contact list; contacts: move contact list to another folder; contacts: search contact lists"
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET automation-engine-http-public.brevo.com/dependency/check/list"
+      }
+    },
+    {
+      "id": "contacts.check_list_folder_automation_dependencies",
+      "name": "Check automations using a list folder",
+      "description": "Returns the automations that depend on the lists inside a contact list folder. Use it before deleting a folder to see which workflows would be affected.",
+      "domain": "contacts",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://automation-engine-http-public.brevo.com/dependency/check/list-folder",
+        "query": {
+          "entity_id": "{{entity_id}}",
+          "limit": "{{limit}}"
+        },
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "entity_id"
+        ],
+        "properties": {
+          "entity_id": {
+            "type": "integer",
+            "description": "Id of the list folder to check."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of dependent automations to return."
+          }
+        }
+      },
+      "produces": {
+        "dependencies": "$.data",
+        "totalCount": "$.totalCount"
+      },
+      "consumes": {
+        "entity_id": "contacts.create_folder.id"
+      },
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+        ],
+        "note": "FLOW: contacts: create list folder"
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET automation-engine-http-public.brevo.com/dependency/check/list-folder"
+      }
+    },
+    {
+      "id": "contacts.check_segment_automation_dependencies",
+      "name": "Check automations using a segment",
+      "description": "Returns the automations that depend on a contact segment. Use it before deleting or moving a segment to see which workflows would be affected.",
+      "domain": "contacts",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://automation-engine-http-public.brevo.com/dependency/check/segment",
+        "query": {
+          "entity_id": "{{entity_id}}",
+          "limit": "{{limit}}"
+        },
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [
+          "entity_id"
+        ],
+        "properties": {
+          "entity_id": {
+            "type": "integer",
+            "description": "Id of the segment to check."
+          },
+          "limit": {
+            "type": "integer",
+            "description": "Maximum number of dependent automations to return."
+          }
+        }
+      },
+      "produces": {
+        "dependencies": "$.data",
+        "totalCount": "$.totalCount"
+      },
+      "consumes": {},
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+        ],
+        "note": "FLOW: contacts: refresh, move and delete segment"
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET automation-engine-http-public.brevo.com/dependency/check/segment"
+      }
+    },
+    {
+      "id": "automation.get_processing_status",
+      "name": "View automation processing status",
+      "description": "Returns the automation engine's processing status for the account: pending actions, events and triggers, and the action and event rate limits. Use it to diagnose delayed automations.",
+      "domain": "automation",
+      "auth": "session",
+      "request": {
+        "method": "GET",
+        "url": "https://automation-engine-http-public.brevo.com/processing-details",
+        "query": {},
+        "headers": {},
+        "body": null
+      },
+      "params": {
+        "type": "object",
+        "required": [],
+        "properties": {}
+      },
+      "produces": {
+        "processingStatus": "$.processingStatus",
+        "pendingActionsCount": "$.pendingActionsCount"
+      },
+      "consumes": {},
+      "same_as": null,
+      "destructive": false,
+      "idempotent": true,
+      "plan_gated": false,
+      "side_effects": [],
+      "verification": {
+        "status": "observed",
+        "evidence": [
+          "products/brevo/discovery/traces/20261213T202238Z-session1.jsonl"
+        ],
+        "note": "FLOW: none recorded; called when the user opened the automation advanced settings (/automation/advanced) and automations list (/automation/automations)."
+      },
+      "source": {
+        "kind": "capture",
+        "ref": "GET automation-engine-http-public.brevo.com/processing-details"
+      }
+    }
+  ],
+  "rejected": [
+    {
+      "endpoint": "GET account-app.brevo.com/account/api/{{apiId}}/setup",
+      "reason": "loaded automatically on the two-factor authentication page with an empty response; security setup bootstrap, no observable user action"
+    },
+    {
+      "endpoint": "GET account-app.brevo.com/account/apps/information",
+      "reason": "account/app bootstrap context loaded on every settings page (user, plan, activated apps, flags), not a user action"
+    },
+    {
+      "endpoint": "GET account-management-backend.brevo.com/api/keys/api_v3/expiring",
+      "reason": "expiring-keys warning check loaded automatically with the API keys page to render a banner, not a user action"
+    },
+    {
+      "endpoint": "GET account-management-backend.brevo.com/api/settings",
+      "reason": "account preferences context (timezone, date format, locale) loaded on every settings page; app bootstrap, not a user action"
+    },
+    {
+      "endpoint": "GET account-management-backend.brevo.com/api/settings/list-timezone",
+      "reason": "static timezone reference list used to populate dropdowns, not a user action"
+    },
+    {
+      "endpoint": "GET agent-insight.brevo.com/api/agent/chats",
+      "reason": "AI agent sidebar widget data loaded on page load, not a user action"
+    },
+    {
+      "endpoint": "GET agent-insight.brevo.com/api/agent/organization",
+      "reason": "AI agent feature toggles and org classification, loaded automatically"
+    },
+    {
+      "endpoint": "GET ai-assistant-backend.brevo.com/organization",
+      "reason": "AI assistant organization context loaded automatically on page load, not a user action"
+    },
+    {
+      "endpoint": "GET ai-support-saas-api-tickets.brevo.com/api/v1/userInfo",
+      "reason": "support widget user/org context loaded automatically, not a user action"
+    },
+    {
+      "endpoint": "GET analytics-api.brevo.com/orders/count",
+      "reason": "background count on the plan upgrade page that failed with 401; no response observed and not a user action"
+    },
+    {
+      "endpoint": "GET analytics-api.brevo.com/settings",
+      "reason": "e-commerce app bootstrap config (account, plan, feature flags), loaded automatically"
+    },
+    {
+      "endpoint": "GET analytics-api.brevo.com/store/detection",
+      "reason": "automatic store detection check on the e-commerce page, not a user action"
+    },
+    {
+      "endpoint": "GET analytics-api.brevo.com/v1/{{vId}}",
+      "reason": "e-commerce onboarding eligibility status loaded automatically to render the page, not a user action"
+    },
+    {
+      "endpoint": "GET app-store-backend.brevo.com/account-info",
+      "reason": "app store bootstrap context (account, feature toggles, permissions), not a user action"
+    },
+    {
+      "endpoint": "GET app-store-backend.brevo.com/extensibility/integrations",
+      "reason": "extension slot data loaded automatically for the contact page sidebar, empty in capture; not a user action"
+    },
+    {
+      "endpoint": "POST app.brevo.com/cdn-cgi/rum",
+      "reason": "Cloudflare real-user-monitoring telemetry (tracking), blocked by the recorder"
+    },
+    {
+      "endpoint": "GET app.brevo.com/undefined/",
+      "reason": "malformed frontend request to an undefined path returning a string; not a user action"
+    },
+    {
+      "endpoint": "GET asset-sharing.brevo.com/api/notifications",
+      "reason": "asset sharing notifications loaded automatically on the templates listing, not a user action"
+    },
+    {
+      "endpoint": "GET ato-manager.brevo.com/user/feature-toggle",
+      "reason": "feature toggle, not a user action"
+    },
+    {
+      "endpoint": "GET billing-v2.brevo.com/billing/api/v2/organization/currency",
+      "reason": "organization currency lookup used to format prices, loaded automatically"
+    },
+    {
+      "endpoint": "GET billing-v2.brevo.com/billing/api/v2/organization/push-credits",
+      "reason": "push credit quota fetched automatically to render usage, not a user action"
+    },
+    {
+      "endpoint": "GET billing-v2.brevo.com/billing/api/v2/plans",
+      "reason": "plan pricing loaded automatically on the members page for seat upsell, not a deliberate user action"
+    },
+    {
+      "endpoint": "GET billing.brevo.com/billing/api/organization/currency",
+      "reason": "organization currency lookup used to format prices, loaded automatically"
+    },
+    {
+      "endpoint": "GET campaign-common-api.brevo.com/feature-toggle/unleash",
+      "reason": "feature toggle, not a user action"
+    },
+    {
+      "endpoint": "GET campaign-common-api.brevo.com/getTotalUsersConfig",
+      "reason": "contact totals/attribute config loaded automatically with the campaign listing to render counts, not a user action"
+    },
+    {
+      "endpoint": "GET campaign-common-api.brevo.com/v2/FeatureToggle",
+      "reason": "feature toggle, not a user action"
+    },
+    {
+      "endpoint": "GET cdp-analytics-api.brevo.com/account",
+      "reason": "analytics plan/eligibility context loaded automatically on the analytics page, not a user action"
+    }
+  ]
+}

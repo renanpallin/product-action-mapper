@@ -1,0 +1,308 @@
+{"ts": 1797194059.588022, "area": "contacts", "flow": "create contact", "worker": null}
+{"ts": 1797194081.5105028, "area": "contacts", "flow": "search contacts", "worker": null}
+{"ts": 1797194088.716204, "area": "contacts", "flow": "filter contacts by attribute", "worker": null}
+{"ts": 1797194146.38111, "area": "contacts", "flow": "save contact filter as segment", "worker": null}
+{"ts": 1797194163.697682, "area": "contacts", "flow": "save contact view", "worker": null}
+{"ts": 1797194194.859958, "area": "contacts", "flow": "rename contact view", "worker": null}
+{"ts": 1797194204.7038321, "area": "contacts", "flow": "delete contact view", "worker": null}
+{"ts": 1797194215.32805, "area": "contacts", "flow": "view contact bulk actions", "worker": null}
+{"ts": 1797194255.8198211, "area": "contacts", "flow": "create contact list", "worker": null}
+{"ts": 1797194282.451877, "area": "contacts", "flow": "search contact lists", "worker": null}
+{"ts": 1797194324.183367, "area": "contacts", "flow": "recalculate contact counts", "worker": null}
+{"ts": 1797194332.345367, "area": "contacts", "flow": "create list folder", "worker": null}
+{"ts": 1797194374.012737, "area": "contacts", "flow": "rename list folder", "worker": null}
+{"ts": 1797194383.4132822, "area": "contacts", "flow": "delete list folder", "worker": null}
+{"ts": 1797194394.382598, "area": "contacts", "flow": "move contact list to another folder", "worker": null}
+{"ts": 1797194410.8196108, "area": "contacts", "flow": "delete contact list", "worker": null}
+{"ts": 1797194439.377047, "area": "contacts", "flow": "add contact to list", "worker": null}
+{"ts": 1797194481.837891, "area": "contacts", "flow": "view contact bulk action menu", "worker": null}
+{"ts": 1797194488.982503, "area": "contacts", "flow": "export selected contacts", "worker": null}
+{"ts": 1797194510.294233, "area": "contacts", "flow": "bulk edit contact attribute", "worker": null}
+{"ts": 1797194529.31123, "area": "contacts", "flow": "assign contact to owner", "worker": null}
+{"ts": 1797194561.556211, "area": "contacts", "flow": "blocklist contact", "worker": null}
+{"ts": 1797194603.0371509, "area": "contacts", "flow": "delete contact permanently", "worker": null}
+{"ts": 1797194630.065757, "area": "contacts", "flow": "create contact with phone number", "worker": null}
+{"ts": 1797194642.34892, "area": "contacts", "flow": "create contact", "worker": null}
+{"ts": 1797194673.608879, "area": "contacts", "flow": "edit contact details", "worker": null}
+{"ts": 1797194682.7481868, "area": "contacts", "flow": "add note to contact", "worker": null}
+{"ts": 1797194701.8711228, "area": "contacts", "flow": "edit contact note", "worker": null}
+{"ts": 1797194723.900799, "area": "contacts", "flow": "delete contact note", "worker": null}
+{"ts": 1797194738.521798, "area": "contacts", "flow": "create task for contact", "worker": null}
+{"ts": 1797194762.2835982, "area": "contacts", "flow": "update contact subscription preferences", "worker": null}
+{"ts": 1797194793.832758, "area": "contacts", "flow": "add contact to list from contact profile", "worker": null}
+{"ts": 1797194845.2906492, "area": "contacts", "flow": "remove contact from list", "worker": null}
+{"ts": 1797194864.7143, "area": "contacts", "flow": "view contact quick actions", "worker": null}
+{"ts": 1797194870.294671, "area": "contacts", "flow": "upload file to contact", "worker": null}
+{"ts": 1797194887.2798889, "area": "contacts", "flow": "download contact file, filter history, and delete contact file", "worker": null}
+{"ts": 1797194898.800575, "area": "contacts", "flow": "import contacts", "worker": null}
+{"ts": 1797195100.1677902, "area": "contacts", "flow": "refresh, move and delete segment", "worker": null}
+{"ts": 1797195123.691106, "area": "contacts", "flow": "create segment folder and move segment", "worker": null}
+{"ts": 1797195157.552299, "area": "contacts", "flow": "open segment and view its contacts", "worker": null}
+{"ts": 1797195172.748288, "area": "contacts", "flow": "edit segment conditions", "worker": null}
+{"ts": 1797195193.756453, "area": "contacts", "flow": "open contact settings", "worker": null}
+{"ts": 1797195224.749583, "area": "contacts", "flow": "create contact attribute", "worker": null}
+{"ts": 1797195252.827779, "area": "contacts", "flow": "edit and delete contact attribute", "worker": null}
+{"ts": 1797195271.91975, "area": "contacts", "flow": "delete contact attribute", "worker": null}
+{"ts": 1797195286.001743, "area": "contacts", "flow": "manage attribute visibility", "worker": null}
+{"ts": 1797195313.6186922, "area": "contacts", "flow": "create and delete attribute group on contact details page", "worker": null}
+{"ts": 1797195346.81164, "area": "contacts", "flow": "toggle last detected location setting", "worker": null}
+{"ts": 1797195402.228974, "area": "contacts", "flow": "customize contact table columns", "worker": null}
+{"ts": 1797195433.7594628, "area": "contacts", "flow": "load a list to view its contacts", "worker": null}
+{"ts": 1797195461.437052, "area": "contacts", "flow": "update saved contact view", "worker": null}
+{"ts": 1797195472.066467, "area": "contacts", "flow": "rename and delete segment folder", "worker": null}
+{"ts": 1797196144.950708, "area": "companies", "flow": "create company", "worker": "2"}
+{"ts": 1797196146.386606, "area": "home", "flow": "open home page customization", "worker": "1"}
+{"ts": 1797196149.433277, "area": "deals", "flow": "start CRM onboarding (set up deals and pipelines)", "worker": "3"}
+{"ts": 1797196152.317651, "area": "campaigns", "flow": "create campaign folder", "worker": "5"}
+{"ts": 1797196153.707927, "area": "home", "flow": "remove a home widget and save the page layout", "worker": "1"}
+{"ts": 1797196160.947259, "area": "deals", "flow": "create sales pipeline", "worker": "3"}
+{"ts": 1797196161.212372, "area": "campaigns", "flow": "create email campaign", "worker": "5"}
+{"ts": 1797196164.320311, "area": "home", "flow": "add a widget back to the home page and save", "worker": "1"}
+{"ts": 1797196164.808403, "area": "forms", "flow": "create sign-up form", "worker": "7"}
+{"ts": 1797196168.710002, "area": "companies", "flow": "open company detail page", "worker": "2"}
+{"ts": 1797196177.304169, "area": "companies", "flow": "edit company name and fields", "worker": "2"}
+{"ts": 1797196182.501175, "area": "deals", "flow": "create deal", "worker": "3"}
+{"ts": 1797196188.572788, "area": "campaigns", "flow": "add subject line to email campaign", "worker": "5"}
+{"ts": 1797196190.8261719, "area": "home", "flow": "browse the calendar to another month", "worker": "1"}
+{"ts": 1797196203.51249, "area": "home", "flow": "create a contact from the home shortcut", "worker": "1"}
+{"ts": 1797196205.45883, "area": "campaigns", "flow": "set email campaign recipients", "worker": "5"}
+{"ts": 1797196205.697811, "area": "companies", "flow": "edit company note", "worker": "2"}
+{"ts": 1797196212.4143538, "area": "companies", "flow": "pin company note", "worker": "2"}
+{"ts": 1797196213.850649, "area": "forms", "flow": "list unsubscribe forms", "worker": "7"}
+{"ts": 1797196219.799001, "area": "companies", "flow": "delete company note", "worker": "2"}
+{"ts": 1797196233.653196, "area": "companies", "flow": "create task for company", "worker": "2"}
+{"ts": 1797196245.127604, "area": "templates", "flow": "create template folder", "worker": "6"}
+{"ts": 1797196247.080568, "area": "companies", "flow": "upload file to company", "worker": "2"}
+{"ts": 1797196252.265072, "area": "templates", "flow": "create email template", "worker": "6"}
+{"ts": 1797196253.066964, "area": "deals", "flow": "switch deals to list view", "worker": "3"}
+{"ts": 1797196253.4442382, "area": "automations", "flow": "start creating an automation (open automation builder)", "worker": "4"}
+{"ts": 1797196258.4843898, "area": "forms", "flow": "create unsubscribe form", "worker": "7"}
+{"ts": 1797196264.712302, "area": "companies", "flow": "download company attachment", "worker": "2"}
+{"ts": 1797196269.097706, "area": "automations", "flow": "create automation", "worker": "4"}
+{"ts": 1797196272.0267498, "area": "deals", "flow": "search deals by name", "worker": "3"}
+{"ts": 1797196272.170203, "area": "companies", "flow": "delete company attachment", "worker": "2"}
+{"ts": 1797196274.3190222, "area": "campaigns", "flow": "design email campaign content", "worker": "5"}
+{"ts": 1797196280.223659, "area": "automations", "flow": "search automation templates", "worker": "4"}
+{"ts": 1797196280.27827, "area": "deals", "flow": "open deal detail page", "worker": "3"}
+{"ts": 1797196282.733949, "area": "companies", "flow": "view company history and associations", "worker": "2"}
+{"ts": 1797196283.020137, "area": "automations", "flow": "create automation from scratch", "worker": "4"}
+{"ts": 1797196291.970613, "area": "deals", "flow": "edit deal amount", "worker": "3"}
+{"ts": 1797196292.083345, "area": "home", "flow": "open the notification center", "worker": "1"}
+{"ts": 1797196299.5021708, "area": "forms", "flow": "list profile update forms", "worker": "7"}
+{"ts": 1797196300.7643101, "area": "automations", "flow": "rename automation", "worker": "4"}
+{"ts": 1797196301.384678, "area": "deals", "flow": "move deal to another pipeline stage", "worker": "3"}
+{"ts": 1797196301.667511, "area": "forms", "flow": "search profile update forms by name", "worker": "7"}
+{"ts": 1797196308.751484, "area": "home", "flow": "view email deliverability score details", "worker": "1"}
+{"ts": 1797196309.5034409, "area": "campaigns", "flow": "send test email of campaign", "worker": "5"}
+{"ts": 1797196314.1908228, "area": "forms", "flow": "duplicate profile update form", "worker": "7"}
+{"ts": 1797196315.9868312, "area": "companies", "flow": "associate contact with company", "worker": "2"}
+{"ts": 1797196321.564491, "area": "automations", "flow": "add trigger step to automation", "worker": "4"}
+{"ts": 1797196322.235125, "area": "home", "flow": "create a draft email campaign from the home shortcut", "worker": "1"}
+{"ts": 1797196325.6326778, "area": "companies", "flow": "import companies from CSV file", "worker": "2"}
+{"ts": 1797196327.3423202, "area": "deals", "flow": "add note to deal", "worker": "3"}
+{"ts": 1797196338.859995, "area": "forms", "flow": "open profile update form in editor", "worker": "7"}
+{"ts": 1797196349.039286, "area": "home", "flow": "create a task from the home calendar", "worker": "1"}
+{"ts": 1797196353.380098, "area": "forms", "flow": "rename profile update form", "worker": "7"}
+{"ts": 1797196357.96489, "area": "deals", "flow": "mark follow-up task as done", "worker": "3"}
+{"ts": 1797196366.944143, "area": "forms", "flow": "save profile update form design", "worker": "7"}
+{"ts": 1797196368.3539798, "area": "deals", "flow": "list tasks", "worker": "3"}
+{"ts": 1797196371.7877738, "area": "home", "flow": "mark a task as done", "worker": "1"}
+{"ts": 1797196377.0189319, "area": "campaigns", "flow": "save email design", "worker": "5"}
+{"ts": 1797196379.601168, "area": "forms", "flow": "update profile update form settings", "worker": "7"}
+{"ts": 1797196383.302356, "area": "deals", "flow": "create task", "worker": "3"}
+{"ts": 1797196384.993634, "area": "home", "flow": "delete a task", "worker": "1"}
+{"ts": 1797196396.110102, "area": "automations", "flow": "add delay step to automation", "worker": "4"}
+{"ts": 1797196397.4329169, "area": "templates", "flow": "preview email template and send a test email", "worker": "6"}
+{"ts": 1797196401.562391, "area": "deals", "flow": "search tasks", "worker": "3"}
+{"ts": 1797196407.757567, "area": "campaigns", "flow": "schedule email campaign", "worker": "5"}
+{"ts": 1797196407.764794, "area": "companies", "flow": "search companies by name", "worker": "2"}
+{"ts": 1797196408.883565, "area": "templates", "flow": "browse template gallery (ready-to-use, basic, campaign emails)", "worker": "6"}
+{"ts": 1797196409.228405, "area": "deals", "flow": "edit task", "worker": "3"}
+{"ts": 1797196413.768777, "area": "forms", "flow": "delete profile update form", "worker": "7"}
+{"ts": 1797196415.926937, "area": "companies", "flow": "sort companies by name", "worker": "2"}
+{"ts": 1797196417.514436, "area": "automations", "flow": "view automation settings", "worker": "4"}
+{"ts": 1797196425.4511292, "area": "automations", "flow": "enable contact re-entry and save automation settings", "worker": "4"}
+{"ts": 1797196426.231864, "area": "deals", "flow": "complete task from task list", "worker": "3"}
+{"ts": 1797196429.4053, "area": "companies", "flow": "filter companies by attribute", "worker": "2"}
+{"ts": 1797196430.067414, "area": "templates", "flow": "filter ready-to-use templates by category", "worker": "6"}
+{"ts": 1797196443.963032, "area": "campaigns", "flow": "add individual contact as email campaign recipient", "worker": "5"}
+{"ts": 1797196458.167487, "area": "templates", "flow": "use a ready-to-use template as the starting design", "worker": "6"}
+{"ts": 1797196458.3082829, "area": "deals", "flow": "delete task", "worker": "3"}
+{"ts": 1797196458.997217, "area": "home", "flow": "view usage and plan summary from the header", "worker": "1"}
+{"ts": 1797196467.335285, "area": "companies", "flow": "save filtered list as a view", "worker": "2"}
+{"ts": 1797196469.501908, "area": "automations", "flow": "view automation activity and contact statistics", "worker": "4"}
+{"ts": 1797196472.639497, "area": "companies", "flow": "create saved view", "worker": "2"}
+{"ts": 1797196473.365867, "area": "templates", "flow": "search past campaign emails to reuse as a template", "worker": "6"}
+{"ts": 1797196475.770813, "area": "home", "flow": "open the help panel", "worker": "1"}
+{"ts": 1797196479.6787999, "area": "automations", "flow": "view full automation report", "worker": "4"}
+{"ts": 1797196481.5780869, "area": "deals", "flow": "delete deal", "worker": "3"}
+{"ts": 1797196484.056479, "area": "home", "flow": "ask the AI assistant about campaign data", "worker": "1"}
+{"ts": 1797196489.0128481, "area": "campaigns", "flow": "search and filter email campaigns", "worker": "5"}
+{"ts": 1797196499.082044, "area": "companies", "flow": "bulk delete selected companies", "worker": "2"}
+{"ts": 1797196500.677669, "area": "deals", "flow": "export selected deals", "worker": "3"}
+{"ts": 1797196504.2142458, "area": "companies", "flow": "export selected companies", "worker": "2"}
+{"ts": 1797196504.824934, "area": "automations", "flow": "activate automation", "worker": "4"}
+{"ts": 1797196505.626389, "area": "templates", "flow": "search email templates", "worker": "6"}
+{"ts": 1797196508.954632, "area": "campaigns", "flow": "rename email campaign", "worker": "5"}
+{"ts": 1797196512.7800808, "area": "templates", "flow": "filter email templates by status", "worker": "6"}
+{"ts": 1797196516.4980218, "area": "home", "flow": "delete an AI assistant conversation", "worker": "1"}
+{"ts": 1797196516.498473, "area": "automations", "flow": "add contact action step to automation", "worker": "4"}
+{"ts": 1797196516.90286, "area": "deals", "flow": "delete deal", "worker": "3"}
+{"ts": 1797196520.365182, "area": "home", "flow": "start a new automation from the home shortcut", "worker": "1"}
+{"ts": 1797196520.707925, "area": "companies", "flow": "delete company", "worker": "2"}
+{"ts": 1797196525.8103669, "area": "templates", "flow": "open email template actions menu", "worker": "6"}
+{"ts": 1797196531.733713, "area": "templates", "flow": "preview email template", "worker": "6"}
+{"ts": 1797196540.6388228, "area": "companies", "flow": "create custom company attribute", "worker": "2"}
+{"ts": 1797196541.7013109, "area": "templates", "flow": "send test email of a template", "worker": "6"}
+{"ts": 1797196544.950672, "area": "deals", "flow": "edit sales pipeline settings", "worker": "3"}
+{"ts": 1797196545.703704, "area": "home", "flow": "create a draft email campaign from the home shortcut", "worker": "1"}
+{"ts": 1797196549.931968, "area": "transactional", "flow": "create email template", "worker": "7"}
+{"ts": 1797196552.349906, "area": "campaigns", "flow": "duplicate email campaign", "worker": "5"}
+{"ts": 1797196571.6108081, "area": "campaigns", "flow": "share email campaign template", "worker": "5"}
+{"ts": 1797196574.91646, "area": "automations", "flow": "pause automation", "worker": "4"}
+{"ts": 1797196578.151107, "area": "companies", "flow": "edit custom company attribute", "worker": "2"}
+{"ts": 1797196586.867619, "area": "companies", "flow": "delete custom company attribute", "worker": "2"}
+{"ts": 1797196594.295255, "area": "automations", "flow": "resume paused automation", "worker": "4"}
+{"ts": 1797196597.0236979, "area": "templates", "flow": "duplicate email template", "worker": "6"}
+{"ts": 1797196607.446495, "area": "automations", "flow": "deactivate automation", "worker": "4"}
+{"ts": 1797196617.3915598, "area": "transactional", "flow": "create email template folder", "worker": "7"}
+{"ts": 1797196621.967459, "area": "automations", "flow": "list automations and filter by status", "worker": "4"}
+{"ts": 1797196626.662905, "area": "deals", "flow": "configure which fields show on deal cards", "worker": "3"}
+{"ts": 1797196627.505289, "area": "meetings", "flow": "start Meetings onboarding", "worker": "2"}
+{"ts": 1797196635.7245271, "area": "transactional", "flow": "search email templates", "worker": "7"}
+{"ts": 1797196640.567713, "area": "templates", "flow": "open email template detail page", "worker": "6"}
+{"ts": 1797196642.6379259, "area": "campaigns", "flow": "create SMS campaign", "worker": "5"}
+{"ts": 1797196643.3366442, "area": "transactional", "flow": "filter email templates by status", "worker": "7"}
+{"ts": 1797196644.513061, "area": "meetings", "flow": "create meeting type", "worker": "2"}
+{"ts": 1797196651.185021, "area": "templates", "flow": "rename email template and save changes", "worker": "6"}
+{"ts": 1797196657.19252, "area": "deals", "flow": "restore upcoming activity on deal cards", "worker": "3"}
+{"ts": 1797196660.628198, "area": "transactional", "flow": "duplicate email template", "worker": "7"}
+{"ts": 1797196662.3570209, "area": "meetings", "flow": "skip calendar sync during onboarding", "worker": "2"}
+{"ts": 1797196666.7039309, "area": "templates", "flow": "activate email template", "worker": "6"}
+{"ts": 1797196669.314796, "area": "campaigns", "flow": "edit SMS message content and sender", "worker": "5"}
+{"ts": 1797196673.386673, "area": "meetings", "flow": "set default availability (finish onboarding)", "worker": "2"}
+{"ts": 1797196683.941828, "area": "automations", "flow": "search automations by name", "worker": "4"}
+{"ts": 1797196685.5019488, "area": "transactional", "flow": "open email template to edit", "worker": "7"}
+{"ts": 1797196689.461653, "area": "templates", "flow": "deactivate email template", "worker": "6"}
+{"ts": 1797196695.234432, "area": "ecommerce", "flow": "view e-commerce settings", "worker": "3"}
+{"ts": 1797196697.6400099, "area": "transactional", "flow": "rename and edit email template", "worker": "7"}
+{"ts": 1797196710.675234, "area": "ecommerce", "flow": "start connecting an online store from e-commerce settings", "worker": "3"}
+{"ts": 1797196713.631961, "area": "transactional", "flow": "send test email of template", "worker": "7"}
+{"ts": 1797196713.794004, "area": "automations", "flow": "edit automation description", "worker": "4"}
+{"ts": 1797196720.1125948, "area": "ecommerce", "flow": "browse e-commerce plugins and integrations", "worker": "3"}
+{"ts": 1797196721.9218078, "area": "templates", "flow": "delete email template", "worker": "6"}
+{"ts": 1797196723.656746, "area": "campaigns", "flow": "rename SMS campaign", "worker": "5"}
+{"ts": 1797196723.7180102, "area": "transactional", "flow": "activate email template", "worker": "7"}
+{"ts": 1797196724.745481, "area": "ecommerce", "flow": "search integrations for a store platform", "worker": "3"}
+{"ts": 1797196726.034505, "area": "meetings", "flow": "start booking page setup from settings", "worker": "2"}
+{"ts": 1797196733.216737, "area": "ecommerce", "flow": "filter integrations by eCommerce category", "worker": "3"}
+{"ts": 1797196743.113565, "area": "ecommerce", "flow": "list connected integrations", "worker": "3"}
+{"ts": 1797196748.463906, "area": "transactional", "flow": "deactivate email template", "worker": "7"}
+{"ts": 1797196752.298788, "area": "ecommerce", "flow": "start installing a store plugin (Shopify)", "worker": "3"}
+{"ts": 1797196759.7147598, "area": "meetings", "flow": "create meeting type with description, reminders and a booking question", "worker": "2"}
+{"ts": 1797196762.576928, "area": "automations", "flow": "duplicate automation", "worker": "4"}
+{"ts": 1797196765.716542, "area": "campaigns", "flow": "delete SMS campaign", "worker": "5"}
+{"ts": 1797196773.182559, "area": "automations", "flow": "delete automation", "worker": "4"}
+{"ts": 1797196781.321782, "area": "campaigns", "flow": "create WhatsApp campaign", "worker": "5"}
+{"ts": 1797196781.936285, "area": "transactional", "flow": "delete email template", "worker": "7"}
+{"ts": 1797196783.6472452, "area": "ecommerce", "flow": "view products list", "worker": "3"}
+{"ts": 1797196784.552557, "area": "media_library", "flow": "create media folder", "worker": "6"}
+{"ts": 1797196792.5026848, "area": "automations", "flow": "view automation messages list", "worker": "4"}
+{"ts": 1797196799.2283142, "area": "media_library", "flow": "upload image file", "worker": "6"}
+{"ts": 1797196799.338845, "area": "transactional", "flow": "view and search transactional email logs", "worker": "7"}
+{"ts": 1797196800.360755, "area": "ecommerce", "flow": "view orders list", "worker": "3"}
+{"ts": 1797196800.456504, "area": "campaigns", "flow": "generate email campaign with AI", "worker": "5"}
+{"ts": 1797196802.284069, "area": "automations", "flow": "view and filter automation logs", "worker": "4"}
+{"ts": 1797196812.377694, "area": "media_library", "flow": "search media files by name", "worker": "6"}
+{"ts": 1797196818.424224, "area": "transactional", "flow": "view transactional email statistics for a date range", "worker": "7"}
+{"ts": 1797196820.241857, "area": "media_library", "flow": "filter media files by type", "worker": "6"}
+{"ts": 1797196822.5352519, "area": "automations", "flow": "view event logs", "worker": "4"}
+{"ts": 1797196832.561373, "area": "automations", "flow": "export event logs as CSV", "worker": "4"}
+{"ts": 1797196832.993085, "area": "transactional", "flow": "verify SMTP configuration", "worker": "7"}
+{"ts": 1797196836.311357, "area": "media_library", "flow": "sort media files", "worker": "6"}
+{"ts": 1797196841.705492, "area": "transactional", "flow": "open transactional email settings", "worker": "7"}
+{"ts": 1797196842.769109, "area": "campaigns", "flow": "view campaign statistics", "worker": "5"}
+{"ts": 1797196844.662254, "area": "integrations", "flow": "search integrations", "worker": "3"}
+{"ts": 1797196846.685995, "area": "media_library", "flow": "move file to folder", "worker": "6"}
+{"ts": 1797196851.722385, "area": "integrations", "flow": "filter integrations by category", "worker": "3"}
+{"ts": 1797196857.632816, "area": "campaigns", "flow": "export campaign statistics", "worker": "5"}
+{"ts": 1797196859.172858, "area": "integrations", "flow": "view integration details", "worker": "3"}
+{"ts": 1797196864.301224, "area": "media_library", "flow": "open image details", "worker": "6"}
+{"ts": 1797196865.7410371, "area": "account_settings", "flow": "update general settings (date and time format)", "worker": "4"}
+{"ts": 1797196867.143137, "area": "transactional", "flow": "create outbound webhook", "worker": "7"}
+{"ts": 1797196867.657341, "area": "campaigns", "flow": "delete email campaign", "worker": "5"}
+{"ts": 1797196872.24111, "area": "media_library", "flow": "view file actions menu", "worker": "6"}
+{"ts": 1797196875.611846, "area": "integrations", "flow": "add integration instance (set up MailChimp integration)", "worker": "3"}
+{"ts": 1797196878.6006038, "area": "account_settings", "flow": "update my profile (name and phone)", "worker": "4"}
+{"ts": 1797196881.646257, "area": "media_library", "flow": "rename file", "worker": "6"}
+{"ts": 1797196886.668044, "area": "integrations", "flow": "rename integration", "worker": "3"}
+{"ts": 1797196887.408879, "area": "meetings", "flow": "edit meeting type (description, hide from booking page, extra reminder, record call)", "worker": "2"}
+{"ts": 1797196891.887458, "area": "media_library", "flow": "download file", "worker": "6"}
+{"ts": 1797196898.3518982, "area": "account_settings", "flow": "list and search users", "worker": "4"}
+{"ts": 1797196900.302469, "area": "integrations", "flow": "configure contact synchronization (connect MailChimp account)", "worker": "3"}
+{"ts": 1797196904.738998, "area": "media_library", "flow": "import image from URL", "worker": "6"}
+{"ts": 1797196908.829912, "area": "integrations", "flow": "turn on contact sync for integration", "worker": "3"}
+{"ts": 1797196911.216469, "area": "meetings", "flow": "list meeting types (onboarding meeting type step)", "worker": "2"}
+{"ts": 1797196916.588577, "area": "integrations", "flow": "turn off contact sync for integration", "worker": "3"}
+{"ts": 1797196917.24014, "area": "account_settings", "flow": "create email sender", "worker": "4"}
+{"ts": 1797196924.011476, "area": "media_library", "flow": "delete file", "worker": "6"}
+{"ts": 1797196925.8242931, "area": "custom_objects", "flow": "open custom objects settings", "worker": "5"}
+{"ts": 1797196926.186901, "area": "meetings", "flow": "view public booking page and book a meeting as a guest", "worker": "2"}
+{"ts": 1797196927.818142, "area": "integrations", "flow": "list my installed integrations", "worker": "3"}
+{"ts": 1797196936.736833, "area": "integrations", "flow": "search installed integrations", "worker": "3"}
+{"ts": 1797196937.5895, "area": "transactional", "flow": "edit outbound webhook", "worker": "7"}
+{"ts": 1797196940.202475, "area": "media_library", "flow": "rename folder", "worker": "6"}
+{"ts": 1797196940.834986, "area": "transactional", "flow": "deactivate outbound webhook", "worker": "7"}
+{"ts": 1797196944.8767948, "area": "account_settings", "flow": "add sending domain", "worker": "4"}
+{"ts": 1797196947.5239859, "area": "transactional", "flow": "open and edit outbound webhook", "worker": "7"}
+{"ts": 1797196947.552945, "area": "integrations", "flow": "enable integration", "worker": "3"}
+{"ts": 1797196955.5794501, "area": "media_library", "flow": "delete folder", "worker": "6"}
+{"ts": 1797196956.379285, "area": "integrations", "flow": "delete integration", "worker": "3"}
+{"ts": 1797196964.647861, "area": "transactional", "flow": "delete outbound webhook", "worker": "7"}
+{"ts": 1797196967.7294662, "area": "integrations", "flow": "view integration sync details", "worker": "3"}
+{"ts": 1797196968.5588238, "area": "media_library", "flow": "generate image with AI", "worker": "6"}
+{"ts": 1797196978.823006, "area": "landing_pages", "flow": "open landing pages from the Marketing menu (shows the upgrade prompt)", "worker": "5"}
+{"ts": 1797196979.3247528, "area": "transactional", "flow": "add blocked domain", "worker": "7"}
+{"ts": 1797196983.638609, "area": "phone", "flow": "open phone settings", "worker": "1"}
+{"ts": 1797196986.7389288, "area": "landing_pages", "flow": "` line was written before the second opening only, so align the capture with that one.", "worker": "5"}
+{"ts": 1797196997.7356641, "area": "integrations", "flow": "list webhooks", "worker": "3"}
+{"ts": 1797197003.8681579, "area": "loyalty", "flow": "check whether loyalty program creation is reachable by direct URL", "worker": "5"}
+{"ts": 1797197007.292185, "area": "integrations", "flow": "create outbound webhook", "worker": "3"}
+{"ts": 1797197010.7031949, "area": "transactional", "flow": "unblock domain", "worker": "7"}
+{"ts": 1797197015.107786, "area": "analytics", "flow": "view Analytics Studio dashboards (locked behind paid plan)", "worker": "1"}
+{"ts": 1797197018.114249, "area": "transactional", "flow": "change transactional email tracking setting", "worker": "7"}
+{"ts": 1797197022.911659, "area": "media_library", "flow": "filter to AI generated images", "worker": "6"}
+{"ts": 1797197036.870801, "area": "account_settings", "flow": "search sending domains", "worker": "4"}
+{"ts": 1797197038.815756, "area": "transactional", "flow": "view transactional SMS logs", "worker": "7"}
+{"ts": 1797197044.7188458, "area": "analytics", "flow": "view conversion metrics list (locked behind paid plan)", "worker": "1"}
+{"ts": 1797197055.3994381, "area": "media_library", "flow": "open folder contents", "worker": "6"}
+{"ts": 1797197059.9559941, "area": "account_settings", "flow": "delete sending domain", "worker": "4"}
+{"ts": 1797197063.5290802, "area": "media_library", "flow": "refine image with AI", "worker": "6"}
+{"ts": 1797197071.064099, "area": "integrations", "flow": "deactivate webhook", "worker": "3"}
+{"ts": 1797197079.101435, "area": "integrations", "flow": "activate webhook", "worker": "3"}
+{"ts": 1797197086.207776, "area": "account_settings", "flow": "view UTM parameter settings", "worker": "4"}
+{"ts": 1797197088.116896, "area": "integrations", "flow": "view webhook details", "worker": "3"}
+{"ts": 1797197091.1618729, "area": "media_library", "flow": "remove image background with AI", "worker": "6"}
+{"ts": 1797197098.660631, "area": "integrations", "flow": "update webhook settings (enable failure alerts)", "worker": "3"}
+{"ts": 1797197110.2905312, "area": "integrations", "flow": "search webhooks by name", "worker": "3"}
+{"ts": 1797197119.6128051, "area": "integrations", "flow": "delete webhook", "worker": "3"}
+{"ts": 1797197123.624915, "area": "account_settings", "flow": "create custom UTM parameter", "worker": "4"}
+{"ts": 1797197130.770386, "area": "account_settings", "flow": "update UTM parameter values", "worker": "4"}
+{"ts": 1797197137.833417, "area": "integrations", "flow": "list inbound webhooks", "worker": "3"}
+{"ts": 1797197148.8010838, "area": "media_library", "flow": "delete multiple files at once", "worker": "6"}
+{"ts": 1797197152.081901, "area": "integrations", "flow": "sort integrations", "worker": "3"}
+{"ts": 1797197157.726728, "area": "account_settings", "flow": "turn UTM tracking off", "worker": "4"}
+{"ts": 1797197161.3450198, "area": "media_library", "flow": "move multiple files to another folder", "worker": "6"}
+{"ts": 1797197166.997217, "area": "account_settings", "flow": "view SMTP settings and API keys", "worker": "4"}
+{"ts": 1797197179.5078452, "area": "media_library", "flow": "switch to list layout", "worker": "6"}
+{"ts": 1797197186.876711, "area": "account_settings", "flow": "view localization settings", "worker": "4"}
+{"ts": 1797197197.673103, "area": "account_settings", "flow": "view deliverability center", "worker": "4"}
+{"ts": 1797197208.3598552, "area": "account_settings", "flow": "view data feeds", "worker": "4"}
+{"ts": 1797197220.213921, "area": "account_settings", "flow": "update account language preference", "worker": "4"}
+{"ts": 1797197242.710664, "area": "account_settings", "flow": "change account language", "worker": "4"}
+{"ts": 1797197257.7667289, "area": "account_settings", "flow": "view AI control center settings", "worker": "4"}
+{"ts": 1797197271.052632, "area": "account_settings", "flow": "turn AI marketing agent off and on", "worker": "4"}
+{"ts": 1797197289.5832078, "area": "account_settings", "flow": "view individual email settings", "worker": "4"}
+{"ts": 1797197441.768536, "area": "account_settings", "flow": "view security settings", "worker": "4"}
+{"ts": 1797197455.1355278, "area": "account_settings", "flow": "view plan, usage and carbon footprint", "worker": "4"}
+{"ts": 1797197490.735025, "area": "account_settings", "flow": "export carbon footprint report", "worker": "4"}

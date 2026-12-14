@@ -1,0 +1,16 @@
+{
+  "name": "email lifecycle: draft campaign and transactional template (nothing is sent)",
+  "steps": [
+    {"action": "senders.get_senders", "save": {"senderEmail": "$.senders[0].email", "senderName": "$.senders[0].name"}},
+    {"action": "email_campaigns.create_email_campaign", "params": {"body": {"name": "zz-catalog-test-${run}", "subject": "zz test", "sender": {"email": "${senderEmail}", "name": "${senderName}"}, "htmlContent": "<p>zz-catalog-test</p>"}}, "save": {"campaignId": "$.id"}},
+    {"action": "email_campaigns.get_email_campaign", "params": {"campaignId": "${campaignId}"}},
+    {"action": "email_campaigns.update_email_campaign", "params": {"campaignId": "${campaignId}", "body": {"name": "zz-catalog-test-${run}-renamed"}}},
+    {"action": "transactional_emails.create_smtp_template", "params": {"body": {"templateName": "zz-catalog-test-${run}", "subject": "zz test", "sender": {"email": "${senderEmail}"}, "htmlContent": "<p>zz-catalog-test</p>", "isActive": false}}, "save": {"templateId": "$.id"}},
+    {"action": "transactional_emails.get_smtp_template", "params": {"templateId": "${templateId}"}},
+    {"action": "transactional_emails.update_smtp_template", "params": {"templateId": "${templateId}", "body": {"templateName": "zz-catalog-test-${run}-renamed"}}}
+  ],
+  "cleanup": [
+    {"action": "email_campaigns.delete_email_campaign", "params": {"campaignId": "${campaignId}"}},
+    {"action": "transactional_emails.delete_smtp_template", "params": {"templateId": "${templateId}"}}
+  ]
+}

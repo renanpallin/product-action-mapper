@@ -1,0 +1,146 @@
+{
+  "area": "transactional",
+  "flows": [
+    {
+      "action": "create email template",
+      "status": "blocked",
+      "ui_path": "Marketing > Templates > Create template > Email template > Save",
+      "notes": "POST unified-templates /email/templates blocked by recorder. 'Use template' for content also showed an error."
+    },
+    {
+      "action": "create email template folder",
+      "status": "plan_gated",
+      "ui_path": "Templates > Create folder",
+      "notes": "Upgrade dialog"
+    },
+    {
+      "action": "search email templates",
+      "status": "performed",
+      "ui_path": "Templates > Search box",
+      "notes": ""
+    },
+    {
+      "action": "filter email templates by status",
+      "status": "performed",
+      "ui_path": "Templates > All statuses > Inactive",
+      "notes": ""
+    },
+    {
+      "action": "duplicate email template",
+      "status": "performed",
+      "ui_path": "Templates > row menu > Duplicate",
+      "notes": "Duplicated default template #6 into #12"
+    },
+    {
+      "action": "open email template for editing",
+      "status": "performed",
+      "ui_path": "Templates > Edit",
+      "notes": ""
+    },
+    {
+      "action": "rename and edit email template",
+      "status": "blocked",
+      "ui_path": "Template builder > Save",
+      "notes": "PUT /email/templates/12 blocked"
+    },
+    {
+      "action": "send test email of template",
+      "status": "blocked",
+      "ui_path": "Template builder > Preview & test",
+      "notes": "It tries to save first; the save was blocked, so no test-send request was made"
+    },
+    {
+      "action": "activate email template",
+      "status": "performed",
+      "ui_path": "Templates > row menu > Activate",
+      "notes": ""
+    },
+    {
+      "action": "deactivate email template",
+      "status": "performed",
+      "ui_path": "Templates > row menu > Deactivate > Deactivate template",
+      "notes": ""
+    },
+    {
+      "action": "delete email template",
+      "status": "blocked",
+      "ui_path": "Templates > row menu > Delete > Delete template",
+      "notes": "DELETE blocked"
+    },
+    {
+      "action": "search transactional email logs by recipient",
+      "status": "performed",
+      "ui_path": "Transactional > Email > Logs",
+      "notes": "0 logs"
+    },
+    {
+      "action": "view transactional email statistics",
+      "status": "failed",
+      "ui_path": "Transactional > Email > Statistics",
+      "notes": "Shows the SMTP setup wizard until setup is verified"
+    },
+    {
+      "action": "verify SMTP configuration",
+      "status": "failed",
+      "ui_path": "Setup wizard > Next",
+      "notes": "Waits for a log from a real SMTP send; 'It works!' stays disabled"
+    },
+    {
+      "action": "create outbound webhook",
+      "status": "performed",
+      "ui_path": "Settings > Webhook > Add webhook > Outbound",
+      "notes": "Transactional email events; 201"
+    },
+    {
+      "action": "deactivate outbound webhook",
+      "status": "performed",
+      "ui_path": "Webhooks > row toggle",
+      "notes": ""
+    },
+    {
+      "action": "edit outbound webhook",
+      "status": "performed",
+      "ui_path": "Webhooks > webhook > Destination > Save changes",
+      "notes": "Changed URL"
+    },
+    {
+      "action": "delete outbound webhook",
+      "status": "blocked",
+      "ui_path": "Webhook detail > Delete > Delete webhook",
+      "notes": "DELETE blocked"
+    },
+    {
+      "action": "add blocked domain",
+      "status": "performed",
+      "ui_path": "Transactional > Email settings > Blocked domains > Add a new domain",
+      "notes": ""
+    },
+    {
+      "action": "unblock domain",
+      "status": "blocked",
+      "ui_path": "Blocked domains > row action > Unblock",
+      "notes": "UI showed an error; domain still listed"
+    },
+    {
+      "action": "save email tracking setting",
+      "status": "performed",
+      "ui_path": "Email settings > Tracking > Save",
+      "notes": "Saved the existing value (No) so the account setting is unchanged; the request itself was not inspected"
+    },
+    {
+      "action": "view transactional SMS logs",
+      "status": "performed",
+      "ui_path": "Transactional > SMS > Logs",
+      "notes": "Page opened; its contents were not inspected"
+    }
+  ],
+  "not_explored": [
+    "Blocked or unsubscribed contacts, Tags and Retention rules settings: budget limit",
+    "SMS real time and statistics: budget limit; account has 0 SMS credits",
+    "Email real time: opens the same SMTP setup wizard seen at the start",
+    "Download CSV of logs: disabled with 0 logs",
+    "Template share, generate translation, preview and bulk selection: budget limit",
+    "Webhook search, inbound webhooks (Pro) and webhook alert toggles: budget limit or plan gated",
+    "SMTP and API key pages: security settings, left alone"
+  ]
+}

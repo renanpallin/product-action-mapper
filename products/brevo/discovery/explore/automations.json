@@ -1,0 +1,155 @@
+{
+  "area": "automations",
+  "flows": [
+    {
+      "action": "create first automation from onboarding",
+      "status": "performed",
+      "ui_path": "Automations > Create your first automation",
+      "notes": "Leads to the automations list"
+    },
+    {
+      "action": "search automation templates",
+      "status": "performed",
+      "ui_path": "Automations > Create an automation > Search templates",
+      "notes": ""
+    },
+    {
+      "action": "create automation from scratch",
+      "status": "performed",
+      "ui_path": "Automations > Create an automation > Create from scratch",
+      "notes": "Created automation #1"
+    },
+    {
+      "action": "rename automation",
+      "status": "performed",
+      "ui_path": "Editor > name menu > Rename",
+      "notes": "zz-catalog-test-welcome-flow"
+    },
+    {
+      "action": "add trigger step",
+      "status": "performed",
+      "ui_path": "Editor > Triggers > Contact added manually",
+      "notes": "Added by clicking the card; drag and drop did not work under automation"
+    },
+    {
+      "action": "add and configure time delay step",
+      "status": "performed",
+      "ui_path": "Editor > Rules > Time delay > Save",
+      "notes": "2 days"
+    },
+    {
+      "action": "add and configure update contact attribute step",
+      "status": "performed",
+      "ui_path": "Editor > Actions > Update contact attribute > Save",
+      "notes": "Used the existing ZZ_CATALOG_TEST_ATTR attribute"
+    },
+    {
+      "action": "allow contact re-entry in automation settings",
+      "status": "performed",
+      "ui_path": "Editor > Settings > Contact re-entry > Save conditions",
+      "notes": ""
+    },
+    {
+      "action": "view automation activity",
+      "status": "performed",
+      "ui_path": "Editor > Activity",
+      "notes": "No data"
+    },
+    {
+      "action": "view full automation report",
+      "status": "performed",
+      "ui_path": "Editor > Activity > View full report",
+      "notes": "Only the default Overview tab"
+    },
+    {
+      "action": "activate automation",
+      "status": "performed",
+      "ui_path": "Editor > Activate automation",
+      "notes": "The first attempt was refused until an action step existed"
+    },
+    {
+      "action": "pause automation",
+      "status": "performed",
+      "ui_path": "Editor > Manage status > Pause automation",
+      "notes": ""
+    },
+    {
+      "action": "resume paused automation",
+      "status": "performed",
+      "ui_path": "Editor > Manage status > Activate automation",
+      "notes": ""
+    },
+    {
+      "action": "deactivate automation",
+      "status": "performed",
+      "ui_path": "Editor > Manage status > Deactivate automation",
+      "notes": ""
+    },
+    {
+      "action": "list automations and filter by status",
+      "status": "performed",
+      "ui_path": "Automations > All / Active / Paused / Inactive tabs",
+      "notes": ""
+    },
+    {
+      "action": "search automations by name",
+      "status": "performed",
+      "ui_path": "Automations > Search for an automation",
+      "notes": ""
+    },
+    {
+      "action": "edit automation description",
+      "status": "performed",
+      "ui_path": "Automations > row menu > See details > Edit description",
+      "notes": ""
+    },
+    {
+      "action": "duplicate automation",
+      "status": "performed",
+      "ui_path": "Automations > row menu > Duplicate",
+      "notes": "Created a [COPY] automation"
+    },
+    {
+      "action": "delete automation",
+      "status": "performed",
+      "ui_path": "Automations > row menu > Delete > Delete automation",
+      "notes": "Deleted only the copy"
+    },
+    {
+      "action": "view automation messages",
+      "status": "performed",
+      "ui_path": "Automations > Messages",
+      "notes": "Empty list"
+    },
+    {
+      "action": "view automation logs and contacts in workflow",
+      "status": "performed",
+      "ui_path": "Automations > Logs",
+      "notes": "Searched a test email; no items"
+    },
+    {
+      "action": "view event logs",
+      "status": "performed",
+      "ui_path": "Automations > Logs > Event logs",
+      "notes": "0 events"
+    },
+    {
+      "action": "export event logs as CSV",
+      "status": "performed",
+      "ui_path": "Event logs > Export as CSV",
+      "notes": "Clicked with 0 events; no dialog or confirmation seen, so check that a request was captured"
+    }
+  ],
+  "not_explored": [
+    "Assign a tag and tag filter: marked with a paid-plan crown, not opened",
+    "Generate automation with AI: not tried",
+    "Create an automation from a pre-made template: only searched the templates",
+    "Send email, SMS, WhatsApp and webhook steps, and creating automation email messages: not configured",
+    "Test automation: the panel needs a messaging step",
+    "Exit and restart conditions and re-entry wait time: not configured",
+    "Other report tabs (Deliverability, Opens, Clicks, Contacts, Unsubscribes) and date or channel filters",
+    "Event log tabs (Tracking, Commerce, Marketing) and their filters",
+    "Editor undo, redo, moving steps and deleting a single step",
+    "Manually adding a contact to the automation: done from Contacts, outside this area"
+  ]
+}

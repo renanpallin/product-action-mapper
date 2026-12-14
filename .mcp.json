@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "brevo-catalog": {
+      "type": "stdio",
+      "command": "uv",
+      "args": ["run", "catalog-mcp"]
+    }
+  }
+}
